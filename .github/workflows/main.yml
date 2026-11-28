@@ -20,6 +20,8 @@ on:
 jobs:
   render:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 60
 
     steps:
@@ -76,7 +78,6 @@ jobs:
           shots = json.loads(m.group(1))
           issues = []
 
-          # অডিও ফাইল চেক
           if not os.path.exists('public/voice.mp3'):
               issues.append("❌ public/voice.mp3 ফাইলটি মিসিং!")
 
@@ -89,7 +90,6 @@ jobs:
                   issues.append(f"⚠️ {sid}: শটটি ৩.৫ সেকেন্ডের বেশি ({dur}s)")
 
               chars = sh.get('chars', [])
-              # ক্যারেক্টারের ওভারল্যাপ ও পজিশন চেক
               xs = sorted([c['x'] for c in chars if c.get('pose') != 'lie'])
               for i in range(len(xs) - 1):
                   if xs[i+1] - xs[i] < 110:
@@ -170,7 +170,7 @@ jobs:
           EOF
 
       # ==========================================
-      # ধাপ ৩: Gemini AI ভিশন অটো-চেকার
+      # ধাপ ৩: Gemini AI ভিশন অটো-চেকার (gemini-3.8-flash)
       # ==========================================
       - name: Step 3 - Gemini AI Vision Bug Finder
         if: ${{ (github.event.inputs.mode || 'qa-check') == 'qa-check' }}
@@ -194,7 +194,7 @@ jobs:
           if not api_key:
               report_parts.append("❌ GitHub Secrets-এ `GEMINI_API_KEY` পাওয়া যায়নি। দয়া করে Secrets-এ Key যোগ করুন।\n")
           else:
-              url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+              url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={api_key}"
               prompt = (
                   "তুমি একজন 2D কার্টুন ভিডিও QA এক্সপার্ট। এই গ্রিড ছবিতে প্রতিটি শটের ওপরে শট নম্বর (s01, s02...) লেখা আছে। "
                   "প্রতিটি শট মন দিয়ে দেখে শুধু যেসব শটে ভিজ্যুয়াল সমস্যা আছে সেগুলোর তালিকা বাংলায় দাও:\n"
@@ -228,7 +228,6 @@ jobs:
           with open("out/bug_report.md", "w", encoding="utf-8") as f:
               f.write(full_report)
 
-          # GitHub Actions-এর Summary পেজেও সরাসরি দেখাবে
           summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
           if summary_file:
               with open(summary_file, "a", encoding="utf-8") as sf:
@@ -249,20 +248,17 @@ jobs:
             npm run render
           fi
 
-      - name: Upload QA Report & Grids
-        if: ${{ (github.event.inputs.mode || 'qa-check') == 'qa-check' || github.event.inputs.mode == 'grid' }}
-        uses: actions/upload-artifact@v4
+      # ==========================================
+      # ধাপ ৫: সরাসরি আসল ফরম্যাটে আপলোড (কোনো ZIP নয়)
+      # ==========================================
+      - name: Upload Direct Files to GitHub Release (No ZIP)
+        uses: softprops/action-gh-release@v2
         with:
-          name: qa-report-and-grids
-          path: |
+          tag_name: latest-render
+          name: "সর্বশেষ রেন্ডার ও QA রিপোর্ট"
+          body: "নিচের ফাইলগুলো সরাসরি ক্লিক করে ডাউনলোড করুন (কোনো আনজিপ লাগবে না)।"
+          fail_on_unmatched_files: false
+          files: |
+            ${{ steps.unzip_project.outputs.project_dir }}/out/*.mp4
             ${{ steps.unzip_project.outputs.project_dir }}/out/bug_report.md
             ${{ steps.unzip_project.outputs.project_dir }}/out/grids/*.png
-          retention-days: 7
-
-      - name: Upload Rendered MP4 Video
-        if: ${{ github.event.inputs.mode == 'draft' || github.event.inputs.mode == 'full' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: rendered-story-video
-          path: ${{ steps.unzip_project.outputs.project_dir }}/out/*.mp4
-          retention-days: 7

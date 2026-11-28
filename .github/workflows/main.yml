@@ -1,0 +1,82 @@
+name: Render Remotion Video from ZIP
+
+on:
+  # ১. নতুন কোনো .zip ফাইল আপলোড করলেই অটোমেটিক রেন্ডার শুরু হবে
+  push:
+    paths:
+      - '**.zip'
+  # ২. অথবা Actions ট্যাব থেকে ম্যানুয়ালি Run Workflow বাটনে ক্লিক করে চালাতে পারবেন
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: 'ভিডিও কোয়ালিটি বেছে নিন'
+        required: true
+        default: 'full'
+        type: choice
+        options:
+          - full
+          - draft
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Find and Unzip the latest ZIP project
+        id: unzip_project
+        run: |
+          # রিপোজিটরির সবচেয়ে নতুন .zip ফাইলটি খুঁজে বের করবে (বাংলা নামসহ)
+          ZIP_FILE=$(find . -maxdepth 2 -type f -name "*.zip" -printf "%T@ %p\n" | sort -nr | head -n 1 | cut -d' ' -f2-)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "❌ রিপোজিটরিতে কোনো .zip ফাইল পাওয়া যায়নি!"
+            exit 1
+          fi
+          echo "✅ পাওয়া গেছে: $ZIP_FILE"
+
+          rm -rf work_project
+          mkdir -p work_project
+          unzip -q "$ZIP_FILE" -d work_project
+
+          # package.json যেখানে আছে সেই ফোল্ডারটি অটোমেটিক খুঁজে নেবে
+          PKG_PATH=$(find work_project -maxdepth 3 -name "package.json" | head -n 1)
+          if [ -z "$PKG_PATH" ]; then
+            echo "❌ জিপের ভেতরে package.json পাওয়া যায়নি!"
+            exit 1
+          fi
+
+          PROJ_DIR=$(dirname "$PKG_PATH")
+          echo "project_dir=$PROJ_DIR" >> $GITHUB_OUTPUT
+          echo "📁 প্রজেক্ট ফোল্ডার: $PROJ_DIR"
+
+      - name: Install dependencies
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        run: npm install
+
+      - name: Render Remotion Video
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        run: |
+          QUALITY="${{ github.event.inputs.quality || 'full' }}"
+          if [ "$QUALITY" = "draft" ]; then
+            echo "🎬 Draft (720x900) রেন্ডার শুরু হচ্ছে..."
+            npm run render-draft
+          else
+            echo "🎬 Full HD (1080x1350) রেন্ডার শুরু হচ্ছে..."
+            npm run render
+          fi
+
+      - name: Upload Rendered MP4 Video
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-story-video
+          path: ${{ steps.unzip_project.outputs.project_dir }}/out/*.mp4
+          retention-days: 7
+          

@@ -1,21 +1,21 @@
-name: Render Remotion Video from ZIP
+name: Render Remotion Video & Auto-QA
 
 on:
-  # ১. নতুন কোনো .zip ফাইল আপলোড করলেই অটোমেটিক রেন্ডার শুরু হবে
   push:
     paths:
       - '**.zip'
-  # ২. অথবা Actions ট্যাব থেকে ম্যানুয়ালি Run Workflow বাটনে ক্লিক করে চালাতে পারবেন
   workflow_dispatch:
     inputs:
-      quality:
-        description: 'ভিডিও কোয়ালিটি বেছে নিন'
+      mode:
+        description: 'কী চালাতে চান?'
         required: true
-        default: 'full'
+        default: 'qa-check'
         type: choice
         options:
-          - full
+          - qa-check
+          - grid
           - draft
+          - full
 
 jobs:
   render:
@@ -34,7 +34,6 @@ jobs:
       - name: Find and Unzip the latest ZIP project
         id: unzip_project
         run: |
-          # রিপোজিটরির সবচেয়ে নতুন .zip ফাইলটি খুঁজে বের করবে (বাংলা নামসহ)
           ZIP_FILE=$(find . -maxdepth 2 -type f -name "*.zip" -printf "%T@ %p\n" | sort -nr | head -n 1 | cut -d' ' -f2-)
           if [ -z "$ZIP_FILE" ]; then
             echo "❌ রিপোজিটরিতে কোনো .zip ফাইল পাওয়া যায়নি!"
@@ -46,7 +45,6 @@ jobs:
           mkdir -p work_project
           unzip -q "$ZIP_FILE" -d work_project
 
-          # package.json যেখানে আছে সেই ফোল্ডারটি অটোমেটিক খুঁজে নেবে
           PKG_PATH=$(find work_project -maxdepth 3 -name "package.json" | head -n 1)
           if [ -z "$PKG_PATH" ]; then
             echo "❌ জিপের ভেতরে package.json পাওয়া যায়নি!"
@@ -55,28 +53,216 @@ jobs:
 
           PROJ_DIR=$(dirname "$PKG_PATH")
           echo "project_dir=$PROJ_DIR" >> $GITHUB_OUTPUT
-          echo "📁 প্রজেক্ট ফোল্ডার: $PROJ_DIR"
 
       - name: Install dependencies
         working-directory: ${{ steps.unzip_project.outputs.project_dir }}
         run: npm install
 
-      - name: Render Remotion Video
+      # ==========================================
+      # ধাপ ১: ম্যাথ ও জ্যামিতি চেকার (৫ সেকেন্ডে)
+      # ==========================================
+      - name: Step 1 - Auto Math & Geometry QA
+        if: ${{ (github.event.inputs.mode || 'qa-check') == 'qa-check' }}
         working-directory: ${{ steps.unzip_project.outputs.project_dir }}
         run: |
-          QUALITY="${{ github.event.inputs.quality || 'full' }}"
-          if [ "$QUALITY" = "draft" ]; then
-            echo "🎬 Draft (720x900) রেন্ডার শুরু হচ্ছে..."
+          mkdir -p out
+          python3 - << 'EOF'
+          import os, re, json
+
+          with open('src/fullData.ts', 'r', encoding='utf-8') as f:
+              text = f.read()
+
+          m = re.search(r'export const SHOTS_FULL[^=]*=\s*(\[[\s\S]*\]);', text)
+          shots = json.loads(m.group(1))
+          issues = []
+
+          # অডিও ফাইল চেক
+          if not os.path.exists('public/voice.mp3'):
+              issues.append("❌ public/voice.mp3 ফাইলটি মিসিং!")
+
+          for sh in shots:
+              sid = sh['id']
+              dur = round(sh['end'] - sh['start'], 2)
+              if dur < 1.0:
+                  issues.append(f"⚠️ {sid}: শটটি ১.০ সেকেন্ডের কম ({dur}s)")
+              if dur > 3.6 and not sh.get('endcard'):
+                  issues.append(f"⚠️ {sid}: শটটি ৩.৫ সেকেন্ডের বেশি ({dur}s)")
+
+              chars = sh.get('chars', [])
+              # ক্যারেক্টারের ওভারল্যাপ ও পজিশন চেক
+              xs = sorted([c['x'] for c in chars if c.get('pose') != 'lie'])
+              for i in range(len(xs) - 1):
+                  if xs[i+1] - xs[i] < 110:
+                      issues.append(f"⚠️ {sid}: দুটো ক্যারেক্টার খুব কাছাকাছি (গ্যাপ মাত্র {xs[i+1]-xs[i]}px)")
+              for c in chars:
+                  if c['x'] < 40 or c['x'] > 680:
+                      issues.append(f"⚠️ {sid}: ক্যারেক্টার ({c['key']}) স্ক্রিনের কিনারায় চলে গেছে (x={c['x']})")
+                  b = c.get('bottom', 725)
+                  if not sh.get('splitBottomBg') and (b < 580 or b > 820):
+                      issues.append(f"⚠️ {sid}: ক্যারেক্টার ({c['key']}) অস্বাভাবিক ওপরে বা নিচে (bottom={b})")
+
+          with open('out/math_report.md', 'w', encoding='utf-8') as out:
+              out.write("## ১. অটো ম্যাথ ও জ্যামিতি চেক রিপোর্ট\n\n")
+              if not issues:
+                  out.write("✅ কোডের টাইমিং ও পজিশনে বড় কোনো জ্যামিতিক ভুল পাওয়া যায়নি।\n")
+              else:
+                  for item in issues:
+                      out.write(f"- {item}\n")
+          print(f"Math QA Done: {len(issues)} issues found.")
+          EOF
+
+      # ==========================================
+      # ধাপ ২: সব শটের স্টিল-গ্রিড তৈরি
+      # ==========================================
+      - name: Step 2 - Generate Still-Grids
+        if: ${{ (github.event.inputs.mode || 'qa-check') == 'qa-check' || github.event.inputs.mode == 'grid' }}
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        run: |
+          pip install -q pillow requests
+          mkdir -p out/stills out/grids
+
+          python3 - << 'EOF'
+          import re, json
+          with open('src/fullData.ts', 'r', encoding='utf-8') as f:
+              text = f.read()
+          m = re.search(r'export const SHOTS_FULL[^=]*=\s*(\[[\s\S]*\]);', text)
+          shots = json.loads(m.group(1))
+          with open('out/frames.txt', 'w', encoding='utf-8') as out:
+              for sh in shots:
+                  mid_sec = (sh['start'] + sh['end']) / 2.0
+                  frame = int(round(mid_sec * 30))
+                  out.write(f"{sh['id']} {frame}\n")
+          EOF
+
+          cat out/frames.txt | xargs -n 2 -P 4 bash -c '
+            ID="$1"
+            FRAME="$2"
+            npx remotion still src/index.ts Main "out/stills/${ID}.png" --frame="$FRAME" --scale=0.5 --log=error
+          ' _
+
+          python3 - << 'EOF'
+          import os, math
+          from PIL import Image, ImageDraw
+
+          with open('out/frames.txt', 'r', encoding='utf-8') as f:
+              items = [line.strip().split() for line in f if line.strip()]
+
+          COLS, ROWS = 4, 4
+          PER_PAGE = COLS * ROWS
+          TILE_W, TILE_H = 360, 450
+          HEADER_H = 34
+          PAD = 12
+
+          for p in range(math.ceil(len(items) / PER_PAGE)):
+              chunk = items[p*PER_PAGE : (p+1)*PER_PAGE]
+              sheet = Image.new('RGB', (COLS*TILE_W + (COLS+1)*PAD, ROWS*(TILE_H+HEADER_H) + (ROWS+1)*PAD), (28, 24, 20))
+              draw = ImageDraw.Draw(sheet)
+              for idx, (sid, frm) in enumerate(chunk):
+                  r, c = divmod(idx, COLS)
+                  x = PAD + c * (TILE_W + PAD)
+                  y = PAD + r * (TILE_H + HEADER_H + PAD)
+                  draw.rectangle([x, y, x + TILE_W, y + HEADER_H], fill=(45, 36, 28))
+                  draw.text((x + 12, y + 10), f"{sid} (f:{frm})", fill=(255, 235, 180))
+                  img_path = f"out/stills/{sid}.png"
+                  if os.path.exists(img_path):
+                      sheet.paste(Image.open(img_path).resize((TILE_W, TILE_H)), (x, y + HEADER_H))
+              sheet.save(f"out/grids/grid_page_{p+1}.png")
+          EOF
+
+      # ==========================================
+      # ধাপ ৩: Gemini AI ভিশন অটো-চেকার
+      # ==========================================
+      - name: Step 3 - Gemini AI Vision Bug Finder
+        if: ${{ (github.event.inputs.mode || 'qa-check') == 'qa-check' }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        run: |
+          python3 - << 'EOF'
+          import os, glob, base64, requests
+
+          api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+          grids = sorted(glob.glob("out/grids/grid_page_*.png"))
+
+          report_parts = []
+          if os.path.exists("out/math_report.md"):
+              with open("out/math_report.md", "r", encoding="utf-8") as f:
+                  report_parts.append(f.read())
+
+          report_parts.append("\n## ২. Gemini AI ভিশন চেক রিপোর্ট\n")
+
+          if not api_key:
+              report_parts.append("❌ GitHub Secrets-এ `GEMINI_API_KEY` পাওয়া যায়নি। দয়া করে Secrets-এ Key যোগ করুন।\n")
+          else:
+              url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+              prompt = (
+                  "তুমি একজন 2D কার্টুন ভিডিও QA এক্সপার্ট। এই গ্রিড ছবিতে প্রতিটি শটের ওপরে শট নম্বর (s01, s02...) লেখা আছে। "
+                  "প্রতিটি শট মন দিয়ে দেখে শুধু যেসব শটে ভিজ্যুয়াল সমস্যা আছে সেগুলোর তালিকা বাংলায় দাও:\n"
+                  "১. কোনো ক্যারেক্টার কি শূন্যে ভাসছে, বেশি ওপরে উঠে গেছে, বা নিচে কেটে গেছে?\n"
+                  "২. বিছানায় শোয়া ক্যারেক্টার কি ঠিকমতো বিছানায় আছে?\n"
+                  "৩. কোনো ডায়ালগ বাবল, পপআপ বা নামপ্লেট কি কারো মুখ ঢেকে দিয়েছে বা একে অপরের ওপর উঠে গেছে?\n"
+                  "৪. কোনো বাংলা লেখা কি কেটে গেছে?\n"
+                  "প্রতিটি ভুলের জন্য শট নম্বর এবং ঠিক কত পিক্সেল ওপরে/নিচে বা ডানে/বামে সরাতে হবে তা সংক্ষেপে লেখো। যেসব শট ঠিক আছে সেগুলো লেখার দরকার নেই।"
+              )
+              for gpath in grids:
+                  with open(gpath, "rb") as img_f:
+                      b64 = base64.b64encode(img_f.read()).decode("utf-8")
+                  payload = {
+                      "contents": [{
+                          "parts": [
+                              {"text": prompt},
+                              {"inline_data": {"mime_type": "image/png", "data": b64}}
+                          ]
+                      }]
+                  }
+                  resp = requests.post(url, json=payload, timeout=90)
+                  report_parts.append(f"### {os.path.basename(gpath)}\n")
+                  if resp.status_code == 200:
+                      data = resp.json()
+                      txt = data["candidates"][0]["content"]["parts"][0]["text"]
+                      report_parts.append(txt + "\n\n")
+                  else:
+                      report_parts.append(f"⚠️ API Error ({resp.status_code}): {resp.text[:200]}\n\n")
+
+          full_report = "\n".join(report_parts)
+          with open("out/bug_report.md", "w", encoding="utf-8") as f:
+              f.write(full_report)
+
+          # GitHub Actions-এর Summary পেজেও সরাসরি দেখাবে
+          summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_file:
+              with open(summary_file, "a", encoding="utf-8") as sf:
+                  sf.write(full_report)
+          print("AI Vision QA completed!")
+          EOF
+
+      # ==========================================
+      # ধাপ ৪: ভিডিও রেন্ডার (Draft বা Full)
+      # ==========================================
+      - name: Render Remotion Video (Draft or Full)
+        if: ${{ github.event.inputs.mode == 'draft' || github.event.inputs.mode == 'full' }}
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "draft" ]; then
             npm run render-draft
           else
-            echo "🎬 Full HD (1080x1350) রেন্ডার শুরু হচ্ছে..."
             npm run render
           fi
 
+      - name: Upload QA Report & Grids
+        if: ${{ (github.event.inputs.mode || 'qa-check') == 'qa-check' || github.event.inputs.mode == 'grid' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-report-and-grids
+          path: |
+            ${{ steps.unzip_project.outputs.project_dir }}/out/bug_report.md
+            ${{ steps.unzip_project.outputs.project_dir }}/out/grids/*.png
+          retention-days: 7
+
       - name: Upload Rendered MP4 Video
+        if: ${{ github.event.inputs.mode == 'draft' || github.event.inputs.mode == 'full' }}
         uses: actions/upload-artifact@v4
         with:
           name: rendered-story-video
           path: ${{ steps.unzip_project.outputs.project_dir }}/out/*.mp4
           retention-days: 7
-          

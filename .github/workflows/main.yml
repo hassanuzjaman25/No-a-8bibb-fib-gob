@@ -170,7 +170,7 @@ jobs:
           EOF
 
       # ==========================================
-      # ধাপ ৩: Gemini AI ভিশন অটো-চেকার (gemini-3.8-flash)
+      # ধাপ ৩: Gemini AI ভিশন অটো-চেকার (দ্রুত JPEG + টাইমআউট ফিক্স)
       # ==========================================
       - name: Step 3 - Gemini AI Vision Bug Finder
         if: ${{ (github.event.inputs.mode || 'qa-check') == 'qa-check' }}
@@ -179,7 +179,8 @@ jobs:
         working-directory: ${{ steps.unzip_project.outputs.project_dir }}
         run: |
           python3 - << 'EOF'
-          import os, glob, base64, requests
+          import os, io, glob, base64, requests
+          from PIL import Image
 
           api_key = os.environ.get("GEMINI_API_KEY", "").strip()
           grids = sorted(glob.glob("out/grids/grid_page_*.png"))
@@ -192,7 +193,7 @@ jobs:
           report_parts.append("\n## ২. Gemini AI ভিশন চেক রিপোর্ট\n")
 
           if not api_key:
-              report_parts.append("❌ GitHub Secrets-এ `GEMINI_API_KEY` পাওয়া যায়নি। দয়া করে Secrets-এ Key যোগ করুন।\n")
+              report_parts.append("❌ GitHub Secrets-এ `GEMINI_API_KEY` পাওয়া যায়নি।\n")
           else:
               url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={api_key}"
               prompt = (
@@ -205,24 +206,32 @@ jobs:
                   "প্রতিটি ভুলের জন্য শট নম্বর এবং ঠিক কত পিক্সেল ওপরে/নিচে বা ডানে/বামে সরাতে হবে তা সংক্ষেপে লেখো। যেসব শট ঠিক আছে সেগুলো লেখার দরকার নেই।"
               )
               for gpath in grids:
-                  with open(gpath, "rb") as img_f:
-                      b64 = base64.b64encode(img_f.read()).decode("utf-8")
-                  payload = {
-                      "contents": [{
-                          "parts": [
-                              {"text": prompt},
-                              {"inline_data": {"mime_type": "image/png", "data": b64}}
-                          ]
-                      }]
-                  }
-                  resp = requests.post(url, json=payload, timeout=90)
                   report_parts.append(f"### {os.path.basename(gpath)}\n")
-                  if resp.status_code == 200:
-                      data = resp.json()
-                      txt = data["candidates"][0]["content"]["parts"][0]["text"]
-                      report_parts.append(txt + "\n\n")
-                  else:
-                      report_parts.append(f"⚠️ API Error ({resp.status_code}): {resp.text[:200]}\n\n")
+                  try:
+                      # দ্রুত পাঠানোর জন্য হালকা JPEG-এ কনভার্ট
+                      im = Image.open(gpath).convert("RGB")
+                      im.thumbnail((1100, 1400))
+                      buf = io.BytesIO()
+                      im.save(buf, format="JPEG", quality=78)
+                      b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
+
+                      payload = {
+                          "contents": [{
+                              "parts": [
+                                  {"text": prompt},
+                                  {"inline_data": {"mime_type": "image/jpeg", "data": b64}}
+                              ]
+                          }]
+                      }
+                      resp = requests.post(url, json=payload, timeout=180)
+                      if resp.status_code == 200:
+                          data = resp.json()
+                          txt = data["candidates"][0]["content"]["parts"][0]["text"]
+                          report_parts.append(txt + "\n\n")
+                      else:
+                          report_parts.append(f"⚠️ API Error ({resp.status_code}): {resp.text[:200]}\n\n")
+                  except Exception as e:
+                      report_parts.append(f"⚠️ এই পেজে এরর হয়েছে ({type(e).__name__}): {str(e)[:150]}\n\n")
 
           full_report = "\n".join(report_parts)
           with open("out/bug_report.md", "w", encoding="utf-8") as f:
@@ -252,6 +261,7 @@ jobs:
       # ধাপ ৫: সরাসরি আসল ফরম্যাটে আপলোড (কোনো ZIP নয়)
       # ==========================================
       - name: Upload Direct Files to GitHub Release (No ZIP)
+        if: always()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-render

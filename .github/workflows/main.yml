@@ -171,13 +171,14 @@ jobs:
           EOF
 
       # ==========================================
-      # ধাপ ৩: মাস্টার ১০-পয়েন্ট AI ভিশন QA (Multi-Key + Retry)
+      # ধাপ ৩: মাস্টার ১০-পয়েন্ট AI ভিশন QA (Gemini + Groq Fallback)
       # ==========================================
-      - name: Step 3 - Master AI Vision Bug Finder
+      - name: Step 3 - Master AI Vision Bug Finder (Gemini + Groq)
         if: ${{ (github.event.inputs.mode || 'qa-check') == 'qa-check' || github.event.inputs.mode == 'auto-fix' }}
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         working-directory: ${{ steps.unzip_project.outputs.project_dir }}
         run: |
           python3 - << 'EOF'
@@ -185,11 +186,9 @@ jobs:
           from PIL import Image
 
           raw_keys = os.environ.get("GEMINI_API_KEYS", "") + "\n" + os.environ.get("GEMINI_API_KEY", "")
-          keys = []
-          for k in re.split(r'[,\s]+', raw_keys.strip()):
-              k = k.strip()
-              if k and k not in keys:
-                  keys.append(k)
+          gemini_keys = [k.strip() for k in re.split(r'[,\s]+', raw_keys.strip()) if k.strip()]
+          gemini_keys = list(dict.fromkeys(gemini_keys))
+          groq_key = os.environ.get("GROQ_API_KEY", "").strip()
 
           grids = sorted(glob.glob("out/grids/grid_page_*.png"))
           report_parts = []
@@ -197,39 +196,44 @@ jobs:
               with open("out/math_report.md", "r", encoding="utf-8") as f:
                   report_parts.append(f.read())
 
-          report_parts.append(f"\n## ২. Gemini AI ভিশন চেক রিপোর্ট (মোট {len(keys)}টি API Key লোড হয়েছে)\n")
+          report_parts.append(f"\n## ২. AI ভিশন চেক রিপোর্ট (Gemini Keys: {len(gemini_keys)} | Groq: {'যুক্ত আছে' if groq_key else 'নেই'})\n")
 
-          if not keys:
-              report_parts.append("❌ GitHub Secrets-এ `GEMINI_API_KEYS` বা `GEMINI_API_KEY` পাওয়া যায়নি।\n")
-          else:
-              prompt = (
-                  "তুমি একজন অভিজ্ঞ 2D বাংলা অ্যানিমেশন ডিরেক্টর ও কোয়ালিটি অ্যাসিউরেন্স (QA) এক্সপার্ট। "
-                  "এই গ্রিড ছবিতে প্রতিটি শটের ওপরে শট নম্বর (s01, s02...) লেখা আছে। "
-                  "যেকোনো দৃশ্য (ঘর, রাস্তা, বাজার, অফিস, হাসপাতাল, নৌকা, মাঠ ইত্যাদি) বিবেচনা করে প্রতিটি শট খুঁটিয়ে দেখো এবং নিচের বিষয়গুলোর কোনোটিতে ভুল থাকলে শট নম্বরসহ বাংলায় রিপোর্ট দাও:\n"
-                  "১. পজিশন ও গ্রাউন্ডিং: কোনো চরিত্র কি শূন্যে ভাসছে, মেঝে/রাস্তা/সিঁড়ি/নৌকার পাটাতনের নিচে ঢুকে গেছে, নাকি পায়ের নিচে অস্বাভাবিক ফাঁকা জায়গা আছে?\n"
-                  "২. পোজ ও ফার্নিচারের সাথে মিল: বসা, শোয়া, দাঁড়ানো, হাঁটা বা হেলান দেওয়ার ক্ষেত্রে চরিত্র কি চেয়ার, সোফা, খাট, টেবিল বা গাড়ির সাথে ঠিকমতো মিলেছে? নাকি ফার্নিচার ভেদ করে ঢুকে গেছে (clipping) বা ওপরে ভেসে আছে?\n"
-                  "৩. স্কেল ও অনুপাত: চরিত্রের সাইজ কি ব্যাকগ্রাউন্ড (দরজা, জানালা, ফার্নিচার, গাড়ি) এবং পাশে থাকা অন্য চরিত্রদের তুলনায় স্বাভাবিক?\n"
-                  "৪. কনটিনিউটি: একই লোকেশনের পরপর শটে কোনো চরিত্র বা গুরুত্বপূর্ণ জিনিস কি হঠাৎ উধাও হয়ে গেছে বা হঠাৎ জায়গা বদলে ফেলেছে?\n"
-                  "৫. ওভারল্যাপ ও ধাক্কা: দুজন চরিত্র কি একজনের শরীরের ভেতর আরেকজন ঢুকে গেছে, বা কোনো চরিত্র কি টেবিল/খাট/দেয়ালের ওপর দাঁড়িয়ে পড়েছে?\n"
-                  "৬. প্রপস ও হাতের জিনিস: হাতের যেকোনো জিনিস (ব্যাগ, লাঠি, ফোন, কাপ, কাগজ, টাকা, খাবার, স্যালাইন ইত্যাদি) কি ঠিকমতো হাতে বা জায়গামতো আছে, নাকি শূন্যে ভাসছে?\n"
-                  "৭. ডায়ালগ বাবল, নামপ্লেট ও পপআপ: কোনো বাবল, কার্ড বা নামপ্লেট কি কারো মুখ ঢেকে দিয়েছে, ফ্রেমের বাইরে কেটে গেছে, বা দুটো লেখা একটার ওপর আরেকটা উঠে গেছে?\n"
-                  "৮. বাংলা লেখা ও ফন্ট: কোনো বাংলা শব্দ বা যুক্তবর্ণ কি মাঝখান থেকে ভেঙে নিচের লাইনে নেমে গেছে বা বিকৃত হয়েছে?\n"
-                  "৯. স্প্লিট স্ক্রিন ও ফ্রেমিং: স্প্লিট স্ক্রিনের কোনো অংশ কি কালো/ফাঁকা হয়ে গেছে? কোনো চরিত্রের মাথা বা শরীর কি অযথা কেটে গেছে?\n"
-                  "১০. সরাসরি সমাধান: প্রতিটি ভুলের পাশে শট নম্বর উল্লেখ করে ঠিক কত পিক্সেল ওপরে/নিচে/ডানে/বামে সরাতে হবে তা স্পষ্ট করে লেখো।\n"
-                  "যেসব শটে কোনো সমস্যা নেই সেগুলো লেখার দরকার নেই।"
-              )
+          prompt = (
+              "তুমি একজন অভিজ্ঞ 2D বাংলা অ্যানিমেশন ডিরেক্টর ও কোয়ালিটি অ্যাসিউরেন্স (QA) এক্সপার্ট। "
+              "এই গ্রিড ছবিতে প্রতিটি শটের ওপরে শট নম্বর (s01, s02...) লেখা আছে। "
+              "যেকোনো দৃশ্য (ঘর, রাস্তা, বাজার, অফিস, হাসপাতাল, নৌকা, মাঠ ইত্যাদি) বিবেচনা করে প্রতিটি শট খুঁটিয়ে দেখো এবং নিচের বিষয়গুলোর কোনোটিতে ভুল থাকলে শট নম্বরসহ বাংলায় রিপোর্ট দাও:\n"
+              "১. পজিশন ও গ্রাউন্ডিং: কোনো চরিত্র কি শূন্যে ভাসছে, মেঝে/রাস্তা/সিঁড়ি/নৌকার পাটাতনের নিচে ঢুকে গেছে, নাকি পায়ের নিচে অস্বাভাবিক ফাঁকা জায়গা আছে?\n"
+              "২. পোজ ও ফার্নিচারের সাথে মিল: বসা, শোয়া, দাঁড়ানো, হাঁটা বা হেলান দেওয়ার ক্ষেত্রে চরিত্র কি চেয়ার, সোফা, খাট, টেবিল বা গাড়ির সাথে ঠিকমতো মিলেছে? নাকি ফার্নিচার ভেদ করে ঢুকে গেছে (clipping) বা ওপরে ভেসে আছে?\n"
+              "৩. স্কেল ও অনুপাত: চরিত্রের সাইজ কি ব্যাকগ্রাউন্ড (দরজা, জানালা, ফার্নিচার, গাড়ি) এবং পাশে থাকা অন্য চরিত্রদের তুলনায় স্বাভাবিক?\n"
+              "৪. কনটিনিউটি: একই লোকেশনের পরপর শটে কোনো চরিত্র বা গুরুত্বপূর্ণ জিনিস কি হঠাৎ উধাও হয়ে গেছে বা হঠাৎ জায়গা বদলে ফেলেছে?\n"
+              "৫. ওভারল্যাপ ও ধাক্কা: দুজন চরিত্র কি একজনের শরীরের ভেতর আরেকজন ঢুকে গেছে, বা কোনো চরিত্র কি টেবিল/খাট/দেয়ালের ওপর দাঁড়িয়ে পড়েছে?\n"
+              "৬. প্রপস ও হাতের জিনিস: হাতের যেকোনো জিনিস (ব্যাগ, লাঠি, ফোন, কাপ, কাগজ, টাকা, খাবার, স্যালাইন ইত্যাদি) কি ঠিকমতো হাতে বা জায়গামতো আছে, নাকি শূন্যে ভাসছে?\n"
+              "৭. ডায়ালগ বাবল, নামপ্লেট ও পপআপ: কোনো বাবল, কার্ড বা নামপ্লেট কি কারো মুখ ঢেকে দিয়েছে, ফ্রেমের বাইরে কেটে গেছে, বা দুটো লেখা একটার ওপর আরেকটা উঠে গেছে?\n"
+              "৮. বাংলা লেখা ও ফন্ট: কোনো বাংলা শব্দ বা যুক্তবর্ণ কি মাঝখান থেকে ভেঙে নিচের লাইনে নেমে গেছে বা বিকৃত হয়েছে?\n"
+              "৯. স্প্লিট স্ক্রিন ও ফ্রেমিং: স্প্লিট স্ক্রিনের কোনো অংশ কি কালো/ফাঁকা হয়ে গেছে? কোনো চরিত্রের মাথা বা শরীর কি অযথা কেটে গেছে?\n"
+              "১০. সরাসরি সমাধান: প্রতিটি ভুলের পাশে শট নম্বর উল্লেখ করে ঠিক কত পিক্সেল ওপরে/নিচে/ডানে/বামে সরাতে হবে তা স্পষ্ট করে লেখো।\n"
+              "যেসব শটে কোনো সমস্যা নেই সেগুলো লেখার দরকার নেই।"
+          )
 
-              key_idx = 0
-              MAX_ROUNDS = 3
+          GROQ_VISION_MODELS = [
+              "meta-llama/llama-4-scout-17b-16e-instruct",
+              "meta-llama/llama-4-maverick-17b-128e-instruct"
+          ]
 
-              for gpath in grids:
-                  report_parts.append(f"### {os.path.basename(gpath)}\n")
-                  im = Image.open(gpath).convert("RGB")
-                  im.thumbnail((1100, 1400))
-                  buf = io.BytesIO()
-                  im.save(buf, format="JPEG", quality=78)
-                  b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
+          for gpath in grids:
+              report_parts.append(f"### {os.path.basename(gpath)}\n")
+              im = Image.open(gpath).convert("RGB")
+              im.thumbnail((1100, 1400))
+              buf = io.BytesIO()
+              im.save(buf, format="JPEG", quality=78)
+              b64 = base64.b64encode(buf.getvalue()).decode("utf-8")
 
+              success = False
+              last_err = ""
+
+              # ১. প্রথমে Gemini চেষ্টা করবে
+              for idx, api_key in enumerate(gemini_keys):
+                  url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={api_key}"
                   payload = {
                       "contents": [{
                           "parts": [
@@ -238,42 +242,64 @@ jobs:
                           ]
                       }]
                   }
-
-                  success = False
-                  last_err = ""
-
-                  for round_num in range(1, MAX_ROUNDS + 1):
-                      for attempt in range(len(keys)):
-                          cur_idx = (key_idx + attempt) % len(keys)
-                          api_key = keys[cur_idx]
-                          url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={api_key}"
-                          try:
-                              print(f"[{os.path.basename(gpath)}] Round {round_num} | Trying Key #{cur_idx + 1}...")
-                              resp = requests.post(url, json=payload, timeout=120)
-                              if resp.status_code == 200:
-                                  txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                                  report_parts.append(txt + "\n\n")
-                                  key_idx = cur_idx
-                                  success = True
-                                  print(f"✅ Success with Key #{cur_idx + 1}")
-                                  break
-                              else:
-                                  last_err = f"API Error ({resp.status_code}): {resp.text[:160]}"
-                                  print(f"⚠️ Key #{cur_idx + 1} failed ({resp.status_code}), switching...")
-                                  time.sleep(3)
-                          except Exception as e:
-                              last_err = f"{type(e).__name__}: {str(e)[:140]}"
-                              print(f"⚠️ Key #{cur_idx + 1} exception, switching...")
-                              time.sleep(3)
-
-                      if success:
+                  try:
+                      print(f"[{os.path.basename(gpath)}] Trying Gemini Key #{idx + 1}...")
+                      resp = requests.post(url, json=payload, timeout=75)
+                      if resp.status_code == 200:
+                          txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                          report_parts.append(txt + "\n\n")
+                          success = True
+                          print(f"✅ Gemini Key #{idx + 1} Success")
                           break
-                      if round_num < MAX_ROUNDS:
-                          print(f"⏳ ৫ সেকেন্ড পর আবার রাউন্ড {round_num + 1} শুরু হবে...")
-                          time.sleep(5)
+                      else:
+                          last_err = f"Gemini ({resp.status_code}): {resp.text[:140]}"
+                          print(f"⚠️ {last_err}")
+                          time.sleep(2)
+                  except Exception as e:
+                      last_err = f"Gemini {type(e).__name__}"
+                      print(f"⚠️ {last_err}")
 
-                  if not success:
-                      report_parts.append(f"⚠️ সব চেষ্টার পরও এরর হয়েছে: {last_err}\n\n")
+              # ২. Gemini ব্যর্থ হলে সাথে সাথে Groq Vision-এ সুইচ করবে
+              if not success and groq_key:
+                  for model_name in GROQ_VISION_MODELS:
+                      try:
+                          print(f"[{os.path.basename(gpath)}] Switching to Groq ({model_name})...")
+                          resp = requests.post(
+                              "https://api.groq.com/openai/v1/chat/completions",
+                              headers={
+                                  "Authorization": f"Bearer {groq_key}",
+                                  "Content-Type": "application/json"
+                              },
+                              json={
+                                  "model": model_name,
+                                  "messages": [{
+                                      "role": "user",
+                                      "content": [
+                                          {"type": "text", "text": prompt},
+                                          {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
+                                      ]
+                                  }],
+                                  "temperature": 0.2,
+                                  "max_tokens": 2048
+                              },
+                              timeout=60
+                          )
+                          if resp.status_code == 200:
+                              txt = resp.json()["choices"][0]["message"]["content"]
+                              report_parts.append(f"*(Groq Vision: `{model_name}`)*\n\n" + txt + "\n\n")
+                              success = True
+                              print(f"✅ Groq ({model_name}) Success")
+                              break
+                          else:
+                              last_err = f"Groq ({resp.status_code}): {resp.text[:140]}"
+                              print(f"⚠️ {last_err}")
+                              time.sleep(2)
+                      except Exception as e:
+                          last_err = f"Groq {type(e).__name__}: {str(e)[:120]}"
+                          print(f"⚠️ {last_err}")
+
+              if not success:
+                  report_parts.append(f"⚠️ সব API চেষ্টার পরও এরর হয়েছে: {last_err}\n\n")
 
           full_report = "\n".join(report_parts)
           with open("out/bug_report.md", "w", encoding="utf-8") as f:
@@ -286,24 +312,22 @@ jobs:
           EOF
 
       # ==========================================
-      # ধাপ ৩.৫: AUTO-FIX — রিপোর্ট পড়ে নিজেই কোড ঠিক করা + নতুন গ্রিড + ফিক্সড ZIP
+      # ধাপ ৩.৫: AUTO-FIX (Gemini + Groq Fallback)
       # ==========================================
       - name: Step 3.5 - Auto-Fix fullData.ts & Rebuild Grids + Fixed ZIP
         if: ${{ github.event.inputs.mode == 'auto-fix' }}
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         working-directory: ${{ steps.unzip_project.outputs.project_dir }}
         run: |
           python3 - << 'EOF'
           import os, re, time, json, zipfile, requests
 
           raw_keys = os.environ.get("GEMINI_API_KEYS", "") + "\n" + os.environ.get("GEMINI_API_KEY", "")
-          keys = []
-          for k in re.split(r'[,\s]+', raw_keys.strip()):
-              k = k.strip()
-              if k and k not in keys:
-                  keys.append(k)
+          gemini_keys = list(dict.fromkeys([k.strip() for k in re.split(r'[,\s]+', raw_keys.strip()) if k.strip()]))
+          groq_key = os.environ.get("GROQ_API_KEY", "").strip()
 
           with open("out/bug_report.md", "r", encoding="utf-8") as f:
               bug_report = f.read()
@@ -315,49 +339,87 @@ jobs:
           idx = fd_text.index(marker)
           shots = json.loads(fd_text[idx + len(marker):].strip().rstrip(';'))
 
+          # শুধু প্রয়োজনীয় কোঅর্ডিনেট ডেটা পাঠানো (যাতে Groq টোকেন লিমিটের মধ্যে সহজেই ফিট হয়)
+          compact_shots = []
+          for s in shots:
+              compact_shots.append({
+                  "id": s["id"],
+                  "bg": s.get("bg"),
+                  "chars": [{"idx": i, "key": c.get("key"), "x": c.get("x"), "bottom": c.get("bottom", 725), "pose": c.get("pose")} for i, c in enumerate(s.get("chars", []))],
+                  "bubble": s.get("bubble")
+              })
+
           fix_prompt = (
               "You are a Remotion 2D animation code fixer. Canvas coordinate space is 720x900 (x: 0..720, y/bottom: 0..900). "
               "Note: larger `bottom` moves a character DOWN; smaller `bottom` moves a character UP.\n\n"
-              "Read this QA bug report and the current SHOTS_FULL JSON, then return ONLY a valid JSON object with safe numeric patches to fix positioning, grounding, overlap, bubble placement, or zoom/focus.\n"
+              "Read this QA bug report and the current compact SHOTS_FULL JSON, then return ONLY a valid JSON object with safe numeric patches to fix positioning, grounding, overlap, or bubble placement.\n"
               "Format strictly as:\n"
               '{"fixes": [{"shot_id": "s50", "char_index": 0, "set_x": 360, "set_bottom": 750, "set_tilt": 0, "bubble_y": 220, "bubble_speakerX": 300, "reason": "short Bangla note"}]}\n'
               "Only include fields that actually need changing. Do NOT add markdown fences or extra text. If nothing needs fixing, return {\"fixes\": []}.\n\n"
               "=== BUG REPORT ===\n" + bug_report + "\n\n"
-              "=== CURRENT SHOTS_FULL ===\n" + json.dumps(shots, ensure_ascii=False)
+              "=== CURRENT SHOTS ===\n" + json.dumps(compact_shots, ensure_ascii=False)
           )
 
-          payload = {
-              "contents": [{"parts": [{"text": fix_prompt}]}],
-              "generationConfig": {"responseMimeType": "application/json"}
-          }
-
-          applied_logs = []
           fixes_data = {"fixes": []}
+          done = False
+          used_engine = ""
 
-          for round_num in range(1, 4):
-              done = False
-              for i, api_key in enumerate(keys):
-                  url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={api_key}"
+          # ১. প্রথমে Gemini চেষ্টা
+          for i, api_key in enumerate(gemini_keys):
+              url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={api_key}"
+              try:
+                  print(f"[Auto-Fix] Trying Gemini Key #{i + 1}...")
+                  resp = requests.post(
+                      url,
+                      json={
+                          "contents": [{"parts": [{"text": fix_prompt}]}],
+                          "generationConfig": {"responseMimeType": "application/json"}
+                      },
+                      timeout=75
+                  )
+                  if resp.status_code == 200:
+                      raw_txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+                      raw_txt = re.sub(r'^```(?:json)?\s*|\s*```$', '', raw_txt, flags=re.S)
+                      fixes_data = json.loads(raw_txt)
+                      done = True
+                      used_engine = "Gemini"
+                      print("✅ Auto-Fix plan received from Gemini!")
+                      break
+              except Exception as e:
+                  print(f"⚠️ Gemini Key #{i + 1} error: {e}")
+
+          # ২. Gemini ব্যর্থ হলে Groq Llama 3.3 70B-এ সুইচ
+          if not done and groq_key:
+              for gmodel in ["llama-3.3-70b-versatile", "meta-llama/llama-4-scout-17b-16e-instruct"]:
                   try:
-                      print(f"[Auto-Fix] Round {round_num} | Trying Key #{i + 1}...")
-                      resp = requests.post(url, json=payload, timeout=120)
+                      print(f"[Auto-Fix] Switching to Groq ({gmodel})...")
+                      resp = requests.post(
+                          "https://api.groq.com/openai/v1/chat/completions",
+                          headers={
+                              "Authorization": f"Bearer {groq_key}",
+                              "Content-Type": "application/json"
+                          },
+                          json={
+                              "model": gmodel,
+                              "messages": [{"role": "user", "content": fix_prompt}],
+                              "response_format": {"type": "json_object"},
+                              "temperature": 0.1
+                          },
+                          timeout=60
+                      )
                       if resp.status_code == 200:
-                          raw_txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-                          raw_txt = re.sub(r'^```(?:json)?\s*|\s*```$', '', raw_txt, flags=re.S)
+                          raw_txt = resp.json()["choices"][0]["message"]["content"].strip()
                           fixes_data = json.loads(raw_txt)
                           done = True
-                          print("✅ Auto-Fix plan received!")
+                          used_engine = f"Groq ({gmodel})"
+                          print(f"✅ Auto-Fix plan received from {used_engine}!")
                           break
                       else:
-                          print(f"⚠️ Key #{i + 1} failed ({resp.status_code}), switching...")
-                          time.sleep(3)
+                          print(f"⚠️ Groq ({resp.status_code}): {resp.text[:160]}")
                   except Exception as e:
-                      print(f"⚠️ Key #{i + 1} error: {e}")
-                      time.sleep(3)
-              if done:
-                  break
-              time.sleep(5)
+                      print(f"⚠️ Groq error: {e}")
 
+          applied_logs = []
           shot_map = {s["id"]: s for s in shots}
           for fx in fixes_data.get("fixes", []):
               sid = fx.get("shot_id")
@@ -382,13 +444,11 @@ jobs:
               reason = fx.get("reason", "পজিশন আপডেট")
               applied_logs.append(f"- **{sid}:** {reason}")
 
-          # Save patched fullData.ts
           new_fd = fd_text[:idx] + marker + json.dumps(shots, ensure_ascii=False, indent=2) + ";\n"
           with open("src/fullData.ts", "w", encoding="utf-8") as f:
               f.write(new_fd)
 
-          # Append Auto-Fix log to bug_report.md
-          fix_summary = "\n## ৩. অটো-ফিক্স রিপোর্ট (যা যা নিজেই ঠিক করা হয়েছে)\n\n"
+          fix_summary = f"\n## ৩. অটো-ফিক্স রিপোর্ট (ইঞ্জিন: {used_engine or 'কোনোটিই নয়'})\n\n"
           if applied_logs:
               fix_summary += "\n".join(applied_logs) + "\n"
           else:
@@ -402,7 +462,6 @@ jobs:
               with open(summary_file, "a", encoding="utf-8") as sf:
                   sf.write(fix_summary)
 
-          # Package fixed project as out/fixed_project.zip (excluding node_modules & out)
           with zipfile.ZipFile("out/fixed_project.zip", "w", zipfile.ZIP_DEFLATED) as zf:
               for root, dirs, files in os.walk("."):
                   dirs[:] = [d for d in dirs if d not in ("node_modules", "out", ".git")]

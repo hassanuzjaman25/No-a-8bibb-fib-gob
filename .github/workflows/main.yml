@@ -171,9 +171,9 @@ jobs:
           EOF
 
       # ==========================================
-      # ধাপ ৩: মাস্টার ১০-পয়েন্ট AI ভিশন QA (Gemini + Groq Fallback)
+      # ধাপ ৩: মাস্টার ১০-পয়েন্ট AI ভিশন QA (Gemini Multi-Model + Groq Fallback)
       # ==========================================
-      - name: Step 3 - Master AI Vision Bug Finder (Gemini + Groq)
+      - name: Step 3 - Master AI Vision Bug Finder (Multi-Model + Groq)
         if: ${{ (github.event.inputs.mode || 'qa-check') == 'qa-check' || github.event.inputs.mode == 'auto-fix' }}
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
@@ -186,8 +186,7 @@ jobs:
           from PIL import Image
 
           raw_keys = os.environ.get("GEMINI_API_KEYS", "") + "\n" + os.environ.get("GEMINI_API_KEY", "")
-          gemini_keys = [k.strip() for k in re.split(r'[,\s]+', raw_keys.strip()) if k.strip()]
-          gemini_keys = list(dict.fromkeys(gemini_keys))
+          gemini_keys = list(dict.fromkeys([k.strip() for k in re.split(r'[,\s]+', raw_keys.strip()) if k.strip()]))
           groq_key = os.environ.get("GROQ_API_KEY", "").strip()
 
           grids = sorted(glob.glob("out/grids/grid_page_*.png"))
@@ -215,9 +214,15 @@ jobs:
               "যেসব শটে কোনো সমস্যা নেই সেগুলো লেখার দরকার নেই।"
           )
 
+          GEMINI_MODELS = [
+              "gemini-2.5-flash",
+              "gemini-2.5-flash-lite",
+              "gemini-2.0-flash",
+              "gemini-3.8-flash"
+          ]
+
           GROQ_VISION_MODELS = [
-              "meta-llama/llama-4-scout-17b-16e-instruct",
-              "meta-llama/llama-4-maverick-17b-128e-instruct"
+              "meta-llama/llama-4-scout-17b-16e-instruct"
           ]
 
           for gpath in grids:
@@ -231,35 +236,38 @@ jobs:
               success = False
               last_err = ""
 
-              # ১. প্রথমে Gemini চেষ্টা করবে
-              for idx, api_key in enumerate(gemini_keys):
-                  url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={api_key}"
-                  payload = {
-                      "contents": [{
-                          "parts": [
-                              {"text": prompt},
-                              {"inline_data": {"mime_type": "image/jpeg", "data": b64}}
-                          ]
-                      }]
-                  }
-                  try:
-                      print(f"[{os.path.basename(gpath)}] Trying Gemini Key #{idx + 1}...")
-                      resp = requests.post(url, json=payload, timeout=75)
-                      if resp.status_code == 200:
-                          txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-                          report_parts.append(txt + "\n\n")
-                          success = True
-                          print(f"✅ Gemini Key #{idx + 1} Success")
-                          break
-                      else:
-                          last_err = f"Gemini ({resp.status_code}): {resp.text[:140]}"
+              # ১. প্রথমে Gemini-র সব মডেল ও Key চেষ্টা করবে
+              for model_name in GEMINI_MODELS:
+                  if success:
+                      break
+                  for idx, api_key in enumerate(gemini_keys):
+                      url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+                      payload = {
+                          "contents": [{
+                              "parts": [
+                                  {"text": prompt},
+                                  {"inline_data": {"mime_type": "image/jpeg", "data": b64}}
+                              ]
+                          }]
+                      }
+                      try:
+                          print(f"[{os.path.basename(gpath)}] Trying {model_name} (Key #{idx + 1})...")
+                          resp = requests.post(url, json=payload, timeout=75)
+                          if resp.status_code == 200:
+                              txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                              report_parts.append(f"*(Model: `{model_name}`)*\n\n" + txt + "\n\n")
+                              success = True
+                              print(f"✅ {model_name} (Key #{idx + 1}) Success")
+                              break
+                          else:
+                              last_err = f"{model_name} ({resp.status_code}): {resp.text[:140]}"
+                              print(f"⚠️ {last_err}")
+                              time.sleep(2)
+                      except Exception as e:
+                          last_err = f"{model_name} {type(e).__name__}"
                           print(f"⚠️ {last_err}")
-                          time.sleep(2)
-                  except Exception as e:
-                      last_err = f"Gemini {type(e).__name__}"
-                      print(f"⚠️ {last_err}")
 
-              # ২. Gemini ব্যর্থ হলে সাথে সাথে Groq Vision-এ সুইচ করবে
+              # ২. সব Gemini মডেল ব্যর্থ হলে Groq Vision-এ সুইচ করবে
               if not success and groq_key:
                   for model_name in GROQ_VISION_MODELS:
                       try:
@@ -312,7 +320,7 @@ jobs:
           EOF
 
       # ==========================================
-      # ধাপ ৩.৫: AUTO-FIX (Gemini + Groq Fallback)
+      # ধাপ ৩.৫: AUTO-FIX (Gemini Multi-Model + Groq Fallback)
       # ==========================================
       - name: Step 3.5 - Auto-Fix fullData.ts & Rebuild Grids + Fixed ZIP
         if: ${{ github.event.inputs.mode == 'auto-fix' }}
@@ -339,7 +347,6 @@ jobs:
           idx = fd_text.index(marker)
           shots = json.loads(fd_text[idx + len(marker):].strip().rstrip(';'))
 
-          # শুধু প্রয়োজনীয় কোঅর্ডিনেট ডেটা পাঠানো (যাতে Groq টোকেন লিমিটের মধ্যে সহজেই ফিট হয়)
           compact_shots = []
           for s in shots:
               compact_shots.append({
@@ -364,29 +371,42 @@ jobs:
           done = False
           used_engine = ""
 
-          # ১. প্রথমে Gemini চেষ্টা
-          for i, api_key in enumerate(gemini_keys):
-              url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key={api_key}"
-              try:
-                  print(f"[Auto-Fix] Trying Gemini Key #{i + 1}...")
-                  resp = requests.post(
-                      url,
-                      json={
-                          "contents": [{"parts": [{"text": fix_prompt}]}],
-                          "generationConfig": {"responseMimeType": "application/json"}
-                      },
-                      timeout=75
-                  )
-                  if resp.status_code == 200:
-                      raw_txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-                      raw_txt = re.sub(r'^```(?:json)?\s*|\s*```$', '', raw_txt, flags=re.S)
-                      fixes_data = json.loads(raw_txt)
-                      done = True
-                      used_engine = "Gemini"
-                      print("✅ Auto-Fix plan received from Gemini!")
-                      break
-              except Exception as e:
-                  print(f"⚠️ Gemini Key #{i + 1} error: {e}")
+          GEMINI_MODELS = [
+              "gemini-2.5-flash",
+              "gemini-2.5-flash-lite",
+              "gemini-2.0-flash",
+              "gemini-3.8-flash"
+          ]
+
+          # ১. প্রথমে Gemini-র সব মডেল ও Key চেষ্টা
+          for model_name in GEMINI_MODELS:
+              if done:
+                  break
+              for i, api_key in enumerate(gemini_keys):
+                  url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+                  try:
+                      print(f"[Auto-Fix] Trying {model_name} (Key #{i + 1})...")
+                      resp = requests.post(
+                          url,
+                          json={
+                              "contents": [{"parts": [{"text": fix_prompt}]}],
+                              "generationConfig": {"responseMimeType": "application/json"}
+                          },
+                          timeout=75
+                      )
+                      if resp.status_code == 200:
+                          raw_txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
+                          raw_txt = re.sub(r'^```(?:json)?\s*|\s*```$', '', raw_txt, flags=re.S)
+                          fixes_data = json.loads(raw_txt)
+                          done = True
+                          used_engine = f"Gemini ({model_name})"
+                          print(f"✅ Auto-Fix plan received from {used_engine}!")
+                          break
+                      else:
+                          print(f"⚠️ {model_name} Key #{i + 1} ({resp.status_code})")
+                          time.sleep(2)
+                  except Exception as e:
+                      print(f"⚠️ {model_name} Key #{i + 1} error: {e}")
 
           # ২. Gemini ব্যর্থ হলে Groq Llama 3.3 70B-এ সুইচ
           if not done and groq_key:

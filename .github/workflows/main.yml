@@ -615,6 +615,7 @@ jobs:
             ${{ steps.unzip_project.outputs.project_dir }}/out/bug_report.md
             ${{ steps.unzip_project.outputs.project_dir }}/out/fix_report.md
             ${{ steps.unzip_project.outputs.project_dir }}/out/grids/*.png
+            ${{ steps.unzip_project.outputs.project_dir }}/out/stills/*.png
 
       # ==========================================
       # ধাপ ৭: রিপোর্টগুলো রিপোতে ফেরত দেওয়া

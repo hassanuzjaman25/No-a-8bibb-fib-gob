@@ -1,0 +1,163 @@
+name: Render Remotion Video (Stills & Full)
+
+on:
+  push:
+    paths:
+      - '**.zip'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'কী চালাতে চান?'
+        required: true
+        default: 'grid'
+        type: choice
+        options:
+          - grid
+          - full
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Find and Unzip the latest ZIP project
+        id: unzip_project
+        run: |
+          # ১. শেষ কমিটে কোন .zip এসেছে — ওইটাই সবার লাস্টে আপলোড করা ফাইল (নাম যাই হোক)
+          ZIP_FILE=$(git log -1 --diff-filter=AM --name-only --pretty=format: -- '*.zip' | head -n 1)
+
+          # ২. শেষ কমিটে zip না থাকলে (যেমন manual run) — আগের নিয়মে সবচেয়ে নতুনটা
+          if [ -z "$ZIP_FILE" ] || [ ! -f "$ZIP_FILE" ]; then
+            ZIP_FILE=$(find . -maxdepth 2 -type f -name "*.zip" -printf "%T@ %p\n" | sort -nr | head -n 1 | cut -d' ' -f2-)
+          fi
+
+          if [ -z "$ZIP_FILE" ]; then
+            echo "❌ রিপোজিটরিতে কোনো .zip ফাইল পাওয়া যায়নি!"
+            exit 1
+          fi
+          echo "✅ পাওয়া গেছে: $ZIP_FILE"
+
+          rm -rf work_project
+          mkdir -p work_project
+          unzip -q "$ZIP_FILE" -d work_project
+
+          PKG_PATH=$(find work_project -maxdepth 3 -name "package.json" | head -n 1)
+          if [ -z "$PKG_PATH" ]; then
+            echo "❌ জিপের ভেতরে package.json পাওয়া যায়নি!"
+            exit 1
+          fi
+
+          PROJ_DIR=$(dirname "$PKG_PATH")
+          echo "project_dir=$PROJ_DIR" >> $GITHUB_OUTPUT
+          echo "zip_base=$(basename "$ZIP_FILE" .zip | tr ' ' '_')" >> $GITHUB_OUTPUT
+
+      - name: Install dependencies
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        run: npm install
+
+      # ==========================================
+      # ধাপ ২: স্টিল তৈরি — প্রতি শটের একটা করে WebP ছবি (সিন বাই সিন)
+      # ==========================================
+      - name: Step 2 - Generate Stills
+        if: ${{ (github.event.inputs.mode || 'grid') == 'grid' }}
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        run: |
+          pip install -q pillow
+          mkdir -p out/stills
+
+          python3 - << 'EOF'
+          import re, json
+          with open('src/fullData.ts', 'r', encoding='utf-8') as f:
+              text = f.read()
+          m = re.search(r'export const SHOTS_FULL[^=]*=\s*(\[[\s\S]*\]);', text)
+          shots = json.loads(m.group(1))
+          with open('out/frames.txt', 'w', encoding='utf-8') as out:
+              for sh in shots:
+                  mid_sec = (sh['start'] + sh['end']) / 2.0
+                  frame = int(round(mid_sec * 30))
+                  out.write(f"{sh['id']} {frame}\n")
+          print(f"{len(shots)} shots")
+          EOF
+
+          cat out/frames.txt | xargs -n 2 -P 4 bash -c '
+            ID="$1"
+            FRAME="$2"
+            npx remotion still src/index.ts Main "out/stills/${ID}.png" --frame="$FRAME" --scale=1.0 --log=error
+          ' _
+
+          # PNG স্টিলগুলো lossless WebP-তে বদলানো (পিক্সেল হুবহু একই, সাইজ ছোট)
+          python3 - << 'EOF'
+          import glob, os
+          from PIL import Image
+          for p in glob.glob("out/stills/*.png"):
+              Image.open(p).save(p[:-4] + ".webp", "WEBP", lossless=True)
+              os.remove(p)
+          print("Stills converted to WebP (lossless)")
+          EOF
+
+      # ==========================================
+      # ধাপ ৩: ফুল ভিডিও রেন্ডার
+      # ==========================================
+      - name: Step 3 - Render Full Video
+        if: ${{ github.event.inputs.mode == 'full' }}
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts Main out/video.mp4 --log=error
+
+      # ==========================================
+      # ধাপ ৪: স্টিল WebP গুলো ভার্সন-নামের ZIP-এ ভরা (ফ্ল্যাট — s01.webp, s02.webp...)
+      # ==========================================
+      - name: Step 4 - Package Stills into Versioned ZIP
+        if: always()
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        env:
+          ZIP_BASE: ${{ steps.unzip_project.outputs.zip_base }}
+        run: |
+          if [ ! -d out/stills ]; then
+            echo "কোনো স্টিল WebP নেই — ZIP বানানো হচ্ছে না।"
+            exit 0
+          fi
+          ZIP_BASE="${ZIP_BASE:-project}"
+          ZIP_NAME="${ZIP_BASE}-stills-run-${GITHUB_RUN_NUMBER}.zip"
+          cd out/stills
+          if ! ls *.webp >/dev/null 2>&1; then
+            echo "কোনো স্টিল WebP নেই — ZIP বানানো হচ্ছে না।"
+            exit 0
+          fi
+          zip -q "$ZIP_NAME" *.webp
+          mv "$ZIP_NAME" ..
+          cd ..
+          echo "✅ $ZIP_NAME তৈরি হয়েছে।"
+          ls -la "$ZIP_NAME"
+
+      # ==========================================
+      # ধাপ ৫: রিলিজে আপলোড
+      # ==========================================
+      - name: Step 5 - Upload to GitHub Release
+        if: always()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: run-${{ github.run_number }}
+          name: "Remotion Run #${{ github.run_number }}"
+          body: |
+            সোর্স ZIP থেকে স্টিল / ভিডিও রেন্ডার করা হয়েছে।
+            Mode: ${{ github.event.inputs.mode || 'grid' }}
+            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          fail_on_unmatched_files: false
+          files: |
+            ${{ steps.unzip_project.outputs.project_dir }}/out/*.mp4
+            ${{ steps.unzip_project.outputs.project_dir }}/out/*-stills-run-*.zip

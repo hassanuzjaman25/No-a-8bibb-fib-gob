@@ -9,7 +9,7 @@ on:
       mode:
         description: 'কী চালাতে চান?'
         required: true
-        default: 'auto-fix'
+        default: 'grid'
         type: choice
         options:
           - auto-fix
@@ -65,6 +65,7 @@ jobs:
 
           PROJ_DIR=$(dirname "$PKG_PATH")
           echo "project_dir=$PROJ_DIR" >> $GITHUB_OUTPUT
+          echo "zip_base=$(basename "$ZIP_FILE" .zip | tr ' ' '_')" >> $GITHUB_OUTPUT
 
       - name: Install dependencies
         working-directory: ${{ steps.unzip_project.outputs.project_dir }}
@@ -74,7 +75,7 @@ jobs:
       # ধাপ ১: অটো ম্যাথ ও জ্যামিতি চেকার
       # ==========================================
       - name: Step 1 - Auto Math & Geometry QA
-        if: ${{ (github.event.inputs.mode || 'qa-check') == 'qa-check' || github.event.inputs.mode == 'auto-fix' }}
+        if: ${{ (github.event.inputs.mode || 'grid') == 'qa-check' || (github.event.inputs.mode || 'grid') == 'auto-fix' }}
         working-directory: ${{ steps.unzip_project.outputs.project_dir }}
         run: |
           mkdir -p out
@@ -125,7 +126,7 @@ jobs:
       # ধাপ ২: স্টিল-গ্রিড তৈরি (Before Fix)
       # ==========================================
       - name: Step 2 - Generate Still-Grids
-        if: ${{ (github.event.inputs.mode || 'qa-check') == 'qa-check' || github.event.inputs.mode == 'auto-fix' || github.event.inputs.mode == 'grid' }}
+        if: ${{ (github.event.inputs.mode || 'grid') == 'qa-check' || (github.event.inputs.mode || 'grid') == 'auto-fix' || (github.event.inputs.mode || 'grid') == 'grid' }}
         working-directory: ${{ steps.unzip_project.outputs.project_dir }}
         run: |
           pip install -q pillow requests
@@ -147,7 +148,7 @@ jobs:
           cat out/frames.txt | xargs -n 2 -P 4 bash -c '
             ID="$1"
             FRAME="$2"
-            npx remotion still src/index.ts Main "out/stills/${ID}.png" --frame="$FRAME" --scale=0.5 --log=error
+            npx remotion still src/index.ts Main "out/stills/${ID}.png" --frame="$FRAME" --scale=1.0 --log=error
           ' _
 
           python3 - << 'EOF'
@@ -157,11 +158,14 @@ jobs:
           with open('out/frames.txt', 'r', encoding='utf-8') as f:
               items = [line.strip().split() for line in f if line.strip()]
 
-          COLS, ROWS = 4, 4
-          PER_PAGE = COLS * ROWS
+          # বসের নিয়ম: মোট শট / 10 = প্রতি পেজে শট (সর্বোচ্চ 10টা); 100-র বেশি শট হলে পেজ বাড়বে
+          PER_PAGE = min(10, math.ceil(len(items) / 10)) if items else 10
+          COLS = 4
+          ROWS = math.ceil(PER_PAGE / COLS)
           TILE_W, TILE_H = 360, 450
           HEADER_H = 34
           PAD = 12
+          print(f"Grid: {len(items)} shots, {PER_PAGE} per page, {math.ceil(len(items) / PER_PAGE)} pages")
 
           for p in range(math.ceil(len(items) / PER_PAGE)):
               chunk = items[p*PER_PAGE : (p+1)*PER_PAGE]
@@ -183,7 +187,7 @@ jobs:
       # ধাপ ৩: মাস্টার ১০-পয়েন্ট AI ভিশন QA (Gemini + OpenRouter Auto-Fallback)
       # ==========================================
       - name: Step 3 - Master AI Vision Bug Finder (Gemini + OpenRouter)
-        if: ${{ (github.event.inputs.mode || 'qa-check') == 'qa-check' || github.event.inputs.mode == 'auto-fix' }}
+        if: ${{ (github.event.inputs.mode || 'grid') == 'qa-check' || (github.event.inputs.mode || 'grid') == 'auto-fix' }}
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -337,7 +341,7 @@ jobs:
       # ধাপ ৩.৫: AUTO-FIX (OpenRouter + Gemini Fallback)
       # ==========================================
       - name: Step 3.5 - Auto-Fix fullData.ts & Rebuild Grids + Fixed ZIP
-        if: ${{ (github.event.inputs.mode || 'auto-fix') == 'auto-fix' }}
+        if: ${{ (github.event.inputs.mode || 'grid') == 'auto-fix' }}
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -522,7 +526,7 @@ jobs:
       # ধাপ ৪: ফিক্সের পর গ্রিড আবার বানানো (After Fix)
       # ==========================================
       - name: Step 4 - Rebuild Grids After Fix
-        if: ${{ (github.event.inputs.mode || 'auto-fix') == 'auto-fix' }}
+        if: ${{ (github.event.inputs.mode || 'grid') == 'auto-fix' }}
         working-directory: ${{ steps.unzip_project.outputs.project_dir }}
         run: |
           pip install -q pillow requests
@@ -545,7 +549,7 @@ jobs:
           cat out/frames.txt | xargs -n 2 -P 4 bash -c '
             ID="$1"
             FRAME="$2"
-            npx remotion still src/index.ts Main "out/stills/${ID}.png" --frame="$FRAME" --scale=0.5 --log=error
+            npx remotion still src/index.ts Main "out/stills/${ID}.png" --frame="$FRAME" --scale=1.0 --log=error
           ' _
 
           python3 - << 'EOF'
@@ -555,11 +559,14 @@ jobs:
           with open('out/frames.txt', 'r', encoding='utf-8') as f:
               items = [line.strip().split() for line in f if line.strip()]
 
-          COLS, ROWS = 4, 4
-          PER_PAGE = COLS * ROWS
+          # বসের নিয়ম: মোট শট / 10 = প্রতি পেজে শট (সর্বোচ্চ 10টা); 100-র বেশি শট হলে পেজ বাড়বে
+          PER_PAGE = min(10, math.ceil(len(items) / 10)) if items else 10
+          COLS = 4
+          ROWS = math.ceil(PER_PAGE / COLS)
           TILE_W, TILE_H = 360, 450
           HEADER_H = 34
           PAD = 12
+          print(f"Grid: {len(items)} shots, {PER_PAGE} per page, {math.ceil(len(items) / PER_PAGE)} pages")
 
           for p in range(math.ceil(len(items) / PER_PAGE)):
               chunk = items[p*PER_PAGE : (p+1)*PER_PAGE]
@@ -595,6 +602,30 @@ jobs:
           npx remotion render src/index.ts Main out/video.mp4 --log=error
 
       # ==========================================
+      # ধাপ ৫.৫: স্টিল PNG গুলো ভার্সন-নামের ZIP-এ ভরা
+      # ==========================================
+      - name: Step 5.5 - Package Stills into Versioned ZIP
+        if: always()
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        env:
+          ZIP_BASE: ${{ steps.unzip_project.outputs.zip_base }}
+        run: |
+          if [ ! -d out/stills ]; then
+            echo "কোনো স্টিল PNG নেই — ZIP বানানো হচ্ছে না।"
+            exit 0
+          fi
+          ZIP_BASE="${ZIP_BASE:-project}"
+          ZIP_NAME="${ZIP_BASE}-stills-run-${GITHUB_RUN_NUMBER}.zip"
+          cd out
+          if [ -d grids ]; then
+            zip -q -r "$ZIP_NAME" stills grids
+          else
+            zip -q -r "$ZIP_NAME" stills
+          fi
+          echo "✅ $ZIP_NAME তৈরি হয়েছে।"
+          ls -la "$ZIP_NAME"
+
+      # ==========================================
       # ধাপ ৬: রিপোর্ট, গ্রিড, ভিডিও রিলিজে আপলোড
       # ==========================================
       - name: Step 6 - Upload to GitHub Release
@@ -614,8 +645,7 @@ jobs:
             ${{ steps.unzip_project.outputs.project_dir }}/out/math_report.md
             ${{ steps.unzip_project.outputs.project_dir }}/out/bug_report.md
             ${{ steps.unzip_project.outputs.project_dir }}/out/fix_report.md
-            ${{ steps.unzip_project.outputs.project_dir }}/out/grids/*.png
-            ${{ steps.unzip_project.outputs.project_dir }}/out/stills/*.png
+            ${{ steps.unzip_project.outputs.project_dir }}/out/*-stills-run-*.zip
 
       # ==========================================
       # ধাপ ৭: রিপোর্টগুলো রিপোতে ফেরত দেওয়া

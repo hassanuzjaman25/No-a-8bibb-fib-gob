@@ -595,15 +595,26 @@ jobs:
           npx remotion render src/index.ts Main out/video.mp4 --log=error
 
       # ==========================================
-      # ধাপ ৬: রিপোর্ট, গ্রিড, ভিডিও আপলোড
+      # ধাপ ৬: রিপোর্ট, গ্রিড, ভিডিও রিলিজে আপলোড
       # ==========================================
-      - name: Step 6 - Upload Artifacts
+      - name: Step 6 - Upload to GitHub Release
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: softprops/action-gh-release@v2
         with:
-          name: remotion-qa-output
-          path: ${{ steps.unzip_project.outputs.project_dir }}/out/
-          if-no-files-found: warn
+          tag_name: qa-run-${{ github.run_number }}
+          name: "Remotion QA #${{ github.run_number }}"
+          body: |
+            সোর্স ZIP থেকে অটো-QA / অটো-ফিক্স / রেন্ডার করা হয়েছে।
+            Mode: ${{ github.event.inputs.mode || 'auto-fix' }}
+            Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          fail_on_unmatched_files: false
+          files: |
+            ${{ steps.unzip_project.outputs.project_dir }}/out/*.mp4
+            ${{ steps.unzip_project.outputs.project_dir }}/out/fixed-project.zip
+            ${{ steps.unzip_project.outputs.project_dir }}/out/math_report.md
+            ${{ steps.unzip_project.outputs.project_dir }}/out/bug_report.md
+            ${{ steps.unzip_project.outputs.project_dir }}/out/fix_report.md
+            ${{ steps.unzip_project.outputs.project_dir }}/out/grids/*.png
 
       # ==========================================
       # ধাপ ৭: রিপোর্টগুলো রিপোতে ফেরত দেওয়া

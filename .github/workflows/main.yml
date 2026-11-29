@@ -67,6 +67,22 @@ jobs:
           echo "project_dir=$PROJ_DIR" >> $GITHUB_OUTPUT
           echo "zip_base=$(basename "$ZIP_FILE" .zip | tr ' ' '_')" >> $GITHUB_OUTPUT
 
+      # রিপোর public/ ফোল্ডার থাকলে প্রজেক্টের public/-এ কপি করা (ফন্টের মতো ফাইল ZIP-এ না থাকলে)
+      - name: Copy repo public/ folder into project (font fallback)
+        run: |
+          PROJ_DIR="${{ steps.unzip_project.outputs.project_dir }}"
+          if [ -d "public" ]; then
+            mkdir -p "$PROJ_DIR/public"
+            cp -rn public/. "$PROJ_DIR/public/"
+            echo "✅ রিপোর public/ ফোল্ডার প্রজেক্টের public/-এ কপি করা হয়েছে।"
+            ls -la "$PROJ_DIR/public/"
+            # প্রজেক্টের কোড ফন্টটাকে /public/... ঠিকানায় খোঁজে, তাই ওই ঠিকানাতেও ফাইলটা রাখা হলো
+            mkdir -p "$PROJ_DIR/public/public"
+            cp -rn public/. "$PROJ_DIR/public/public/"
+          else
+            echo "রিপোতে public/ ফোল্ডার নেই — কিছু কপি করা হয়নি।"
+          fi
+
       - name: Install dependencies
         working-directory: ${{ steps.unzip_project.outputs.project_dir }}
         run: npm install

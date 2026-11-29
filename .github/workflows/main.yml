@@ -37,7 +37,14 @@ jobs:
       - name: Find and Unzip the latest ZIP project
         id: unzip_project
         run: |
-          ZIP_FILE=$(find . -maxdepth 2 -type f -name "*.zip" -printf "%T@ %p\n" | sort -nr | head -n 1 | cut -d' ' -f2-)
+          # ১. শেষ কমিটে কোন .zip এসেছে — ওইটাই সবার লাস্টে আপলোড করা ফাইল (নাম যাই হোক)
+          ZIP_FILE=$(git log -1 --diff-filter=AM --name-only --pretty=format: -- '*.zip' | head -n 1)
+
+          # ২. শেষ কমিটে zip না থাকলে (যেমন manual run) — আগের নিয়মে সবচেয়ে নতুনটা
+          if [ -z "$ZIP_FILE" ] || [ ! -f "$ZIP_FILE" ]; then
+            ZIP_FILE=$(find . -maxdepth 2 -type f -name "*.zip" -printf "%T@ %p\n" | sort -nr | head -n 1 | cut -d' ' -f2-)
+          fi
+
           if [ -z "$ZIP_FILE" ]; then
             echo "❌ রিপোজিটরিতে কোনো .zip ফাইল পাওয়া যায়নি!"
             exit 1
@@ -328,7 +335,7 @@ jobs:
       # ধাপ ৩.৫: AUTO-FIX (OpenRouter + Gemini Fallback)
       # ==========================================
       - name: Step 3.5 - Auto-Fix fullData.ts & Rebuild Grids + Fixed ZIP
-        if: ${{ github.event.inputs.mode == 'auto-fix' }}
+        if: ${{ (github.event.inputs.mode || 'auto-fix') == 'auto-fix' }}
         env:
           GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -405,103 +412,138 @@ jobs:
                           data = resp.json()
                           raw_txt = data["choices"][0]["message"]["content"]
                           fixes_data = extract_json(raw_txt)
-                          done = True
                           used_engine = f"OpenRouter ({data.get('model', 'openrouter/free')})"
-                          print(f"✅ Auto-Fix plan received from {used_engine}!")
+                          done = True
+                          print("✅ OpenRouter Auto-Fix Success")
                           break
                       else:
-                          print(f"⚠️ OpenRouter ({resp.status_code}): {resp.text[:140]}")
+                          msg = f"OpenRouter ({resp.status_code}): {resp.text[:140]}"
+                          print(f"⚠️ {msg}")
                           time.sleep(4)
                   except Exception as e:
-                      print(f"⚠️ OpenRouter error: {e}")
+                      msg = f"OpenRouter {type(e).__name__}: {str(e)[:100]}"
+                      print(f"⚠️ {msg}")
                       time.sleep(4)
 
-          # ২. OpenRouter ব্যর্থ হলে সরাসরি Gemini চেষ্টা
+          # ২. OpenRouter ব্যর্থ হলে Gemini-তে সুইচ করবে
           if not done and gemini_keys:
-              for model_name in ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]:
+              GEMINI_MODELS = [
+                  "gemini-2.5-flash",
+                  "gemini-2.5-flash-lite",
+                  "gemini-2.0-flash"
+              ]
+              for model_name in GEMINI_MODELS:
                   if done:
                       break
-                  for i, api_key in enumerate(gemini_keys):
+                  for idx, api_key in enumerate(gemini_keys):
                       url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={api_key}"
+                      payload = {"contents": [{"parts": [{"text": fix_prompt}]}]}
                       try:
-                          print(f"[Auto-Fix] Fallback to {model_name} (Key #{i + 1})...")
-                          resp = requests.post(
-                              url,
-                              json={
-                                  "contents": [{"parts": [{"text": fix_prompt}]}],
-                                  "generationConfig": {"responseMimeType": "application/json"}
-                              },
-                              timeout=75
-                          )
+                          print(f"[Auto-Fix] Fallback to {model_name} (Key #{idx + 1})...")
+                          resp = requests.post(url, json=payload, timeout=90)
                           if resp.status_code == 200:
                               raw_txt = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
                               fixes_data = extract_json(raw_txt)
+                              used_engine = f"Gemini ({model_name} K#{idx + 1})"
                               done = True
-                              used_engine = f"Gemini ({model_name})"
-                              print(f"✅ Auto-Fix plan received from {used_engine}!")
+                              print(f"✅ {model_name} Auto-Fix Success")
                               break
+                          else:
+                              print(f"⚠️ {model_name} K#{idx+1} ({resp.status_code}): {resp.text[:100]}")
+                              time.sleep(2)
                       except Exception as e:
-                          print(f"⚠️ {model_name} Key #{i + 1} error: {e}")
+                          print(f"⚠️ {model_name} K#{idx+1} {type(e).__name__}")
+                          time.sleep(2)
 
-          applied_logs = []
-          shot_map = {s["id"]: s for s in shots}
+          if not done:
+              print("⚠️ কোনো AI দিয়েই ফিক্স বানানো যায়নি — fullData.ts বদলানো হয়নি।")
+              fixes_data = {"fixes": []}
+
+          # ৩. ফিক্সগুলো SHOTS_FULL-এ লাগানো
+          applied = []
           for fx in fixes_data.get("fixes", []):
               sid = fx.get("shot_id")
-              if sid not in shot_map:
-                  continue
-              sh = shot_map[sid]
-              chars = sh.get("chars", [])
-              cidx = fx.get("char_index")
-              if isinstance(cidx, int) and 0 <= cidx < len(chars):
-                  ch = chars[cidx]
-                  if isinstance(fx.get("set_x"), (int, float)):
-                      ch["x"] = int(max(40, min(680, fx["set_x"])))
-                  if isinstance(fx.get("set_bottom"), (int, float)):
-                      ch["bottom"] = int(max(350, min(860, fx["set_bottom"])))
-                  if isinstance(fx.get("set_tilt"), (int, float)):
-                      ch["tilt"] = int(max(-20, min(20, fx["set_tilt"])))
-              if "bubble" in sh:
-                  if isinstance(fx.get("bubble_y"), (int, float)):
-                      sh["bubble"]["y"] = int(max(60, min(500, fx["bubble_y"])))
-                  if isinstance(fx.get("bubble_speakerX"), (int, float)):
-                      sh["bubble"]["speakerX"] = int(max(80, min(640, fx["bubble_speakerX"])))
-              reason = fx.get("reason", "পজিশন আপডেট")
-              applied_logs.append(f"- **{sid}:** {reason}")
+              ci = fx.get("char_index", 0)
+              for s in shots:
+                  if s.get("id") != sid:
+                      continue
+                  chars = s.get("chars", [])
+                  if ci >= len(chars):
+                      continue
+                  c = chars[ci]
+                  if fx.get("set_x") is not None:
+                      c["x"] = fx["set_x"]
+                  if fx.get("set_bottom") is not None:
+                      c["bottom"] = fx["set_bottom"]
+                  if fx.get("set_tilt") is not None:
+                      c["tilt"] = fx["set_tilt"]
+                  if fx.get("bubble_y") is not None:
+                      b = s.get("bubble")
+                      if isinstance(b, dict):
+                          b["y"] = fx["bubble_y"]
+                  if fx.get("bubble_speakerX") is not None:
+                      b = s.get("bubble")
+                      if isinstance(b, dict):
+                          b["speakerX"] = fx["bubble_speakerX"]
+                  applied.append(f"- {sid} (char #{ci}): {fx.get('reason', 'পজিশন ঠিক করা হয়েছে')}")
 
-          new_fd = fd_text[:idx] + marker + json.dumps(shots, ensure_ascii=False, indent=2) + ";\n"
-          with open("src/fullData.ts", "w", encoding="utf-8") as f:
-              f.write(new_fd)
-
-          fix_summary = f"\n## ৩. অটো-ফিক্স রিপোর্ট (ইঞ্জিন: {used_engine or 'কোনোটিই নয়'})\n\n"
-          if applied_logs:
-              fix_summary += "\n".join(applied_logs) + "\n"
+          # ৪. fullData.ts-এ নতুন SHOTS_FULL লেখা
+          if applied:
+              new_text = fd_text[:idx] + marker + json.dumps(shots, ensure_ascii=False, indent=2) + ";\n"
+              with open("src/fullData.ts", "w", encoding="utf-8") as f:
+                  f.write(new_text)
+              print(f"✅ {len(applied)}টি ফিক্স লাগানো হয়েছে।")
           else:
-              fix_summary += "ℹ️ কোনো অটোমেটিক কোড পরিবর্তনের প্রয়োজন হয়নি বা API থেকে ফিক্স পাওয়া যায়নি।\n"
+              print("✅ কোনো ফিক্স লাগেনি — সব ঠিক আছে।")
 
-          with open("out/bug_report.md", "a", encoding="utf-8") as f:
-              f.write(fix_summary)
+          # ৫. ফিক্স রিপোর্ট লেখা
+          with open("out/fix_report.md", "w", encoding="utf-8") as f:
+              f.write("## ৩. অটো-ফিক্স রিপোর্ট\n\n")
+              f.write(f"ইঞ্জিন: {used_engine if used_engine else 'কোনোটিই কাজ করেনি'}\n\n")
+              if applied:
+                  f.write("\n".join(applied) + "\n")
+              else:
+                  f.write("কোনো ফিক্সের দরকার পড়েনি।\n")
 
-          summary_file = os.environ.get("GITHUB_STEP_SUMMARY")
-          if summary_file:
-              with open(summary_file, "a", encoding="utf-8") as sf:
-                  sf.write(fix_summary)
-
-          with zipfile.ZipFile("out/fixed_project.zip", "w", zipfile.ZIP_DEFLATED) as zf:
-              for root, dirs, files in os.walk("."):
-                  dirs[:] = [d for d in dirs if d not in ("node_modules", "out", ".git")]
-                  for file in files:
-                      abs_p = os.path.join(root, file)
-                      rel_p = os.path.relpath(abs_p, ".")
-                      zf.write(abs_p, rel_p)
-          print(f"✅ Applied {len(applied_logs)} auto-fixes and created out/fixed_project.zip")
+          # ৬. ঠিক করা প্রজেক্টের নতুন ZIP বানানো
+          if applied:
+              with zipfile.ZipFile("out/fixed-project.zip", "w", zipfile.ZIP_DEFLATED) as zf:
+                  for root, dirs, files in os.walk("."):
+                      dirs[:] = [d for d in dirs if d not in ("node_modules", "out", ".git")]
+                      for fn in files:
+                          p = os.path.join(root, fn)
+                          zf.write(p, os.path.relpath(p, "."))
+              print("✅ out/fixed-project.zip তৈরি হয়েছে।")
           EOF
 
-          # ফিক্স করার পর নতুন ভেরিফিকেশন গ্রিড বানানো
-          mkdir -p out/stills_fixed
+      # ==========================================
+      # ধাপ ৪: ফিক্সের পর গ্রিড আবার বানানো (After Fix)
+      # ==========================================
+      - name: Step 4 - Rebuild Grids After Fix
+        if: ${{ (github.event.inputs.mode || 'auto-fix') == 'auto-fix' }}
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        run: |
+          pip install -q pillow requests
+          rm -rf out/stills out/grids
+          mkdir -p out/stills out/grids
+
+          python3 - << 'EOF'
+          import re, json
+          with open('src/fullData.ts', 'r', encoding='utf-8') as f:
+              text = f.read()
+          m = re.search(r'export const SHOTS_FULL[^=]*=\s*(\[[\s\S]*\]);', text)
+          shots = json.loads(m.group(1))
+          with open('out/frames.txt', 'w', encoding='utf-8') as out:
+              for sh in shots:
+                  mid_sec = (sh['start'] + sh['end']) / 2.0
+                  frame = int(round(mid_sec * 30))
+                  out.write(f"{sh['id']} {frame}\n")
+          EOF
+
           cat out/frames.txt | xargs -n 2 -P 4 bash -c '
             ID="$1"
             FRAME="$2"
-            npx remotion still src/index.ts Main "out/stills_fixed/${ID}.png" --frame="$FRAME" --scale=0.5 --log=error
+            npx remotion still src/index.ts Main "out/stills/${ID}.png" --frame="$FRAME" --scale=0.5 --log=error
           ' _
 
           python3 - << 'EOF'
@@ -519,46 +561,56 @@ jobs:
 
           for p in range(math.ceil(len(items) / PER_PAGE)):
               chunk = items[p*PER_PAGE : (p+1)*PER_PAGE]
-              sheet = Image.new('RGB', (COLS*TILE_W + (COLS+1)*PAD, ROWS*(TILE_H+HEADER_H) + (ROWS+1)*PAD), (20, 32, 24))
+              sheet = Image.new('RGB', (COLS*TILE_W + (COLS+1)*PAD, ROWS*(TILE_H+HEADER_H) + (ROWS+1)*PAD), (28, 24, 20))
               draw = ImageDraw.Draw(sheet)
               for idx, (sid, frm) in enumerate(chunk):
                   r, c = divmod(idx, COLS)
                   x = PAD + c * (TILE_W + PAD)
                   y = PAD + r * (TILE_H + HEADER_H + PAD)
-                  draw.rectangle([x, y, x + TILE_W, y + HEADER_H], fill=(32, 54, 40))
-                  draw.text((x + 12, y + 10), f"FIXED {sid} (f:{frm})", fill=(210, 255, 220))
-                  img_path = f"out/stills_fixed/{sid}.png"
+                  draw.rectangle([x, y, x + TILE_W, y + HEADER_H], fill=(45, 36, 28))
+                  draw.text((x + 12, y + 10), f"{sid} (f:{frm})", fill=(255, 235, 180))
+                  img_path = f"out/stills/{sid}.png"
                   if os.path.exists(img_path):
                       sheet.paste(Image.open(img_path).resize((TILE_W, TILE_H)), (x, y + HEADER_H))
-              sheet.save(f"out/grids/fixed_grid_page_{p+1}.png")
+              sheet.save(f"out/grids/grid_page_{p+1}.png")
           EOF
 
       # ==========================================
-      # ধাপ ৪: ভিডিও রেন্ডার (Draft বা Full)
+      # ধাপ ৫: ভিডিও রেন্ডার (draft / full)
       # ==========================================
-      - name: Render Remotion Video (Draft or Full)
-        if: ${{ github.event.inputs.mode == 'draft' || github.event.inputs.mode == 'full' }}
+      - name: Step 5a - Render Draft Video
+        if: ${{ github.event.inputs.mode == 'draft' }}
         working-directory: ${{ steps.unzip_project.outputs.project_dir }}
         run: |
-          if [ "${{ github.event.inputs.mode }}" = "draft" ]; then
-            npm run render-draft
-          else
-            npm run render
-          fi
+          mkdir -p out
+          npx remotion render src/index.ts Main out/video-draft.mp4 --scale=0.5 --log=error
+
+      - name: Step 5b - Render Full Video
+        if: ${{ github.event.inputs.mode == 'full' }}
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts Main out/video.mp4 --log=error
 
       # ==========================================
-      # ধাপ ৫: সরাসরি আসল ফরম্যাটে আপলোড (GitHub Release)
+      # ধাপ ৬: রিপোর্ট, গ্রিড, ভিডিও আপলোড
       # ==========================================
-      - name: Upload Direct Files to GitHub Release (No ZIP)
+      - name: Step 6 - Upload Artifacts
         if: always()
-        uses: softprops/action-gh-release@v2
+        uses: actions/upload-artifact@v4
         with:
-          tag_name: latest-render
-          name: "সর্বশেষ রেন্ডার, QA ও Auto-Fix রিপোর্ট"
-          body: "নিচের ফাইলগুলো সরাসরি ক্লিক করে ডাউনলোড করুন।"
-          fail_on_unmatched_files: false
-          files: |
-            ${{ steps.unzip_project.outputs.project_dir }}/out/*.mp4
-            ${{ steps.unzip_project.outputs.project_dir }}/out/bug_report.md
-            ${{ steps.unzip_project.outputs.project_dir }}/out/fixed_project.zip
-            ${{ steps.unzip_project.outputs.project_dir }}/out/grids/*.png
+          name: remotion-qa-output
+          path: ${{ steps.unzip_project.outputs.project_dir }}/out/
+          if-no-files-found: warn
+
+      # ==========================================
+      # ধাপ ৭: রিপোর্টগুলো রিপোতে ফেরত দেওয়া
+      # ==========================================
+      - name: Step 7 - Commit QA Reports Back
+        if: always()
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add out/math_report.md out/bug_report.md out/fix_report.md 2>/dev/null || true
+          git diff --cached --quiet && echo "কোনো নতুন রিপোর্ট নেই।" || (git commit -m "Auto-QA report [skip ci]" && git push || echo "⚠️ push করা যায়নি")

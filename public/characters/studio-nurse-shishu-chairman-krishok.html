@@ -1,0 +1,3407 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নার্স, শিশু, চেয়ারম্যান ও কৃষক — মিনিমাল ২ডি স্টুডিও</title>
+  <style>
+    /* ======================================================================
+     * 1. DESIGN TOKENS & PURE CSS3 RESET (100% OFFLINE, ZERO EXTERNAL CDNs)
+     *    Guaranteed stage dimensions on both mobile and desktop viewports
+     * ====================================================================== */
+    :root {
+      --bg-app: #11151f;
+      --bg-panel: #1a2130;
+      --bg-panel-soft: #232c40;
+      --bg-deep: #131824;
+      --border: #2f3b54;
+      --border-soft: #253046;
+      --text-main: #f7f4ef;
+      --text-muted: #98a4ba;
+      --accent: #de8f3a;
+      --accent-hover: #ec9f4c;
+      --teal: #257a71;
+      --teal-hover: #2f9489;
+      --rose: #cc3c4d;
+      --purple-shock: #6b4c9a;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.36);
+      --font-bn: 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', 'Vrinda', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-family: var(--font-bn);
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    /* ======================================================================
+     * 2. TOP HEADER & 4-CHARACTER SWITCHER PILLS (NO SAVE/EXPORT BUTTONS)
+     * ====================================================================== */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(17, 21, 31, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #de8f3a, #a35424);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(222, 143, 58, 0.3);
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* 4 Character Switcher Pills */
+    .char-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      padding-top: 10px;
+    }
+
+    .char-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      background: var(--bg-deep);
+      border: 1.5px solid var(--border-soft);
+      color: #e8ecf2;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .char-pill:hover {
+      background: var(--bg-panel-soft);
+      border-color: #4c5a78;
+    }
+
+    .char-pill.active {
+      background: linear-gradient(135deg, rgba(222, 143, 58, 0.24), rgba(163, 84, 36, 0.16));
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(222, 143, 58, 0.38);
+    }
+
+    .char-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .char-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .char-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .char-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .age-chip {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.63rem;
+      font-weight: 700;
+      background: rgba(222, 143, 58, 0.2);
+      color: #fad4a4;
+      border: 1px solid rgba(222, 143, 58, 0.42);
+    }
+
+    .char-sub {
+      font-size: 0.67rem;
+      color: #82e3d6;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ======================================================================
+     * 3. MAIN WORKSPACE & GUARANTEED-HEIGHT SVG STAGE CONTAINER
+     * ====================================================================== */
+    .workspace {
+      max-width: 1260px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 138px;
+    }
+
+    .stage-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge-char { background: rgba(222, 143, 58, 0.18); color: #fad4a4; border-color: rgba(222, 143, 58, 0.38); }
+    .badge-action { background: rgba(37, 122, 113, 0.24); color: #82e3d6; border-color: rgba(37, 122, 113, 0.44); }
+    .badge-expr { background: rgba(110, 170, 240, 0.16); color: #a7d1fa; border-color: rgba(110, 170, 240, 0.36); }
+    .badge-talk { background: rgba(204, 60, 77, 0.24); color: #fda4af; border-color: rgba(204, 60, 77, 0.5); animation: pulseTalk 1s infinite; }
+
+    @keyframes pulseTalk {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .toolbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* CRITICAL VISIBILITY: Explicit non-zero dimensions on ALL screen sizes */
+    .preview-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 480px;
+      height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      user-select: none;
+      background-color: #ffffff;
+      transition: background-color 0.2s ease;
+    }
+
+    .stage-bg-white { background-color: #ffffff; }
+    .stage-bg-grid { background-color: #f8fafc; }
+    .stage-bg-greenscreen { background-color: #00b140; }
+    .stage-bg-hospital { background-color: #d6e4e6; }
+    .stage-bg-upoffice { background-color: #d2dce2; }
+    .stage-bg-paddy { background-color: #c7dbe2; }
+
+    .svg-zoom-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+
+    /* Quick Zoom (60%–140%) & Vertical Pan Controls right below Stage */
+    .stage-camera-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .cam-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 165px;
+    }
+
+    .cam-group input[type="range"] {
+      flex: 1;
+    }
+
+    .bio-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      color: #d1d5db;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ======================================================================
+     * 4. CONTROLS COLUMN & 4 CLEAN BENGALI TABS (ZERO EXPORT/SAVE BUTTONS)
+     * ====================================================================== */
+    .controls-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tabs-bar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .tab-btn {
+      padding: 10px 8px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-panel-soft);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #de8f3a, #b86c22);
+      color: #11151f;
+      box-shadow: 0 3px 10px rgba(222, 143, 58, 0.34);
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tab-panel.active {
+      display: flex;
+    }
+
+    .panel-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .panel-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-panel-soft);
+      color: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #303a52;
+      border-color: #4c5a78;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 9px;
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      border-color: #3da398;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .btn-teal:hover {
+      background: var(--teal-hover);
+    }
+
+    .btn-rose {
+      background: var(--rose);
+      border-color: #ef6475;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .btn-rose:hover {
+      background: #dc485a;
+    }
+
+    .btn-accent-outline {
+      background: rgba(222, 143, 58, 0.15);
+      border-color: rgba(222, 143, 58, 0.45);
+      color: #fad4a4;
+      font-weight: 700;
+    }
+    .btn-accent-outline:hover {
+      background: rgba(222, 143, 58, 0.25);
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .span-2 { grid-column: span 2; }
+
+    .option-btn {
+      padding: 10px 8px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-panel-soft);
+      color: #e8ecf2;
+      font-size: 0.81rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      background: #303a52;
+    }
+
+    .option-btn.active-accent {
+      background: var(--accent);
+      border-color: #fde68a;
+      color: #11151f;
+      font-weight: 700;
+    }
+
+    .option-btn.active-teal {
+      background: var(--teal);
+      border-color: #5eead4;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .option-btn.active-upset {
+      background: #4e5a72;
+      border-color: #94a3b8;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .option-btn.active-angry {
+      background: #c43129;
+      border-color: #fca5a5;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .option-btn.active-surprised {
+      background: var(--purple-shock);
+      border-color: #d8b4fe;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Background Cards */
+    .bg-card-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-panel-soft);
+      color: #e8ecf2;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .bg-card-btn:hover {
+      background: #303a52;
+    }
+
+    .bg-card-btn.active-accent {
+      background: rgba(222, 143, 58, 0.22);
+      border-color: var(--accent);
+      color: #fef3c7;
+    }
+
+    .bg-preview-bar {
+      width: 100%;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Sliders */
+    .slider-block {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .slider-row {
+      margin-bottom: 11px;
+    }
+    .slider-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .slider-label-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    .slider-val {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-deep);
+      color: #fad4a4;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #313c54;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #fffbeb;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid #fffbeb;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+    }
+
+    /* Color Swatches & Pickers */
+    .section-divider {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .color-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .color-row-label {
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .custom-picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border: 2px solid #4c5a78;
+      border-radius: 7px;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 2px; }
+    input[type="color"]::-webkit-color-swatch { border: none; border-radius: 4px; }
+
+    .swatch-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 4px;
+      border-radius: 9px;
+      background: var(--bg-deep);
+      border: 1.5px solid var(--border-soft);
+      color: #cbd5e1;
+      font-size: 0.64rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .swatch-btn:hover {
+      background: var(--bg-panel-soft);
+    }
+
+    .swatch-btn.selected {
+      background: var(--bg-panel-soft);
+      border-color: var(--accent);
+      color: #fef3c7;
+    }
+
+    .swatch-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid #2C1A10;
+      display: block;
+    }
+
+    /* Checkboxes & Toggle Pills */
+    .toggle-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: var(--bg-panel-soft);
+      border: 1px solid var(--border);
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: #e8ecf2;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+
+    .toggle-pill:hover {
+      background: #303a52;
+    }
+
+    .toggle-pill input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .inline-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .inline-check input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* ======================================================================
+     * 5. RESPONSIVE BREAKPOINTS (MOBILE & TABLET — EXPLICIT STAGE HEIGHT!)
+     * ====================================================================== */
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+      .stage-column {
+        position: static;
+      }
+      .preview-stage {
+        flex: none;
+        min-height: 350px;
+        height: 52vh;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .char-switcher {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .brand-title {
+        font-size: 0.94rem;
+      }
+      .preview-stage {
+        min-height: 350px;
+        height: 52vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====================================================================== -->
+  <!-- TOP HEADER & 4-CHARACTER SWITCHER PILLS (NO SAVE/EXPORT BUTTONS)       -->
+  <!-- ====================================================================== -->
+  <header class="studio-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">🩺</div>
+          <div>
+            <h1 class="brand-title">নার্স, শিশু, চেয়ারম্যান ও কৃষক — মিনিমাল ২ডি স্টুডিও</h1>
+            <p class="brand-sub">৪টি সম্পূর্ণ আলাদা মুখ • ঘাড়বিহীন চিকন শরীর • খালি গোল হাত • ৬টি ভাব (অবাক ও লাল কপালে রাগসহ) • সাদা ব্যাকগ্রাউন্ড</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Character Switcher Pills (Default Active: নার্স — সাদিয়া আক্তার, ২৭) -->
+      <nav class="char-switcher" id="char-switcher" aria-label="চরিত্র নির্বাচন">
+        <button type="button" class="char-pill active" data-char="nurse">
+          <span class="char-avatar">🩺</span>
+          <span class="char-meta">
+            <span class="char-name-row">
+              <span class="char-name">নার্স</span>
+              <span class="age-chip">২৭</span>
+            </span>
+            <span class="char-sub">সাদিয়া আক্তার • হার্ট-নাশপাতি মুখ</span>
+          </span>
+        </button>
+
+        <button type="button" class="char-pill" data-char="shishu">
+          <span class="char-avatar">👶</span>
+          <span class="char-meta">
+            <span class="char-name-row">
+              <span class="char-name">শিশু</span>
+              <span class="age-chip">৩.৫ বছর</span>
+            </span>
+            <span class="char-sub">ছোট্ট মুনতাহা • গোল আপেল মুখ</span>
+          </span>
+        </button>
+
+        <button type="button" class="char-pill" data-char="chairman">
+          <span class="char-avatar">🏛️</span>
+          <span class="char-meta">
+            <span class="char-name-row">
+              <span class="char-name">চেয়ারম্যান</span>
+              <span class="age-chip">৫৮</span>
+            </span>
+            <span class="char-sub">আলহাজ্ব মোতালেব খান • চৌকো চোয়াল</span>
+          </span>
+        </button>
+
+        <button type="button" class="char-pill" data-char="krishok">
+          <span class="char-avatar">🌾</span>
+          <span class="char-meta">
+            <span class="char-name-row">
+              <span class="char-name">কৃষক</span>
+              <span class="age-chip">৪৫</span>
+            </span>
+            <span class="char-sub">রহিম শেখ • কোণাকার মুখ ও মাথাল</span>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====================================================================== -->
+  <!-- MAIN WORKSPACE                                                         -->
+  <!-- ====================================================================== -->
+  <main class="workspace">
+
+    <!-- LEFT / TOP: PURE CRISP WHITE (#FFFFFF) DEFAULT RIGGED SVG STAGE -->
+    <section class="stage-column">
+      <div class="stage-card">
+        <div class="stage-toolbar">
+          <div class="badge-row">
+            <span id="badge-char" class="badge badge-char">চরিত্র: নার্স (সাদিয়া আক্তার, ২৭)</span>
+            <span id="badge-action" class="badge badge-action">অ্যাকশন: দাঁড়ানো</span>
+            <span id="badge-expr" class="badge badge-expr">ভাব: স্বাভাবিক</span>
+            <span id="badge-talk" class="badge badge-talk is-hidden">● কথা বলছে</span>
+          </div>
+
+          <div class="toolbar-controls">
+            <button id="btn-blink-now" type="button" class="btn btn-sm" title="চোখের পলক ফেলুন">👁️ পলক</button>
+            <button id="btn-play-pause" type="button" class="btn btn-sm">
+              <span id="play-icon">⏸</span>
+              <span id="play-text">বিরতি</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage Viewport (viewBox="0 0 420 500", PURE WHITE #FFFFFF DEFAULT) -->
+        <div id="stage-backdrop" class="preview-stage stage-bg-white">
+          <div id="svg-zoom-wrap" class="svg-zoom-wrap">
+            <svg id="character-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500" preserveAspectRatio="xMidYMid meet" style="width:100%; height:100%; display:block;"></svg>
+          </div>
+        </div>
+
+        <!-- Stage Bottom Bar: Zoom Slider (60%–140%) + Vertical Pan Slider -->
+        <div class="stage-camera-bar">
+          <div class="cam-group">
+            <span>🔍 জুম</span>
+            <input id="slider-zoom" type="range" min="60" max="140" step="2" value="100" aria-label="জুম স্লাইডার" />
+            <span id="val-zoom" class="slider-val">১০০%</span>
+          </div>
+          <div class="cam-group">
+            <span>↕️ পজিশন</span>
+            <input id="slider-pan-y" type="range" min="-70" max="70" step="2" value="0" aria-label="উপর-নিচ পজিশন" />
+            <span id="val-pan-y" class="slider-val">0px</span>
+          </div>
+          <button id="btn-reset-camera" type="button" class="btn btn-sm btn-accent-outline" title="জুম ও পজিশন রিসেট">↺ রিসেট</button>
+        </div>
+      </div>
+
+      <!-- Unique Character Description Card -->
+      <div class="bio-card">
+        <span aria-hidden="true">💡</span>
+        <p id="char-bio-text"></p>
+      </div>
+    </section>
+
+    <!-- RIGHT / BOTTOM: 4 CLEAN BENGALI TABS (ZERO EXPORT/SAVE BUTTONS) -->
+    <aside class="controls-column">
+
+      <!-- 4 Studio Tabs -->
+      <div class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="anim" role="tab">🎬 অ্যাকশন ও ভাব</button>
+        <button type="button" class="tab-btn" data-tab="outfit" role="tab">👕 পোশাক ও সাজ</button>
+        <button type="button" class="tab-btn" data-tab="rig" role="tab">🦴 জয়েন্ট কন্ট্রোল</button>
+        <button type="button" class="tab-btn" data-tab="bg" role="tab">🖼️ ব্যাকগ্রাউন্ড</button>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- TAB 1: 🎬 অ্যাকশন ও ভাব                                          -->
+      <!-- ================================================================ -->
+      <div id="tab-panel-anim" class="tab-panel active">
+        <!-- 6 EMOTIONAL EXPRESSIONS -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">😊 মুখের ভাব (৬টি এক্সপ্রেশন)</h2>
+            <label class="inline-check">
+              <input id="toggle-auto-blink" type="checkbox" checked />
+              <span>স্বয়ংক্রিয় পলক</span>
+            </label>
+          </div>
+          <div class="grid-2" id="expression-buttons">
+            <button type="button" class="option-btn active-teal" data-expr="normal">😐 স্বাভাবিক</button>
+            <button type="button" class="option-btn" data-expr="happy">😊 হাসি</button>
+            <button type="button" class="option-btn" data-expr="upset">😔 মন খারাপ</button>
+            <button type="button" class="option-btn" data-expr="sad">😢 দুঃখ</button>
+            <button type="button" class="option-btn" data-expr="angry">😠 রাগ (লাল কপাল)</button>
+            <button type="button" class="option-btn" data-expr="surprised">😲 অবাক</button>
+          </div>
+        </div>
+
+        <!-- 7 ACTIONS -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">🎬 অ্যাকশন (৭টি প্রিসেট)</h2>
+            <span class="panel-hint">এক-ক্লিক অ্যানিমেশন</span>
+          </div>
+          <div class="grid-2" id="action-buttons">
+            <button type="button" class="option-btn active-accent" data-action="idle">🧍 দাঁড়ানো</button>
+            <button type="button" class="option-btn" data-action="walk">🚶 হাঁটা</button>
+            <button type="button" class="option-btn" data-action="talkPose">🗣️ কথা বলা</button>
+            <button type="button" class="option-btn" data-action="waveTalk">👋 হাত নেড়ে কথা</button>
+            <button type="button" class="option-btn" data-action="sit">🪑 পিঁড়িতে বসা</button>
+            <button type="button" class="option-btn" data-action="phone">📱 কানে ফোন</button>
+            <button type="button" class="option-btn span-2" data-action="salute">🫡 হাত তুলে সালাম</button>
+          </div>
+        </div>
+
+        <!-- INDEPENDENT 4-SHAPE LIP-SYNC TOGGLE + SPEED SLIDER -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">🗣️ লিপ-সিঙ্ক (কথা বলার ঠোঁট)</h2>
+            <span class="panel-hint">যেকোনো অ্যাকশন ও ভাবের সাথে চলে</span>
+          </div>
+          <button id="btn-toggle-talk" type="button" class="btn btn-full btn-teal">
+            <span id="talk-icon">🎙️</span>
+            <span id="talk-text">লিপ-সিঙ্ক চালু করুন</span>
+          </button>
+
+          <div class="slider-block">
+            <div class="slider-label-line">
+              <label for="slider-talk-speed">ঠোঁট নড়ার গতি</label>
+              <span id="val-talk-speed" class="slider-val">মাঝারি (১.০x)</span>
+            </div>
+            <input id="slider-talk-speed" type="range" min="0.5" max="2.0" step="0.1" value="1.0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- TAB 2: 👕 পোশাক ও সাজ                                           -->
+      <!-- ================================================================ -->
+      <div id="tab-panel-outfit" class="tab-panel">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">👕 পোশাক ও গায়ের রঙ</h2>
+            <button id="btn-reset-outfit" type="button" class="btn btn-sm">↺ ডিফল্ট সাজ</button>
+          </div>
+
+          <!-- Top Garment Selector -->
+          <div id="top-style-block">
+            <div class="color-row-head">
+              <span id="label-top-style" class="color-row-label">উপরের পোশাক</span>
+            </div>
+            <div id="top-style-buttons" class="grid-3"></div>
+          </div>
+
+          <!-- Bottom Garment Selector -->
+          <div id="bottom-style-block" class="section-divider is-hidden" style="margin-top: 10px; padding-top: 10px;">
+            <div class="color-row-head">
+              <span class="color-row-label">নিচের পোশাক</span>
+            </div>
+            <div id="bottom-style-buttons" class="grid-2"></div>
+          </div>
+
+          <!-- Color Picker 1: গায়ের রঙ (Skin Tone) -->
+          <div class="section-divider">
+            <div class="color-row-head">
+              <span class="color-row-label">গায়ের রঙ (মুখ, কান, হাত ও পা)</span>
+              <div class="custom-picker-wrap">
+                <span>কাস্টম:</span>
+                <input id="picker-skin-color" type="color" value="#F2D2B6" />
+              </div>
+            </div>
+            <div class="grid-5" id="skin-buttons">
+              <button type="button" class="swatch-btn" data-skin="#F5D8BE"><span class="swatch-dot" style="background:#F5D8BE;"></span><span>কোমল ফর্সা</span></button>
+              <button type="button" class="swatch-btn" data-skin="#F2D2B6"><span class="swatch-dot" style="background:#F2D2B6;"></span><span>উজ্জ্বল</span></button>
+              <button type="button" class="swatch-btn" data-skin="#DFB48C"><span class="swatch-dot" style="background:#DFB48C;"></span><span>গমের রঙ</span></button>
+              <button type="button" class="swatch-btn" data-skin="#CE9B6E"><span class="swatch-dot" style="background:#CE9B6E;"></span><span>রোদে পোড়া</span></button>
+              <button type="button" class="swatch-btn" data-skin="#B38057"><span class="swatch-dot" style="background:#B38057;"></span><span>শ্যামলা</span></button>
+            </div>
+          </div>
+
+          <!-- Color Picker 2: উপরের পোশাকের রঙ -->
+          <div class="section-divider">
+            <div class="color-row-head">
+              <span class="color-row-label">উপরের পোশাকের রঙ</span>
+              <div class="custom-picker-wrap">
+                <span>কাস্টম:</span>
+                <input id="picker-top-color" type="color" value="#F4F1EA" />
+              </div>
+            </div>
+            <div id="swatches-top" class="grid-4"></div>
+          </div>
+
+          <!-- Color Picker 3: নিচের পোশাক / সাজের রঙ -->
+          <div class="section-divider">
+            <div class="color-row-head">
+              <span class="color-row-label">নিচের পোশাক / সাজের রঙ</span>
+              <div class="custom-picker-wrap">
+                <span>কাস্টম:</span>
+                <input id="picker-bottom-color" type="color" value="#6F8A9C" />
+              </div>
+            </div>
+            <div id="swatches-bottom" class="grid-4"></div>
+          </div>
+        </div>
+
+        <!-- Character-Specific Wearable Accessories (ZERO Held Tools or Props!) -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">🧣 পরিধানযোগ্য সাজ (খালি হাত)</h2>
+            <span class="panel-hint">অন / অফ করুন</span>
+          </div>
+          <div id="accessories-container" class="grid-2"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- TAB 3: 🦴 জয়েন্ট কন্ট্রোল (8 Smooth Range Sliders + রিসেট বাটন)  -->
+      <!-- ================================================================ -->
+      <div id="tab-panel-rig" class="tab-panel">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">🦴 জয়েন্ট কন্ট্রোল (৮টি স্লাইডার)</h2>
+            <button id="btn-reset-pose" type="button" class="btn btn-sm btn-accent-outline">↺ রিসেট বাটন</button>
+          </div>
+          <p class="panel-hint" style="margin-bottom: 12px;">স্লাইডার সরালে অ্যানিমেশনের সাথে মসৃণভাবে মিশে যাবে। কনুই ১৪০° বাঁকালেও কোনো ফাঁক পড়বে না।</p>
+
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <label for="rig-head">মাথা ঘোরানো</label>
+              <span id="val-rig-head" class="slider-val">0°</span>
+            </div>
+            <input id="rig-head" class="rig-slider" data-joint="head" type="range" min="-28" max="28" value="0" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <label for="rig-l-shoulder">বাম কাঁধ</label>
+              <span id="val-rig-l-shoulder" class="slider-val">0°</span>
+            </div>
+            <input id="rig-l-shoulder" class="rig-slider" data-joint="lShoulder" type="range" min="-160" max="45" value="0" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <label for="rig-l-elbow">বাম কনুই</label>
+              <span id="val-rig-l-elbow" class="slider-val">0°</span>
+            </div>
+            <input id="rig-l-elbow" class="rig-slider" data-joint="lElbow" type="range" min="-140" max="35" value="0" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <label for="rig-r-shoulder">ডান কাঁধ</label>
+              <span id="val-rig-r-shoulder" class="slider-val">0°</span>
+            </div>
+            <input id="rig-r-shoulder" class="rig-slider" data-joint="rShoulder" type="range" min="-45" max="160" value="0" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <label for="rig-r-elbow">ডান কনুই</label>
+              <span id="val-rig-r-elbow" class="slider-val">0°</span>
+            </div>
+            <input id="rig-r-elbow" class="rig-slider" data-joint="rElbow" type="range" min="-35" max="140" value="0" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <label for="rig-torso">কোমর ঝুঁকানো</label>
+              <span id="val-rig-torso" class="slider-val">0°</span>
+            </div>
+            <input id="rig-torso" class="rig-slider" data-joint="torso" type="range" min="-16" max="16" value="0" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <label for="rig-l-leg">বাম পা</label>
+              <span id="val-rig-l-leg" class="slider-val">0°</span>
+            </div>
+            <input id="rig-l-leg" class="rig-slider" data-joint="lLeg" type="range" min="-35" max="35" value="0" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label-line">
+              <label for="rig-r-leg">ডান পা</label>
+              <span id="val-rig-r-leg" class="slider-val">0°</span>
+            </div>
+            <input id="rig-r-leg" class="rig-slider" data-joint="rLeg" type="range" min="-35" max="35" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================ -->
+      <!-- TAB 4: 🖼️ ব্যাকগ্রাউন্ড (6 Minimalist Flat Vector Backgrounds)  -->
+      <!-- ================================================================ -->
+      <div id="tab-panel-bg" class="tab-panel">
+        <div class="panel-card">
+          <div class="panel-header">
+            <h2 class="panel-title">🖼️ ব্যাকগ্রাউন্ড (৬টি অপশন)</h2>
+            <span class="panel-hint">সাদা [ডিফল্ট]</span>
+          </div>
+
+          <div class="grid-2" id="backdrop-buttons">
+            <button type="button" class="bg-card-btn active-accent" data-bg="white">
+              <span class="bg-preview-bar" style="background:#ffffff;"></span>
+              <span>সাদা (ডিফল্ট)</span>
+            </button>
+            <button type="button" class="bg-card-btn" data-bg="grid">
+              <span class="bg-preview-bar" style="background:repeating-conic-gradient(#cbd5e1 0% 25%,#ffffff 0% 50%) 50%/10px 10px;"></span>
+              <span>হালকা গ্রিড</span>
+            </button>
+            <button type="button" class="bg-card-btn" data-bg="greenscreen">
+              <span class="bg-preview-bar" style="background:#00B140;"></span>
+              <span>গ্রিন স্ক্রিন</span>
+            </button>
+            <button type="button" class="bg-card-btn" data-bg="hospital">
+              <span class="bg-preview-bar" style="background:linear-gradient(180deg,#d6e4e6 0%,#d6e4e6 64%,#b9cacd 64%);"></span>
+              <span>🏥 হাসপাতাল/ক্লিনিক</span>
+            </button>
+            <button type="button" class="bg-card-btn" data-bg="upoffice">
+              <span class="bg-preview-bar" style="background:linear-gradient(180deg,#d2dce2 0%,#d2dce2 38%,#ebe5d8 38%,#2a5942 46%,#b9ae9c 68%);"></span>
+              <span>🏛️ ইউনিয়ন পরিষদ অফিস</span>
+            </button>
+            <button type="button" class="bg-card-btn" data-bg="paddy">
+              <span class="bg-preview-bar" style="background:linear-gradient(180deg,#c7dbe2 0%,#c7dbe2 52%,#69944c 52%,#84ad5e 100%);"></span>
+              <span>🌾 সবুজ ফসলের মাঠ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- ====================================================================== -->
+  <!-- PURE VANILLA ES6: 4 UNIQUE MINIMAL CHARACTERS + 6 EMOTIONS ENGINE      -->
+  <!-- ====================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+       * 1. CURATED EARTHY FLAT SWATCHES & 4 COMPLETELY UNIQUE PROFILES
+       * -------------------------------------------------------------------- */
+      const EARTHY_SWATCHES = [
+        { name: 'অফ-হোয়াইট', hex: '#F4F1EA' },
+        { name: 'আকাশি-স্লেট', hex: '#6F8A9C' },
+        { name: 'সরিষা-মাখন', hex: '#D9AE57' },
+        { name: 'চারকোল-কটি', hex: '#383E46' },
+        { name: 'টেরাকোটা',    hex: '#B84A3E' },
+        { name: 'জলপাই-সবুজ',  hex: '#5D7559' },
+        { name: 'মাটি-বাদামি', hex: '#A87C56' },
+        { name: 'প্লাম-মেরুন', hex: '#8F525B' }
+      ];
+
+      const PROFILES = {
+        nurse: {
+          id: 'nurse',
+          nameBn: 'নার্স (সাদিয়া আক্তার, ২৭)',
+          gender: 'female',
+          scale: 1.0,
+          headScale: 1.0,
+          bioBn: 'নার্স (সাদিয়া আক্তার, ২৭): কোমল হার্ট-নাশপাতি মুখ ও নরম থুতনি, পাপড়িসহ বাদাম চোখ ও পাতলা বাঁকানো ভ্রু, ছোট্ট বাঁকানো L-নাক, সাইড-সিঁথি চুলের পেছনে নিচু খোঁপা, লাল ক্রস চিহ্নযুক্ত সাদা নার্স ক্যাপ, অফ-হোয়াইট নার্স টিউনিক, স্লেট সালোয়ার এবং গলায় স্টেথোস্কোপ।',
+          topStyleLabel: 'উপরের পোশাক',
+          topStyles: [
+            { id: 'nurseTunic', label: 'নার্স টিউনিক' },
+            { id: 'kameez',     label: 'সালোয়ার কামিজ' },
+            { id: 'saree',      label: 'শাড়ি' }
+          ],
+          bottomStyles: null,
+          defaults: {
+            skin: '#F2D2B6',
+            topColor: '#F4F1EA',    // Off-white nurse tunic
+            bottomColor: '#6F8A9C', // Muted sky-slate salwar
+            accentColor: '#B84A3E', // Muted terracotta-red cross / trim
+            topStyle: 'nurseTunic',
+            bottomStyle: 'nurseTunic'
+          },
+          wearablesList: [
+            { key: 'nurseCap',    label: '⛑️ নার্স ক্যাপ',      default: true },
+            { key: 'stethoscope', label: '🩺 গলায় স্টেথোস্কোপ', default: true },
+            { key: 'glasses',     label: '👓 গোল চশমা',        default: false },
+            { key: 'earrings',    label: '🟡 কানের ছোট দুল',    default: true }
+          ]
+        },
+        shishu: {
+          id: 'shishu',
+          nameBn: 'শিশু (ছোট্ট মুনতাহা, ৩.৫ বছর)',
+          gender: 'toddler',
+          scale: 0.68,      // Toddler scale grounded cleanly on exact baseline y=445!
+          headScale: 1.12,  // Proportionally oversized round toddler head (~50% height)
+          bioBn: 'শিশু (ছোট্ট মুনতাহা, ৩.৫ বছর): ছোট্ট শিশুর উচ্চতায় (০.৬৮ স্কেল) একই মাটির রেখায় দাঁড়ানো, গোলগাল আপেল গাল ও গালে হালকা গোলাপি-পিচ বিন্দু, বড় উজ্জ্বল গোল খোলা শিশু চোখ (কোনো ভারী পাতা নেই), ছোট্ট বোতাম নাক, কোঁকড়া ঝুঁটি ও ফিতা এবং সরিষা-মাখন বেবি ফ্রক।',
+          topStyleLabel: 'শিশুর পোশাক',
+          topStyles: [
+            { id: 'babyFrock',  label: 'বেবি ফ্রক' },
+            { id: 'stripedTee', label: 'ডোরাকাটা টি-শার্ট ও শর্টস' }
+          ],
+          bottomStyles: null,
+          defaults: {
+            skin: '#F5D8BE',
+            topColor: '#D9AE57',    // Muted mustard-butter baby frock
+            bottomColor: '#5D7559', // Shorts / trim color
+            accentColor: '#B84A3E', // Cute ribbon & hem trim
+            topStyle: 'babyFrock',
+            bottomStyle: 'babyFrock'
+          },
+          wearablesList: [
+            { key: 'hairBow', label: '🎀 মাথার ফিতা', default: true },
+            { key: 'glasses', label: '👓 গোল চশমা',  default: false }
+          ]
+        },
+        chairman: {
+          id: 'chairman',
+          nameBn: 'চেয়ারম্যান (আলহাজ্ব মোতালেব খান, ৫৮)',
+          gender: 'male',
+          scale: 1.0,
+          headScale: 1.0,
+          bioBn: 'চেয়ারম্যান (আলহাজ্ব মোতালেব খান, ৫৮): ভারী চওড়া চৌকো-ট্র্যাপিজয়েড চোয়ালের মুখ ও ডাবল-চিন ভাঁজ, কপালে বয়সের রেখা, তীক্ষ্ণ হিসাবি ভারী চোখ, ঘন সোজা কাঁচাপাকা ভ্রু, চওড়া বাঁকানো L-নাক, রুপালি আঁচড়ানো চুল ও মোটা গোঁফ, ঘিয়া পাঞ্জাবি, কালো কোটি, সাদা পায়জামা ও কাঁধে চাদর।',
+          topStyleLabel: 'উপরের পোশাক',
+          topStyles: [
+            { id: 'panjabiKoti', label: 'পাঞ্জাবি ও কোটি' },
+            { id: 'panjabi',     label: 'সাধারণ পাঞ্জাবি' },
+            { id: 'shirt',       label: 'শার্ট' }
+          ],
+          bottomStyles: [
+            { id: 'pajama', label: 'সাদা পায়জামা' },
+            { id: 'lungi',  label: 'চেক লুঙ্গি' },
+            { id: 'pant',   label: 'ফুল প্যান্ট' }
+          ],
+          defaults: {
+            skin: '#DFB48C',
+            topColor: '#F4F1EA',    // Off-white/cream Panjabi
+            bottomColor: '#F2EFE6', // White Pyjama
+            accentColor: '#383E46', // Signature charcoal-black Koti vest
+            topStyle: 'panjabiKoti',
+            bottomStyle: 'pajama'
+          },
+          wearablesList: [
+            { key: 'tupi',     label: '🕌 সাদা টুপি',         default: false },
+            { key: 'glasses',  label: '👓 হাফ-রিম চশমা',      default: true },
+            { key: 'shawl',    label: '🧣 কাঁধে ভাঁজ করা চাদর', default: true },
+            { key: 'mustache', label: '👨 কাঁচাপাকা গোঁফ',     default: true },
+            { key: 'chinTuft', label: '🧔 থুতনির ছোট দাড়ি',    default: true }
+          ]
+        },
+        krishok: {
+          id: 'krishok',
+          nameBn: 'কৃষক (রহিম শেখ, ৪৫)',
+          gender: 'male',
+          scale: 1.0,
+          headScale: 1.0,
+          bioBn: 'কৃষক (রহিম শেখ, ৪৫): রোদে পোড়া তামাটে গায়ের রঙ, সরু কোণাকার লম্বাটে পঞ্চভুজ মুখ ও উঁচু গালের হাড়, কপালে ২টি রেখা ও বাম গালে ছোট তিল, সৎ মায়াভরা ভারী পাতার চোখ, ঘন বাঁকানো ভ্রু, লম্বা সোজা L-নাক, মাথায় বাঁশের বোনা মাথাল, কাঁধে লাল-সাদা গামছা ও খাটো চেক লুঙ্গি।',
+          topStyleLabel: 'উপরের পোশাক',
+          topStyles: [
+            { id: 'cottonShirt', label: 'সুতি শার্ট' },
+            { id: 'genji',       label: 'গেঞ্জি' },
+            { id: 'fatua',       label: 'ফতুয়া' }
+          ],
+          bottomStyles: [
+            { id: 'foldedLungi', label: 'খাটো চেক লুঙ্গি' },
+            { id: 'lungi',       label: 'লম্বা চেক লুঙ্গি' },
+            { id: 'pant',        label: 'সাধারণ প্যান্ট' }
+          ],
+          defaults: {
+            skin: '#CE9B6E',
+            topColor: '#A87C56',    // Earthy cotton shirt / vest
+            bottomColor: '#5D7559', // Olive check lungi
+            accentColor: '#B84A3E', // Red-white check Gamcha
+            topStyle: 'cottonShirt',
+            bottomStyle: 'foldedLungi'
+          },
+          wearablesList: [
+            { key: 'mathal',  label: '👒 মাথাল টুপি',          default: true },
+            { key: 'gamcha',  label: '🧣 কাঁধে গামছা',         default: true },
+            { key: 'stubble', label: '🧔 ছোট কাঁচাপাকা দাড়ি',  default: true }
+          ]
+        }
+      };
+
+      /* --------------------------------------------------------------------
+       * 2. EXACT MINIMALIST RIG PIVOTS (viewBox="0 0 420 500", Center X=210)
+       *    - Ground Baseline: y = 445
+       *    - Large Head (~45% height): top ~y=64 to chin ~y=224 (ZERO NECK!)
+       *    - #head-group & #head-back-group pivot cleanly at (210, 222)
+       *    - Narrow Slim Torso (~54px wide): x = 183..237, y = 222..314
+       *    - Thin Ribbon Arms + Seamless Round Elbow Caps + Empty Ball Hands
+       *    - Thin Straight Stick Legs down to flat dark shoes at y = 445
+       * -------------------------------------------------------------------- */
+      const PIVOTS = {
+        groundY:   445,
+        torso:     [210, 358],
+        head:      [210, 222],
+        rShoulder: [183, 236],
+        rElbow:    [174, 284],
+        lShoulder: [237, 236],
+        lElbow:    [246, 284],
+        rLeg:      [198, 368],
+        lLeg:      [222, 368]
+      };
+
+      const STROKE = '#2C1A10';
+
+      const ACTION_LABELS = {
+        idle:     'দাঁড়ানো',
+        walk:     'হাঁটা',
+        talkPose: 'কথা বলা',
+        waveTalk: 'হাত নেড়ে কথা',
+        sit:      'পিঁড়িতে বসা',
+        phone:    'কানে ফোন',
+        salute:   'হাত তুলে সালাম'
+      };
+
+      const EXPR_LABELS = {
+        normal:    'স্বাভাবিক',
+        happy:     'হাসি',
+        upset:     'মন খারাপ',
+        sad:       'দুঃখ',
+        angry:     'রাগ',
+        surprised: 'অবাক'
+      };
+
+      /* --------------------------------------------------------------------
+       * 3. PER-CHARACTER STUDIO STATE (DEFAULT: NURSE SADIA + WHITE #FFFFFF)
+       * -------------------------------------------------------------------- */
+      function buildInitialMaps() {
+        const outfits = {};
+        const wearables = {};
+        Object.keys(PROFILES).forEach((k) => {
+          outfits[k] = { ...PROFILES[k].defaults };
+          wearables[k] = {};
+          PROFILES[k].wearablesList.forEach((item) => {
+            wearables[k][item.key] = item.default;
+          });
+        });
+        return { outfits, wearables };
+      }
+
+      const initMaps = buildInitialMaps();
+
+      const state = {
+        activeChar: 'nurse',      // DEFAULT ACTIVE ON LOAD: নার্স (সাদিয়া আক্তার, ২৭)
+        activeTab: 'anim',        // 'anim' | 'outfit' | 'rig' | 'bg'
+        action: 'idle',           // 'idle' | 'walk' | 'talkPose' | 'waveTalk' | 'sit' | 'phone' | 'salute'
+        expression: 'normal',     // 'normal' | 'happy' | 'upset' | 'sad' | 'angry' | 'surprised'
+        talking: false,
+        autoBlink: true,
+        talkSpeed: 1.0,
+        playing: true,
+        zoom: 100,                // 60% – 140%
+        panY: 0,                  // -70px to +70px
+        backdrop: 'white',        // DEFAULT PURE WHITE (#FFFFFF)
+        outfits: initMaps.outfits,
+        wearables: initMaps.wearables,
+        // Live smoothed joint values
+        rig: {
+          bodyY: 0,
+          torso: 0,
+          head: 0,
+          headY: 0,
+          rShoulder: 0,
+          rElbow: 0,
+          lShoulder: 0,
+          lElbow: 0,
+          rLeg: 0,
+          lLeg: 0
+        },
+        // Smooth additive manual joint offsets from the 8 sliders
+        offsets: {
+          head: 0,
+          torso: 0,
+          rShoulder: 0,
+          rElbow: 0,
+          lShoulder: 0,
+          lElbow: 0,
+          rLeg: 0,
+          lLeg: 0
+        },
+        // Clocks & impulses
+        time: 0,
+        roadOffset: 0,
+        blinkTimer: 2.8,
+        isBlinking: false,
+        blinkRemain: 0,
+        talkTimer: 0,
+        talkShape: 0,             // 0=closed/base, 1=half-open, 2=wide-open, 3=round 'O'
+        tearPhase: 0,
+        surprisePop: 0            // Brief upward startle head jolt when selecting অবাক!
+      };
+
+      const $ = (id) => document.getElementById(id);
+      let svgRefs = {};
+
+      /* --------------------------------------------------------------------
+       * 4. UTILITY HELPERS
+       * -------------------------------------------------------------------- */
+      function toBnDigits(str) {
+        const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(str).replace(/[0-9]/g, (d) => bn[Number(d)]);
+      }
+
+      function shadeHex(hex, percent) {
+        try {
+          if (typeof hex !== 'string' || !hex.startsWith('#')) return '#554433';
+          const clean = hex.slice(1);
+          const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+          const num = parseInt(full, 16);
+          if (Number.isNaN(num)) return hex;
+          const r = Math.max(0, Math.min(255, (num >> 16) + Math.round(2.55 * percent)));
+          const g = Math.max(0, Math.min(255, ((num >> 8) & 255) + Math.round(2.55 * percent)));
+          const b = Math.max(0, Math.min(255, (num & 255) + Math.round(2.55 * percent)));
+          return '#' + (0x1000000 + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        } catch (err) {
+          return hex;
+        }
+      }
+
+      /* --------------------------------------------------------------------
+       * 5. SCENE BACKGROUNDS (6 MINIMALIST 2D FLAT VECTOR PRESETS)
+       *    সাদা (#FFFFFF [default]), হালকা গ্রিড, গ্রিন স্ক্রিন (#00B140),
+       *    হাসপাতাল/ক্লিনিক, ইউনিয়ন পরিষদ অফিস, সবুজ ফসলের মাঠ
+       * -------------------------------------------------------------------- */
+      function buildSceneBgSVG() {
+        return (
+          '<g id="scene-bg">' +
+            // 1. Pure Solid White Default (#FFFFFF)
+            '<rect id="bg-white-rect" x="0" y="0" width="420" height="500" fill="#FFFFFF"/>' +
+            // 2. Light Grid (#f8fafc + crisp SVG grid pattern so it renders identically everywhere)
+            '<rect id="bg-grid-rect" x="0" y="0" width="420" height="500" fill="url(#stage-grid-pattern)" style="display:none;"/>' +
+            // 3. Green Screen (#00B140)
+            '<rect id="bg-green-rect" x="0" y="0" width="420" height="500" fill="#00B140" style="display:none;"/>' +
+
+            // 4. Minimalist 2D Flat Hospital / Clinic (হাসপাতাল/ক্লিনিক)
+            '<g id="bg-hospital-layer" style="display:none;">' +
+              '<rect x="0" y="0" width="420" height="384" fill="#dce9eb"/>' +
+              '<rect x="0" y="332" width="420" height="52" fill="#c7dbde"/>' +
+              '<line x1="0" y1="332" x2="420" y2="332" stroke="#9bb5b9" stroke-width="2.2"/>' +
+              '<rect x="0" y="384" width="420" height="116" fill="#c3d4d7" stroke="' + STROKE + '" stroke-width="2.2"/>' +
+              '<g stroke="#9fb5b9" stroke-width="1.5" opacity="0.72">' +
+                '<line x1="0" y1="428" x2="420" y2="428"/><line x1="0" y1="470" x2="420" y2="470"/>' +
+                '<line x1="90" y1="384" x2="62" y2="500"/><line x1="210" y1="384" x2="210" y2="500"/><line x1="330" y1="384" x2="358" y2="500"/>' +
+              '</g>' +
+              // Clinic Signboard with Red Medical Cross
+              '<g stroke="' + STROKE + '" stroke-width="2.1" stroke-linejoin="round">' +
+                '<rect x="124" y="42" width="172" height="36" rx="6" fill="#f7f5ef"/>' +
+                '<rect x="138" y="51" width="18" height="18" rx="3" fill="#f2dedd" stroke="none"/>' +
+                '<rect x="145" y="53" width="4" height="14" fill="#b84A3E" stroke="none"/>' +
+                '<rect x="140" y="58" width="14" height="4" fill="#b84A3E" stroke="none"/>' +
+                '<text x="224" y="65" text-anchor="middle" fill="#2c5e56" font-size="13.5" font-weight="700" stroke="none">স্বাস্থ্য কেন্দ্র</text>' +
+              '</g>' +
+              // Left Eye-Chart
+              '<g stroke="' + STROKE + '" stroke-width="2" stroke-linejoin="round">' +
+                '<rect x="28" y="106" width="76" height="94" rx="4" fill="#f7f5ef"/>' +
+                '<text x="66" y="132" text-anchor="middle" fill="#2b1b12" font-size="17" font-weight="700" stroke="none">অ</text>' +
+                '<text x="66" y="151" text-anchor="middle" fill="#46545e" font-size="11.5" font-weight="700" stroke="none">আ ই ঈ</text>' +
+                '<text x="66" y="168" text-anchor="middle" fill="#63737d" font-size="9" font-weight="700" stroke="none">উ ঊ ঋ এ</text>' +
+                '<line x1="40" y1="181" x2="92" y2="181" stroke="#3c7d73" stroke-width="2"/>' +
+              '</g>' +
+              // Right Medicine Cabinet & Examination Bed Silhouette
+              '<g stroke="' + STROKE + '" stroke-width="2" stroke-linejoin="round">' +
+                '<rect x="312" y="106" width="80" height="114" rx="4" fill="#f2efe8"/>' +
+                '<line x1="312" y1="144" x2="392" y2="144"/><line x1="312" y1="182" x2="392" y2="182"/>' +
+                '<rect x="324" y="121" width="12" height="21" rx="2" fill="#6F8A9C"/>' +
+                '<rect x="342" y="124" width="13" height="18" rx="2" fill="#D9AE57"/>' +
+                '<rect x="363" y="119" width="15" height="23" rx="2" fill="#5D7559"/>' +
+                '<rect x="324" y="157" width="22" height="23" rx="2" fill="#ffffff"/>' +
+                '<rect x="333" y="161" width="4" height="14" fill="#B84A3E" stroke="none"/>' +
+                '<rect x="328" y="166" width="14" height="4" fill="#B84A3E" stroke="none"/>' +
+                '<rect x="356" y="161" width="12" height="19" rx="2" fill="#8F525B"/>' +
+                '<rect x="22" y="328" width="108" height="16" rx="4" fill="#6F8A9C"/>' +
+                '<rect x="26" y="319" width="26" height="10" rx="3" fill="#f7f5ef"/>' +
+                '<line x1="32" y1="344" x2="32" y2="384" stroke-width="3"/>' +
+                '<line x1="120" y1="344" x2="120" y2="384" stroke-width="3"/>' +
+              '</g>' +
+            '</g>' +
+
+            // 5. Minimalist 2D Flat Union Parishad Office (ইউনিয়ন পরিষদ অফিস)
+            '<g id="bg-upoffice-layer" style="display:none;">' +
+              '<rect x="0" y="0" width="420" height="314" fill="#d2dce2"/>' +
+              '<path d="M 40 60 Q 56 46 76 52 Q 90 44 104 56 L 38 64 Z" fill="#f5f3ec"/>' +
+              '<path d="M 298 64 Q 314 50 334 57 Q 348 49 362 61 L 296 68 Z" fill="#f5f3ec"/>' +
+              '<g stroke="' + STROKE + '" stroke-width="2.1" stroke-linejoin="round">' +
+                '<circle cx="36" cy="234" r="30" fill="#5c7d52"/>' +
+                '<circle cx="384" cy="234" r="30" fill="#5c7d52"/>' +
+                '<rect x="52" y="174" width="316" height="142" fill="#ebe5d8"/>' +
+                '<rect x="46" y="164" width="328" height="14" rx="2" fill="#4f6375"/>' +
+                '<rect x="108" y="138" width="204" height="30" rx="4" fill="#2a5942"/>' +
+                '<text x="210" y="157" text-anchor="middle" fill="#f7f4ec" font-size="13" font-weight="700" stroke="none">ইউনিয়ন পরিষদ কার্যালয়</text>' +
+                '<rect x="70" y="204" width="44" height="38" fill="#829ba8"/>' +
+                '<rect x="306" y="204" width="44" height="38" fill="#829ba8"/>' +
+                '<rect x="70" y="258" width="44" height="38" fill="#829ba8"/>' +
+                '<rect x="306" y="258" width="44" height="38" fill="#829ba8"/>' +
+                '<rect x="160" y="216" width="100" height="100" fill="#dfd7c6"/>' +
+                '<rect x="182" y="246" width="56" height="70" fill="#6b4b32"/>' +
+                '<line x1="210" y1="246" x2="210" y2="316"/>' +
+                '<line x1="30" y1="182" x2="30" y2="316" stroke="' + STROKE + '" stroke-width="2.6"/>' +
+                '<rect x="30" y="184" width="30" height="18" fill="#1e6f43" stroke="' + STROKE + '" stroke-width="1.6"/>' +
+                '<circle cx="44" cy="193" r="4.8" fill="#d9382e" stroke="none"/>' +
+              '</g>' +
+              '<rect x="0" y="316" width="420" height="184" fill="#bfb5a4" stroke="' + STROKE + '" stroke-width="2"/>' +
+              '<line x1="0" y1="445" x2="420" y2="445" stroke="#8e8577" stroke-width="2" opacity="0.5"/>' +
+            '</g>' +
+
+            // 6. Minimalist 2D Flat Green Paddy Field (সবুজ ফসলের মাঠ)
+            '<g id="bg-paddy-layer" style="display:none;">' +
+              '<rect x="0" y="0" width="420" height="276" fill="#c7dbe2"/>' +
+              '<circle cx="340" cy="76" r="24" fill="#e8c872"/>' +
+              '<path d="M 42 72 Q 58 56 80 63 Q 94 54 108 67 L 40 76 Z" fill="#f7f4ec"/>' +
+              '<path d="M 204 58 Q 220 44 240 51 Q 254 43 266 55 L 202 62 Z" fill="#f7f4ec"/>' +
+              '<path d="M 158 92 Q 162 88 166 92 Q 170 88 174 92" fill="none" stroke="' + STROKE + '" stroke-width="1.7" stroke-linecap="round"/>' +
+              '<g stroke="' + STROKE + '" stroke-width="2.1" stroke-linejoin="round">' +
+                '<path d="M 76 276 Q 79 224 73 182 L 79 182 Q 85 224 82 276 Z" fill="#825f41"/>' +
+                '<path d="M 76 183 Q 50 177 38 191 Q 56 187 76 185 Z" fill="#527a46"/>' +
+                '<path d="M 76 183 Q 60 163 48 171 Q 62 173 76 184 Z" fill="#638e54"/>' +
+                '<path d="M 76 183 Q 98 163 110 171 Q 96 173 76 184 Z" fill="#638e54"/>' +
+                '<path d="M 76 183 Q 104 177 116 191 Q 98 187 76 185 Z" fill="#527a46"/>' +
+                '<path d="M 344 276 Q 341 224 347 182 L 341 182 Q 335 224 338 276 Z" fill="#825f41"/>' +
+                '<path d="M 344 183 Q 318 177 306 191 Q 324 187 344 185 Z" fill="#527a46"/>' +
+                '<path d="M 344 183 Q 328 163 316 171 Q 330 173 344 184 Z" fill="#638e54"/>' +
+                '<path d="M 344 183 Q 366 163 378 171 Q 364 173 344 184 Z" fill="#638e54"/>' +
+                '<path d="M 344 183 Q 372 177 384 191 Q 366 187 344 185 Z" fill="#527a46"/>' +
+              '</g>' +
+              '<rect x="0" y="276" width="420" height="224" fill="#6d994e" stroke="' + STROKE + '" stroke-width="2"/>' +
+              '<rect x="0" y="378" width="420" height="122" fill="#83ad5e"/>' +
+              '<g stroke="#4c7333" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.72">' +
+                '<path d="M 46 316 L 50 324 L 54 316"/><path d="M 130 328 L 134 336 L 138 328"/>' +
+                '<path d="M 288 320 L 292 328 L 296 320"/><path d="M 360 334 L 364 342 L 368 334"/>' +
+                '<path d="M 68 410 L 72 418 L 76 410"/><path d="M 340 412 L 344 420 L 348 412"/>' +
+              '</g>' +
+              '<line x1="0" y1="445" x2="420" y2="445" stroke="#5d823e" stroke-width="2" opacity="0.6"/>' +
+            '</g>' +
+
+            // Scrolling Ground Dots on Scenic Outdoor Backdrops while walking
+            '<g id="road-motion-layer" style="display:none;" clip-path="url(#clip-road-dots)">' +
+              '<g id="road-scroll-dots" fill="#5d513e" opacity="0.55">' +
+                '<circle cx="42" cy="460" r="3"/><circle cx="112" cy="470" r="2.5"/>' +
+                '<circle cx="182" cy="458" r="3.2"/><circle cx="252" cy="472" r="2.6"/>' +
+                '<circle cx="322" cy="460" r="3"/><circle cx="392" cy="468" r="2.5"/>' +
+                '<rect x="70" y="465" width="16" height="3" rx="1.5"/>' +
+                '<rect x="210" y="466" width="18" height="3" rx="1.5"/>' +
+                '<rect x="350" y="464" width="16" height="3" rx="1.5"/>' +
+              '</g>' +
+            '</g>' +
+          '</g>' +
+          // Clean Subtle Ground Shadow anchored at y=445
+          '<ellipse id="shadow-ellipse" cx="210" cy="445" rx="34" ry="6" fill="' + STROKE + '" opacity="0.13"/>'
+        );
+      }
+
+      /* --------------------------------------------------------------------
+       * 6. LOW WOODEN PIRI STOOL (#piri-stool)
+       * -------------------------------------------------------------------- */
+      function buildPiriStoolSVG() {
+        return (
+          '<g id="piri-stool" style="display:none;">' +
+            '<rect x="179" y="429" width="10" height="16" rx="1.5" fill="#7d5333" stroke="' + STROKE + '" stroke-width="3.2"/>' +
+            '<rect x="231" y="429" width="10" height="16" rx="1.5" fill="#7d5333" stroke="' + STROKE + '" stroke-width="3.2"/>' +
+            '<rect x="169" y="418" width="82" height="12" rx="3" fill="#9e6b43" stroke="' + STROKE + '" stroke-width="3.2"/>' +
+          '</g>'
+        );
+      }
+
+      /* --------------------------------------------------------------------
+       * 7. SYNCED BACK-HAIR (#head-back-group)
+       *    Rotates cleanly in sync with #head-group at (210, 222)!
+       * -------------------------------------------------------------------- */
+      function buildHeadBackSVG(charKey, outfit) {
+        const hairCol = '#2A1D16';
+        if (charKey === 'nurse') {
+          return (
+            '<g id="head-back-group" transform="rotate(0, 210, 222)">' +
+              '<g id="hair-back-natural">' +
+                '<circle cx="264" cy="182" r="18" fill="' + hairCol + '" stroke="' + STROKE + '" stroke-width="3.2"/>' +
+                '<path d="M 256 175 Q 266 171 274 180" fill="none" stroke="#4F3C32" stroke-width="1.8" stroke-linecap="round"/>' +
+                '<rect x="250" y="166" width="15" height="5" rx="2.4" fill="' + outfit.bottomColor + '" stroke="' + STROKE + '" stroke-width="1.6" transform="rotate(36, 258, 168)"/>' +
+              '</g>' +
+            '</g>'
+          );
+        }
+        return '<g id="head-back-group" transform="rotate(0, 210, 222)"></g>';
+      }
+
+      /* --------------------------------------------------------------------
+       * 8. THIN STICK LEGS & MINIMALIST FLAT CLOTHING
+       *    Ground baseline: feet rest squarely at y = 445.
+       * -------------------------------------------------------------------- */
+      function buildLegsAndClothingSVG(charKey, outfit) {
+        const gender = PROFILES[charKey].gender;
+        const c1 = outfit.topColor;
+        const c2 = outfit.bottomColor;
+        const c3 = outfit.accentColor;
+        const tStyle = outfit.topStyle;
+        const bStyle = outfit.bottomStyle;
+        const skin = outfit.skin;
+        const footFill = STROKE;
+
+        const isFemaleSalwar = gender === 'female' && (tStyle === 'nurseTunic' || tStyle === 'kameez');
+        const isMaleLongBottom = gender === 'male' && (bStyle === 'pant' || bStyle === 'pajama');
+        const hasLongLegCloth = isFemaleSalwar || isMaleLongBottom;
+
+        // Standing Stick Legs (feet flush on exact ground baseline y=445)
+        const standingLegsSvg =
+          '<g id="standing-legs">' +
+            '<g id="leg-right" transform="rotate(0, 198, 368)">' +
+              (hasLongLegCloth
+                ? '<line x1="198" y1="368" x2="198" y2="437" stroke="' + STROKE + '" stroke-width="14.2" stroke-linecap="round"/>' +
+                  '<line x1="198" y1="368" x2="198" y2="437" stroke="' + c2 + '" stroke-width="7.8" stroke-linecap="round"/>'
+                : '<line x1="198" y1="348" x2="198" y2="441" stroke="' + STROKE + '" stroke-width="6.8" stroke-linecap="round"/>' +
+                  '<line x1="198" y1="354" x2="198" y2="438" stroke="' + skin + '" stroke-width="1.5" stroke-linecap="round" opacity="0.42"/>') +
+              '<rect x="184" y="438" width="20" height="7" rx="3.5" fill="' + footFill + '" stroke="' + STROKE + '" stroke-width="2.5"/>' +
+            '</g>' +
+            '<g id="leg-left" transform="rotate(0, 222, 368)">' +
+              (hasLongLegCloth
+                ? '<line x1="222" y1="368" x2="222" y2="437" stroke="' + STROKE + '" stroke-width="14.2" stroke-linecap="round"/>' +
+                  '<line x1="222" y1="368" x2="222" y2="437" stroke="' + c2 + '" stroke-width="7.8" stroke-linecap="round"/>'
+                : '<line x1="222" y1="348" x2="222" y2="441" stroke="' + STROKE + '" stroke-width="6.8" stroke-linecap="round"/>' +
+                  '<line x1="222" y1="354" x2="222" y2="438" stroke="' + skin + '" stroke-width="1.5" stroke-linecap="round" opacity="0.42"/>') +
+              '<rect x="216" y="438" width="20" height="7" rx="3.5" fill="' + footFill + '" stroke="' + STROKE + '" stroke-width="2.5"/>' +
+            '</g>' +
+          '</g>';
+
+        // Seated Minimal Legs for Wooden Piri Sit (seated feet y=394..401 + bodyY 44 = y=445!)
+        const seatedLegsSvg =
+          '<g id="seated-legs" style="display:none;">' +
+            '<line x1="191" y1="364" x2="191" y2="397" stroke="' + STROKE + '" stroke-width="' + (hasLongLegCloth ? '12.6' : '6.8') + '" stroke-linecap="round"/>' +
+            (hasLongLegCloth ? '<line x1="191" y1="364" x2="191" y2="397" stroke="' + c2 + '" stroke-width="6.4" stroke-linecap="round"/>' : '') +
+            '<rect x="179" y="394" width="19" height="7" rx="3.5" fill="' + footFill + '" stroke="' + STROKE + '" stroke-width="2.5"/>' +
+            '<line x1="229" y1="364" x2="229" y2="397" stroke="' + STROKE + '" stroke-width="' + (hasLongLegCloth ? '12.6' : '6.8') + '" stroke-linecap="round"/>' +
+            (hasLongLegCloth ? '<line x1="229" y1="364" x2="229" y2="397" stroke="' + c2 + '" stroke-width="6.4" stroke-linecap="round"/>' : '') +
+            '<rect x="222" y="394" width="19" height="7" rx="3.5" fill="' + footFill + '" stroke="' + STROKE + '" stroke-width="2.5"/>' +
+          '</g>';
+
+        // Minimal Narrow Neckless Body Garment (~54px wide: x=183..237)
+        let clothingSvg = '';
+        if (gender === 'female') {
+          if (tStyle === 'nurseTunic') {
+            clothingSvg =
+              '<g id="outfit-garment">' +
+                '<path d="M 184 222 L 236 222 L 241 370 L 179 370 Z" fill="' + c1 + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+                '<path d="M 198 223 L 210 243 L 222 223" fill="none" stroke="' + STROKE + '" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+                '<line x1="210" y1="243" x2="210" y2="369" stroke="' + STROKE + '" stroke-width="2"/>' +
+                '<rect x="180" y="361" width="60" height="7.5" fill="' + c2 + '" stroke="' + STROKE + '" stroke-width="1.9"/>' +
+                // Toggleable Minimalist Flat Stethoscope worn around neck (#acc-stethoscope)
+                '<g id="acc-stethoscope">' +
+                  '<path d="M 197 222 C 191 238, 191 266, 196 284" fill="none" stroke="#2c3540" stroke-width="4.4" stroke-linecap="round"/>' +
+                  '<path d="M 223 222 C 229 238, 229 264, 224 280" fill="none" stroke="#2c3540" stroke-width="4.4" stroke-linecap="round"/>' +
+                  '<path d="M 224 280 C 220 287, 218 294, 220 299 M 224 280 C 228 287, 230 294, 228 299" fill="none" stroke="#8998a6" stroke-width="2.4" stroke-linecap="round"/>' +
+                  '<circle cx="196" cy="288" r="6.8" fill="#cbd5e1" stroke="' + STROKE + '" stroke-width="2.1"/>' +
+                  '<circle cx="196" cy="288" r="3.4" fill="#4f5d6b"/>' +
+                '</g>' +
+              '</g>';
+          } else if (tStyle === 'kameez') {
+            clothingSvg =
+              '<g id="outfit-garment">' +
+                '<path d="M 185 222 L 235 222 L 240 372 L 180 372 Z" fill="' + c1 + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+                '<rect x="181" y="362" width="58" height="8" fill="' + c3 + '" stroke="' + STROKE + '" stroke-width="2"/>' +
+                '<path d="M 188 222 C 191 258, 201 280, 210 286 C 219 280, 229 258, 232 222 L 236 222 C 234 266, 221 294, 210 300 C 199 294, 186 266, 184 222 Z" fill="' + c3 + '" stroke="' + STROKE + '" stroke-width="2.5" stroke-linejoin="round"/>' +
+              '</g>';
+          } else {
+            clothingSvg =
+              '<g id="outfit-garment">' +
+                '<path d="M 183 308 L 237 308 L 243 414 L 177 414 Z" fill="' + c1 + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+                '<rect x="178" y="402" width="64" height="10" fill="' + c3 + '" stroke="' + STROKE + '" stroke-width="2.1"/>' +
+                '<line x1="211" y1="310" x2="208" y2="412" stroke="' + STROKE + '" stroke-width="1.9" opacity="0.62"/>' +
+                '<path d="M 185 222 L 235 222 L 237 308 L 183 308 Z" fill="' + c2 + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+                '<path d="M 183 308 L 218 222 L 235 222 L 237 308 Z" fill="' + c1 + '" stroke="' + STROKE + '" stroke-width="3" stroke-linejoin="round"/>' +
+                '<path d="M 183 308 L 218 222 L 225 222 L 191 308 Z" fill="' + c3 + '" stroke="' + STROKE + '" stroke-width="2" stroke-linejoin="round"/>' +
+              '</g>';
+          }
+        } else if (gender === 'toddler') {
+          if (tStyle === 'babyFrock') {
+            clothingSvg =
+              '<g id="outfit-garment">' +
+                '<path d="M 185 286 L 235 286 L 252 382 C 229 388, 191 388, 168 382 Z" fill="' + c1 + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+                '<path d="M 170 371 C 193 376, 227 376, 250 371 L 252 382 C 229 388, 191 388, 168 382 Z" fill="' + c3 + '" stroke="' + STROKE + '" stroke-width="2.1" stroke-linejoin="round"/>' +
+                '<path d="M 185 222 L 235 222 L 235 288 L 185 288 Z" fill="' + c1 + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+                '<path d="M 199 223 Q 210 235 221 223" fill="none" stroke="' + c3 + '" stroke-width="3" stroke-linecap="round"/>' +
+                '<rect x="184" y="282" width="52" height="8.5" rx="2.5" fill="' + c3 + '" stroke="' + STROKE + '" stroke-width="2.3"/>' +
+              '</g>';
+          } else {
+            clothingSvg =
+              '<g id="outfit-garment">' +
+                '<path d="M 183 310 L 237 310 L 239 358 L 212 358 L 210 342 L 208 358 L 181 358 Z" fill="' + c2 + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+                '<path d="M 184 222 L 236 222 L 238 314 L 182 314 Z" fill="url(#striped-toddler-pattern)" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+                '<path d="M 199 223 Q 210 234 221 223" fill="none" stroke="' + STROKE + '" stroke-width="2.6" stroke-linecap="round"/>' +
+              '</g>';
+          }
+        } else {
+          // MEN (Chairman & Farmer): Bottom Garment + Minimal Top
+          let bottomPart = '';
+          if (bStyle === 'lungi') {
+            bottomPart = '<path d="M 182 310 L 238 310 L 241 378 L 179 378 Z" fill="url(#lungi-grid)" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>';
+          } else if (bStyle === 'foldedLungi') {
+            bottomPart =
+              '<path d="M 182 310 L 238 310 L 240 348 L 180 348 Z" fill="url(#lungi-grid)" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+              '<line x1="181" y1="342" x2="239" y2="342" stroke="' + STROKE + '" stroke-width="2" opacity="0.65"/>';
+          } else {
+            bottomPart = '<path d="M 182 310 L 238 310 L 239 372 L 211 372 L 210 346 L 209 372 L 181 372 Z" fill="' + c2 + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>';
+          }
+
+          const isPanjabi = tStyle === 'panjabi' || tStyle === 'panjabiKoti';
+          const topBottomY = isPanjabi ? 324 : 314;
+          let topLine = '';
+          if (tStyle === 'shirt' || tStyle === 'cottonShirt') {
+            topLine = '<line x1="210" y1="224" x2="210" y2="312" stroke="' + STROKE + '" stroke-width="2.3" stroke-linecap="round"/>';
+          } else if (tStyle === 'genji') {
+            topLine = '<path d="M 199 223 Q 210 234 221 223" fill="none" stroke="' + STROKE + '" stroke-width="2.6" stroke-linecap="round"/>';
+          } else {
+            topLine = '<line x1="210" y1="224" x2="210" y2="260" stroke="' + STROKE + '" stroke-width="2.4" stroke-linecap="round"/>';
+          }
+
+          const kotiPart = tStyle === 'panjabiKoti'
+            ? '<path d="M 183 222 L 202 222 L 210 248 L 218 222 L 237 222 L 239 310 L 181 310 Z" fill="' + c3 + '" stroke="' + STROKE + '" stroke-width="3.1" stroke-linejoin="round"/>' +
+              '<line x1="210" y1="248" x2="210" y2="310" stroke="' + STROKE + '" stroke-width="2.4"/>'
+            : '';
+
+          const shawlPart = charKey === 'chairman'
+            ? '<g id="acc-shawl">' +
+                '<path d="M 219 222 L 236 222 L 240 300 L 219 300 Z" fill="#8C6D52" stroke="' + STROKE + '" stroke-width="2.9" stroke-linejoin="round"/>' +
+                '<line x1="220" y1="290" x2="239" y2="290" stroke="#F4F1EA" stroke-width="2.3" opacity="0.82"/>' +
+              '</g>'
+            : '';
+
+          const gamchaPart = charKey === 'krishok'
+            ? '<g id="acc-gamcha">' +
+                '<path d="M 220 222 L 236 222 L 240 290 L 221 290 Z" fill="url(#gamcha-grid)" stroke="' + STROKE + '" stroke-width="2.9" stroke-linejoin="round"/>' +
+              '</g>'
+            : '';
+
+          clothingSvg =
+            '<g id="outfit-garment">' +
+              bottomPart +
+              '<path d="M 184 222 L 236 222 L 239 ' + topBottomY + ' L 181 ' + topBottomY + ' Z" fill="' + c1 + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+              topLine +
+              kotiPart +
+              shawlPart +
+              gamchaPart +
+            '</g>';
+        }
+
+        return {
+          legsSvg: standingLegsSvg + seatedLegsSvg,
+          clothingSvg: clothingSvg
+        };
+      }
+
+      /* --------------------------------------------------------------------
+       * 9. THIN RIBBON ARMS & SIMPLE EMPTY CIRCULAR BALL HANDS (NO FINGERS!)
+       *    - Seamless rounded shoulder & elbow fill caps -> ZERO gaps up to 140°!
+       *    - Strictly EMPTY hands; minimal phone ONLY during "📱 কানে ফোন"!
+       * -------------------------------------------------------------------- */
+      function buildArmsSVG(charKey, outfit) {
+        const gender = PROFILES[charKey].gender;
+        const skin = outfit.skin;
+        const c1 = outfit.topColor;
+        const tStyle = outfit.topStyle;
+
+        const isFullSleeve = (gender === 'male' && (tStyle === 'panjabi' || tStyle === 'panjabiKoti' || tStyle === 'shirt' || tStyle === 'cottonShirt')) ||
+                             (gender === 'female' && tStyle === 'nurseTunic');
+        const limbFill = isFullSleeve ? c1 : skin;
+        const sleeveCapFill = (gender === 'toddler' && tStyle === 'stripedTee') ? 'url(#striped-toddler-pattern)' : c1;
+
+        // RIGHT ARM (#arm-right -> #forearm-right, Viewer's Left)
+        const rightArmSvg =
+          '<g id="arm-right" transform="rotate(0, 183, 236)">' +
+            '<line x1="183" y1="236" x2="174" y2="284" stroke="' + STROKE + '" stroke-width="12.8" stroke-linecap="round"/>' +
+            '<line x1="183" y1="236" x2="174" y2="284" stroke="' + limbFill + '" stroke-width="6.3" stroke-linecap="round"/>' +
+            '<g id="forearm-right" transform="rotate(0, 174, 284)">' +
+              '<line x1="174" y1="284" x2="170" y2="322" stroke="' + STROKE + '" stroke-width="12.8" stroke-linecap="butt"/>' +
+              '<circle cx="170" cy="322" r="6.4" fill="' + STROKE + '"/>' +
+              '<line x1="174" y1="284" x2="170" y2="322" stroke="' + limbFill + '" stroke-width="6.3" stroke-linecap="round"/>' +
+              '<circle cx="174" cy="284" r="3.2" fill="' + limbFill + '"/>' +
+              // Minimal Flat Smartphone — STRICTLY VISIBLE ONLY during "📱 কানে ফোন"!
+              '<g id="phone-prop" style="display:none;" transform="translate(170, 334) rotate(-6)">' +
+                '<rect x="-8.5" y="-14" width="17" height="30" rx="3.8" fill="#252c35" stroke="' + STROKE + '" stroke-width="2.5"/>' +
+                '<rect x="-5.8" y="-9.5" width="11.6" height="20" rx="1.5" fill="#7092a8"/>' +
+                '<g id="phone-waves" style="display:none;" stroke="#de8f3a" stroke-width="2.2" fill="none" stroke-linecap="round">' +
+                  '<path d="M 12 -3 Q 18 3 12 9"/>' +
+                  '<path d="M 17 -7 Q 25 3 17 13" opacity="0.72"/>' +
+                '</g>' +
+              '</g>' +
+              // SIMPLE EMPTY CIRCULAR BALL HAND (NO FINGERS!)
+              '<circle id="hand-right" cx="170" cy="326" r="8.2" fill="' + skin + '" stroke="' + STROKE + '" stroke-width="3.2"/>' +
+            '</g>' +
+            (!isFullSleeve
+              ? '<line x1="183" y1="236" x2="178.5" y2="259" stroke="' + STROKE + '" stroke-width="15.4" stroke-linecap="round"/>' +
+                '<line x1="183" y1="236" x2="178.5" y2="259" stroke="' + sleeveCapFill + '" stroke-width="8.8" stroke-linecap="round"/>'
+              : '') +
+          '</g>';
+
+        // LEFT ARM (#arm-left -> #forearm-left, Viewer's Right)
+        const leftArmSvg =
+          '<g id="arm-left" transform="rotate(0, 237, 236)">' +
+            '<line x1="237" y1="236" x2="246" y2="284" stroke="' + STROKE + '" stroke-width="12.8" stroke-linecap="round"/>' +
+            '<line x1="237" y1="236" x2="246" y2="284" stroke="' + limbFill + '" stroke-width="6.3" stroke-linecap="round"/>' +
+            '<g id="forearm-left" transform="rotate(0, 246, 284)">' +
+              '<line x1="246" y1="284" x2="250" y2="322" stroke="' + STROKE + '" stroke-width="12.8" stroke-linecap="butt"/>' +
+              '<circle cx="250" cy="322" r="6.4" fill="' + STROKE + '"/>' +
+              '<line x1="246" y1="284" x2="250" y2="322" stroke="' + limbFill + '" stroke-width="6.3" stroke-linecap="round"/>' +
+              '<circle cx="246" cy="284" r="3.2" fill="' + limbFill + '"/>' +
+              // SIMPLE EMPTY CIRCULAR BALL HAND (NO FINGERS!)
+              '<circle id="hand-left" cx="250" cy="326" r="8.2" fill="' + skin + '" stroke="' + STROKE + '" stroke-width="3.2"/>' +
+            '</g>' +
+            (!isFullSleeve
+              ? '<line x1="237" y1="236" x2="241.5" y2="259" stroke="' + STROKE + '" stroke-width="15.4" stroke-linecap="round"/>' +
+                '<line x1="237" y1="236" x2="241.5" y2="259" stroke="' + sleeveCapFill + '" stroke-width="8.8" stroke-linecap="round"/>'
+              : '') +
+          '</g>';
+
+        return { rightArmSvg, leftArmSvg };
+      }
+
+      /* --------------------------------------------------------------------
+       * 10. 4 COMPLETELY UNIQUE HEADS (#head-group, pivot 210, 222)
+       *     1) নার্স (সাদিয়া আক্তার, ২৭): Soft heart-pear face shape
+       *     2) শিশু (ছোট্ট মুনতাহা, ৩.৫ বছর): Round chubby apple cheeks & wide round eyes
+       *     3) চেয়ারম্যান (আলহাজ্ব মোতালেব খান, ৫৮): Heavy wide square-trapezoid jawline
+       *     4) কৃষক (রহিম শেখ, ৪৫): Narrow angular elongated pentagon face + bamboo mathal
+       * -------------------------------------------------------------------- */
+      function buildUniqueHeadSVG(charKey, outfit) {
+        const skin = outfit.skin;
+        const hairCol = '#2A1D16';
+
+        let facePath = '';
+        let earsSvg = '';
+        let ageLinesSvg = '';
+        let faceExtrasSvg = '';
+        let eyesSvg = '';
+        let eyeLeftClip = '';
+        let eyeRightClip = '';
+        let browsSvg = '';
+        let noseSvg = '';
+        let facialHairSvg = '';
+        let eyewearSvg = '';
+        let hairFrontSvg = '';
+        let headwearSvg = '';
+        let mouthY = 198;
+        let eyeY = 147;
+        let veinPos = [248, 112];
+        let shockPos = [284, 98];
+        let frownY = [118, 130];
+        let tearPos = [176, 244, 157];
+
+        if (charKey === 'nurse') {
+          // ============ 1. নার্স (সাদিয়া আক্তার, ২৭): SOFT HEART-PEAR FACE SHAPE ============
+          facePath =
+            'M 146 136 C 146 76, 274 76, 274 136 ' +
+            'C 275 174, 252 206, 222 224 ' +
+            'Q 210 228 198 224 C 168 206, 145 174, 146 136 Z';
+          earsSvg =
+            '<path d="M 148 146 C 136 146, 137 169, 150 169 Z" fill="' + skin + '" stroke="' + STROKE + '" stroke-width="3" stroke-linejoin="round"/>' +
+            '<path d="M 272 146 C 284 146, 283 169, 270 169 Z" fill="' + skin + '" stroke="' + STROKE + '" stroke-width="3" stroke-linejoin="round"/>' +
+            '<g id="acc-earrings">' +
+              '<circle cx="143" cy="171" r="3.6" fill="#D9B25F" stroke="' + STROKE + '" stroke-width="1.6"/>' +
+              '<circle cx="277" cy="171" r="3.6" fill="#D9B25F" stroke="' + STROKE + '" stroke-width="1.6"/>' +
+            '</g>';
+          eyeY = 147;
+          eyeLeftClip = '<path d="M 167 147 Q 183 134 199 146 Q 183 159 167 147 Z"/>';
+          eyeRightClip = '<path d="M 221 146 Q 237 134 253 147 Q 237 159 221 146 Z"/>';
+          eyesSvg = buildEyesBlock(183, 237, 147, 15, 11, 4.9, skin, 'almond', true);
+          browsSvg =
+            '<g id="eyebrow-left" transform="translate(0, 0) rotate(0, 183, 128)">' +
+              '<path d="M 169 130 Q 183 122 197 128.5" fill="none" stroke="' + hairCol + '" stroke-width="3.2" stroke-linecap="round"/>' +
+            '</g>' +
+            '<g id="eyebrow-right" transform="translate(0, 0) rotate(0, 237, 128)">' +
+              '<path d="M 223 128.5 Q 237 122 251 130" fill="none" stroke="' + hairCol + '" stroke-width="3.2" stroke-linecap="round"/>' +
+            '</g>';
+          noseSvg = '<path d="M 210 154 L 208 173 C 208 176.5, 213.5 177.5, 216.5 174.5" fill="none" stroke="' + STROKE + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
+          mouthY = 197;
+          eyewearSvg = buildRoundGlassesSVG(183, 237, 147);
+          hairFrontSvg =
+            '<path d="M 145 146 C 143 96, 167 72, 210 72 C 253 72, 277 96, 275 146 L 268 132 C 261 108, 234 96, 192 101 L 185 90 L 179 103 C 161 109, 153 120, 150 136 Z" fill="' + hairCol + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>';
+          headwearSvg =
+            '<g id="acc-nurseCap">' +
+              '<path d="M 166 84 L 176 54 L 244 54 L 254 84 Q 210 76 166 84 Z" fill="#FFFFFF" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+              '<rect x="207.5" y="60" width="5" height="16" rx="1" fill="' + outfit.accentColor + '"/>' +
+              '<rect x="202" y="65.5" width="16" height="5" rx="1" fill="' + outfit.accentColor + '"/>' +
+            '</g>';
+          veinPos = [249, 112];
+          shockPos = [286, 98];
+          frownY = [118, 129];
+          tearPos = [175, 245, 158];
+
+        } else if (charKey === 'shishu') {
+          // ============ 2. শিশু (ছোট্ট মুনতাহা, ৩.৫ বছর): CHUBBY WIDE ROUND-APPLE TODDLER FACE ============
+          facePath =
+            'M 139 150 C 139 86, 281 86, 281 150 ' +
+            'C 282 202, 252 225, 210 225 ' +
+            'C 168 225, 138 202, 139 150 Z';
+          earsSvg =
+            '<path d="M 141 156 C 128 156, 128 180, 142 180 Z" fill="' + skin + '" stroke="' + STROKE + '" stroke-width="3.1" stroke-linejoin="round"/>' +
+            '<path d="M 279 156 C 292 156, 292 180, 278 180 Z" fill="' + skin + '" stroke="' + STROKE + '" stroke-width="3.1" stroke-linejoin="round"/>';
+          // Soft peach cheek dots
+          faceExtrasSvg =
+            '<g opacity="0.54">' +
+              '<ellipse cx="161" cy="182" rx="10" ry="6" fill="#E38B7E"/>' +
+              '<ellipse cx="259" cy="182" rx="10" ry="6" fill="#E38B7E"/>' +
+            '</g>';
+          eyeY = 154;
+          // Large wide-open bright round toddler eyes (no heavy eyelids!)
+          eyeLeftClip = '<circle cx="181" cy="154" r="14.4"/>';
+          eyeRightClip = '<circle cx="239" cy="154" r="14.4"/>';
+          eyesSvg = buildEyesBlock(181, 239, 154, 14.4, 14.4, 6.5, skin, 'circle', false);
+          browsSvg =
+            '<g id="eyebrow-left" transform="translate(0, 0) rotate(0, 181, 133)">' +
+              '<path d="M 172 134 Q 181 129 190 133.5" fill="none" stroke="' + hairCol + '" stroke-width="3.2" stroke-linecap="round"/>' +
+            '</g>' +
+            '<g id="eyebrow-right" transform="translate(0, 0) rotate(0, 239, 133)">' +
+              '<path d="M 230 133.5 Q 239 129 248 134" fill="none" stroke="' + hairCol + '" stroke-width="3.2" stroke-linecap="round"/>' +
+            '</g>';
+          noseSvg = '<path d="M 207.5 172 Q 210 177 213.5 173" fill="none" stroke="' + STROKE + '" stroke-width="2.7" stroke-linecap="round"/>';
+          mouthY = 197;
+          eyewearSvg = buildRoundGlassesSVG(181, 239, 154);
+          // Curly top tuft + baby wisps
+          hairFrontSvg =
+            '<g id="shishu-hair">' +
+              '<path d="M 206 90 C 198 72, 216 62, 224 74 C 228 81, 220 89, 213 89" fill="none" stroke="' + STROKE + '" stroke-width="3.4" stroke-linecap="round"/>' +
+              '<path d="M 141 144 C 142 120, 154 102, 172 94 L 164 112 L 153 114 L 148 132 Z" fill="' + hairCol + '" stroke="' + STROKE + '" stroke-width="2.9" stroke-linejoin="round"/>' +
+              '<path d="M 279 144 C 278 120, 266 102, 248 94 L 256 112 L 267 114 L 272 132 Z" fill="' + hairCol + '" stroke="' + STROKE + '" stroke-width="2.9" stroke-linejoin="round"/>' +
+            '</g>';
+          headwearSvg =
+            '<g id="acc-hairBow" fill="' + outfit.accentColor + '" stroke="' + STROKE + '" stroke-width="2.2" stroke-linejoin="round">' +
+              '<path d="M 174 96 L 160 84 L 162 104 Z M 174 96 L 188 86 L 186 104 Z"/>' +
+              '<circle cx="174" cy="96" r="4" fill="' + outfit.topColor + '"/>' +
+            '</g>';
+          veinPos = [254, 122];
+          shockPos = [290, 108];
+          frownY = [123, 134];
+          tearPos = [174, 246, 167];
+
+        } else if (charKey === 'chairman') {
+          // ============ 3. চেয়ারম্যান (আলহাজ্ব মোতালেব খান, ৫৮): HEAVY WIDE SQUARE-TRAPEZOID JAWLINE ============
+          facePath =
+            'M 146 102 C 162 72, 258 72, 274 102 ' +
+            'L 285 152 L 277 200 L 238 224 L 182 224 L 143 200 L 135 152 Z';
+          earsSvg =
+            '<path d="M 137 150 L 122 152 L 124 186 L 142 186 Z" fill="' + skin + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+            '<line x1="133" y1="162" x2="131" y2="173" stroke="' + STROKE + '" stroke-width="2" stroke-linecap="round"/>' +
+            '<path d="M 283 150 L 298 152 L 296 186 L 278 186 Z" fill="' + skin + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+            '<line x1="287" y1="162" x2="289" y2="173" stroke="' + STROKE + '" stroke-width="2" stroke-linecap="round"/>';
+          // Forehead wrinkles & double-chin crease
+          ageLinesSvg =
+            '<g fill="none" stroke="#8C6242" stroke-width="1.7" stroke-linecap="round" opacity="0.76">' +
+              '<path d="M 184 102 Q 210 98.5 236 102"/>' +
+              '<path d="M 190 110 Q 210 107 230 110"/>' +
+              '<line x1="164" y1="144" x2="157" y2="141"/><line x1="164" y1="150" x2="157" y2="153"/>' +
+              '<line x1="256" y1="144" x2="263" y2="141"/><line x1="256" y1="150" x2="263" y2="153"/>' +
+              '<path d="M 188 220 Q 210 232 232 220" stroke="' + STROKE + '" stroke-width="2.4" opacity="0.82"/>' +
+            '</g>';
+          eyeY = 147;
+          eyeLeftClip = '<ellipse cx="181" cy="147" rx="13" ry="8.6"/>';
+          eyeRightClip = '<ellipse cx="239" cy="147" rx="13" ry="8.6"/>';
+          eyesSvg = buildEyesBlock(181, 239, 147, 13, 8.6, 4.5, skin, 'oval');
+          browsSvg =
+            '<g id="eyebrow-left" transform="translate(0, 0) rotate(0, 181, 129)">' +
+              '<line x1="162" y1="129" x2="198" y2="130" stroke="#57534E" stroke-width="6.5" stroke-linecap="round"/>' +
+              '<line x1="170" y1="129" x2="188" y2="129.5" stroke="#DFDCD5" stroke-width="2.1" stroke-linecap="round"/>' +
+            '</g>' +
+            '<g id="eyebrow-right" transform="translate(0, 0) rotate(0, 239, 129)">' +
+              '<line x1="222" y1="130" x2="258" y2="129" stroke="#57534E" stroke-width="6.5" stroke-linecap="round"/>' +
+              '<line x1="232" y1="129.5" x2="250" y2="129" stroke="#DFDCD5" stroke-width="2.1" stroke-linecap="round"/>' +
+            '</g>';
+          noseSvg = '<path d="M 210 146 C 207 157, 203 168, 207 175 C 211 179.5, 219 178.5, 222 173.5" fill="none" stroke="' + STROKE + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
+          mouthY = 200;
+          facialHairSvg =
+            '<g id="acc-chinTuft">' +
+              '<path d="M 201 210 L 205 226 L 215 226 L 219 210 Q 210 215 201 210 Z" fill="#6E6A65" stroke="' + STROKE + '" stroke-width="2.2" stroke-linejoin="round"/>' +
+            '</g>' +
+            '<g id="acc-mustache">' +
+              '<path d="M 210 181 C 192 181, 176 189, 171 203 C 181 203, 197 196, 210 194 C 223 196, 239 203, 249 203 C 244 189, 228 181, 210 181 Z" fill="#57534E" stroke="' + STROKE + '" stroke-width="2.8" stroke-linejoin="round"/>' +
+              '<path d="M 186 192 Q 196 188 204 188 M 234 192 Q 224 188 216 188" fill="none" stroke="#DFDCD5" stroke-width="1.8" stroke-linecap="round"/>' +
+            '</g>';
+          eyewearSvg =
+            '<g id="acc-glasses">' +
+              '<rect x="162" y="136" width="38" height="22" rx="4.5" fill="#ffffff" opacity="0.16"/>' +
+              '<rect x="220" y="136" width="38" height="22" rx="4.5" fill="#ffffff" opacity="0.16"/>' +
+              '<path d="M 162 149 L 162 140 Q 162 136 167 136 L 195 136 Q 200 136 200 140 L 200 149" fill="none" stroke="' + STROKE + '" stroke-width="3.2" stroke-linecap="round"/>' +
+              '<path d="M 162 149 L 162 154 Q 162 158 167 158 L 195 158 Q 200 158 200 154 L 200 149" fill="none" stroke="#6E655E" stroke-width="1.4"/>' +
+              '<path d="M 220 149 L 220 140 Q 220 136 225 136 L 253 136 Q 258 136 258 140 L 258 149" fill="none" stroke="' + STROKE + '" stroke-width="3.2" stroke-linecap="round"/>' +
+              '<path d="M 220 149 L 220 154 Q 220 158 225 158 L 253 158 Q 258 158 258 154 L 258 149" fill="none" stroke="#6E655E" stroke-width="1.4"/>' +
+              '<line x1="200" y1="143" x2="220" y2="143" stroke="' + STROKE + '" stroke-width="2.8"/>' +
+              '<line x1="162" y1="144" x2="138" y2="146" stroke="' + STROKE + '" stroke-width="2.6"/>' +
+              '<line x1="258" y1="144" x2="282" y2="146" stroke="' + STROKE + '" stroke-width="2.6"/>' +
+            '</g>';
+          hairFrontSvg =
+            '<g id="chairman-hair">' +
+              '<path d="M 144 146 C 140 102, 162 70, 210 70 C 258 70, 280 102, 276 146 L 269 126 C 264 106, 246 96, 210 96 C 174 96, 156 106, 151 126 Z" fill="#47433F" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+              '<path d="M 176 82 Q 210 74 244 82" fill="none" stroke="#D1CDC6" stroke-width="2.2" stroke-linecap="round"/>' +
+              '<path d="M 144 146 C 142 130, 145 117, 152 111 L 155 126 L 149 146 Z" fill="#D1CDC6" stroke="' + STROKE + '" stroke-width="1.8"/>' +
+              '<path d="M 276 146 C 278 130, 275 117, 268 111 L 265 126 L 271 146 Z" fill="#D1CDC6" stroke="' + STROKE + '" stroke-width="1.8"/>' +
+            '</g>';
+          headwearSvg =
+            '<g id="acc-tupi" style="display:none;">' +
+              '<path d="M 150 102 C 154 58, 266 58, 270 102 Z" fill="#F6F3EA" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+              '<path d="M 156 95 Q 210 90 264 95" fill="none" stroke="#D5CEBF" stroke-width="2"/>' +
+            '</g>';
+          veinPos = [256, 112];
+          shockPos = [292, 100];
+          frownY = [118, 129];
+          tearPos = [174, 246, 157];
+
+        } else {
+          // ============ 4. কৃষক (রহিম শেখ, ৪৫): NARROW ANGULAR ELONGATED PENTAGON FACE ============
+          facePath =
+            'M 150 118 C 152 72, 268 72, 270 118 ' +
+            'L 272 160 L 256 200 L 220 225 Q 210 229 200 225 L 164 200 L 148 160 Z';
+          earsSvg =
+            '<path d="M 149 142 C 135 142, 136 172, 151 172 Z" fill="' + skin + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+            '<line x1="145" y1="152" x2="143" y2="162" stroke="' + STROKE + '" stroke-width="1.9" stroke-linecap="round"/>' +
+            '<path d="M 271 142 C 285 142, 284 172, 269 172 Z" fill="' + skin + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+            '<line x1="275" y1="152" x2="277" y2="162" stroke="' + STROKE + '" stroke-width="1.9" stroke-linecap="round"/>';
+          // Two forehead lines & small mole on left cheek (viewer's right!)
+          ageLinesSvg =
+            '<g fill="none" stroke="#855836" stroke-width="1.5" stroke-linecap="round" opacity="0.72">' +
+              '<path d="M 188 105 Q 210 102.5 232 105"/>' +
+              '<path d="M 194 112 Q 210 110 226 112"/>' +
+              '<path d="M 174 174 Q 167 186 171 196"/><path d="M 246 174 Q 253 186 249 196"/>' +
+            '</g>';
+          faceExtrasSvg = '<circle cx="252" cy="184" r="2.7" fill="' + STROKE + '"/>';
+          eyeY = 147;
+          eyeLeftClip = '<ellipse cx="184" cy="147" rx="13.2" ry="9.4"/>';
+          eyeRightClip = '<ellipse cx="236" cy="147" rx="13.2" ry="9.4"/>';
+          eyesSvg = buildEyesBlock(184, 236, 147, 13.2, 9.4, 4.7, skin, 'oval');
+          browsSvg =
+            '<g id="eyebrow-left" transform="translate(0, 0) rotate(0, 184, 129)">' +
+              '<path d="M 167 132 Q 184 123 200 130" fill="none" stroke="' + hairCol + '" stroke-width="5.6" stroke-linecap="round"/>' +
+            '</g>' +
+            '<g id="eyebrow-right" transform="translate(0, 0) rotate(0, 236, 129)">' +
+              '<path d="M 220 130 Q 236 123 253 132" fill="none" stroke="' + hairCol + '" stroke-width="5.6" stroke-linecap="round"/>' +
+            '</g>';
+          noseSvg = '<path d="M 210 142 L 207.5 178 L 217.5 178.5" fill="none" stroke="' + STROKE + '" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>';
+          mouthY = 200;
+          facialHairSvg =
+            '<g id="acc-stubble">' +
+              '<path d="M 159 182 L 164 200 L 200 224 Q 210 228 220 224 L 256 200 L 261 182 L 253 187 C 247 206, 232 215, 210 215 C 188 215, 173 206, 167 187 Z" fill="#4A423C" stroke="' + STROKE + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+              '<g stroke="#C9C5BE" stroke-width="1.4" stroke-linecap="round" opacity="0.82">' +
+                '<line x1="178" y1="202" x2="180" y2="208"/><line x1="204" y1="217" x2="204" y2="223"/>' +
+                '<line x1="216" y1="217" x2="216" y2="223"/><line x1="242" y1="202" x2="240" y2="208"/>' +
+              '</g>' +
+              '<path d="M 193 190 Q 210 184 227 190" fill="none" stroke="#3D3631" stroke-width="3.6" stroke-linecap="round"/>' +
+            '</g>';
+          hairFrontSvg =
+            '<g id="krishok-hair">' +
+              '<path d="M 149 140 C 146 94, 168 66, 212 66 C 254 66, 274 94, 271 140 L 264 120 C 258 100, 234 92, 196 99 L 188 88 L 180 102 L 168 95 L 157 114 L 153 128 Z" fill="' + hairCol + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+              '<path d="M 149 140 C 148 126, 151 114, 156 109 L 158 123 L 153 140 Z" fill="#C4C0B9"/>' +
+              '<path d="M 271 140 C 272 126, 269 114, 264 109 L 262 123 L 267 140 Z" fill="#C4C0B9"/>' +
+            '</g>';
+          // Traditional Woven Bamboo Mathal Hat (#acc-mathal ON by default)
+          headwearSvg =
+            '<g id="acc-mathal">' +
+              '<path d="M 112 112 L 210 52 L 308 112 Q 210 96 112 112 Z" fill="#D8B772" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+              '<g stroke="#967438" stroke-width="1.6" fill="none" opacity="0.82">' +
+                '<path d="M 144 94 Q 210 82 276 94"/>' +
+                '<path d="M 174 76 Q 210 68 246 76"/>' +
+                '<line x1="210" y1="54" x2="162" y2="103"/>' +
+                '<line x1="210" y1="54" x2="210" y2="101"/>' +
+                '<line x1="210" y1="54" x2="258" y2="103"/>' +
+              '</g>' +
+              '<path d="M 112 112 Q 210 96 308 112 Q 210 103 112 112 Z" fill="#6E4E2E" stroke="' + STROKE + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+            '</g>';
+          veinPos = [248, 120];
+          shockPos = [286, 124];
+          frownY = [117, 128];
+          tearPos = [176, 244, 157];
+        }
+
+        return {
+          facePath: facePath,
+          eyeLeftClip: eyeLeftClip,
+          eyeRightClip: eyeRightClip,
+          veinPos: veinPos,
+          shockPos: shockPos,
+          headSvg:
+            '<g id="head-group" transform="rotate(0, 210, 222)">' +
+              earsSvg +
+
+              // Unique Face Silhouette Base
+              '<path d="' + facePath + '" fill="' + skin + '" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+
+              // FOREHEAD EMOTION OVERLAYS (STRICTLY CLIPPED TO EACH CHARACTER'S UNIQUE FACE PATH!)
+              '<g clip-path="url(#clip-face)">' +
+                '<g id="happy-cheeks" style="display:none;">' +
+                  '<ellipse cx="165" cy="' + (eyeY + 24) + '" rx="12" ry="6.5" fill="#d97078" opacity="0.28"/>' +
+                  '<ellipse cx="255" cy="' + (eyeY + 24) + '" rx="12" ry="6.5" fill="#d97078" opacity="0.28"/>' +
+                '</g>' +
+                // 1. Upset / Gloomy Muted Dusky Forehead Shadow ("মন খারাপ" — ZERO TEARS!)
+                '<rect id="gloomy-forehead-overlay" x="124" y="62" width="172" height="108" fill="url(#gloomy-forehead-grad)" style="display:none;"/>' +
+                // 2. Angry Red Forehead Flush (#D93829 — "রাগ")
+                '<rect id="angry-red-overlay" x="124" y="62" width="172" height="132" fill="url(#angry-red-grad)" style="display:none;"/>' +
+              '</g>' +
+
+              // Re-stroke clean dark-brown outline over clipped gradients
+              '<path d="' + facePath + '" fill="none" stroke="' + STROKE + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+
+              ageLinesSvg +
+              faceExtrasSvg +
+
+              // Angry Vertical Forehead Furrow Lines Between Brows
+              '<g id="angry-frown-lines" style="display:none;" stroke="' + STROKE + '" stroke-width="2.2" stroke-linecap="round">' +
+                '<line x1="206.5" y1="' + frownY[0] + '" x2="206.5" y2="' + frownY[1] + '"/>' +
+                '<line x1="213.5" y1="' + frownY[0] + '" x2="213.5" y2="' + frownY[1] + '"/>' +
+              '</g>' +
+
+              // Pulsing Throbbing Anger Vein on Temple (ONLY in Angry)
+              '<g id="angry-vein-group" style="display:none;" stroke="#a8201a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(' + veinPos[0] + ', ' + veinPos[1] + ') scale(0.84)">' +
+                '<path d="M -7 -2 Q -2 -2 -2 -7"/><path d="M 7 -2 Q 2 -2 2 -7"/>' +
+                '<path d="M -7 2 Q -2 2 -2 7"/><path d="M 7 2 Q 2 2 2 7"/>' +
+              '</g>' +
+
+              // 3 Pulsing Surprise Lines beside Head (ONLY in Surprised / অবাক!)
+              '<g id="surprise-ticks-group" style="display:none;" stroke="' + STROKE + '" stroke-width="2.9" stroke-linecap="round" transform="translate(' + shockPos[0] + ', ' + shockPos[1] + ') scale(1)">' +
+                '<line x1="0" y1="-16" x2="7" y2="-28"/>' +
+                '<line x1="6" y1="-2" x2="19" y2="-6"/>' +
+                '<line x1="5" y1="12" x2="16" y2="17"/>' +
+              '</g>' +
+
+              // Eyes Group (#eyes-group)
+              '<g id="eyes-group">' + eyesSvg + '</g>' +
+
+              // Eyebrows Group (#brows-group)
+              '<g id="brows-group">' + browsSvg + '</g>' +
+
+              // Unique Nose
+              '<g id="nose-group">' + noseSvg + '</g>' +
+
+              // Facial Hair
+              facialHairSvg +
+
+              // Mouth & 4-Shape Lip-Sync + Surprised 'O' Mouth (#mouth-group)
+              buildMouthGroupSVG(mouthY) +
+
+              // Eyewear
+              eyewearSvg +
+
+              // Unique Front Hair
+              hairFrontSvg +
+
+              // Headwear (Nurse Cap / Toddler Bow / Prayer Cap / Mathal Hat)
+              headwearSvg +
+
+              // Animated Falling Tear Drops (ONLY in Sad/Crying — ZERO tears in মন খারাপ!)
+              buildTearsGroupSVG(tearPos[0], tearPos[1], tearPos[2]) +
+            '</g>'
+        };
+      }
+
+      function buildRoundGlassesSVG(lx, rx, cy) {
+        return (
+          '<g id="acc-glasses" style="display:none;">' +
+            '<circle cx="' + lx + '" cy="' + cy + '" r="18.5" fill="#ffffff" opacity="0.14"/>' +
+            '<circle cx="' + rx + '" cy="' + cy + '" r="18.5" fill="#ffffff" opacity="0.14"/>' +
+            '<circle cx="' + lx + '" cy="' + cy + '" r="18.5" fill="none" stroke="' + STROKE + '" stroke-width="2.8"/>' +
+            '<circle cx="' + rx + '" cy="' + cy + '" r="18.5" fill="none" stroke="' + STROKE + '" stroke-width="2.8"/>' +
+            '<path d="M ' + (lx + 18.5) + ' ' + (cy - 1) + ' Q 210 ' + (cy - 5) + ' ' + (rx - 18.5) + ' ' + (cy - 1) + '" fill="none" stroke="' + STROKE + '" stroke-width="2.6"/>' +
+            '<line x1="' + (lx - 18.5) + '" y1="' + (cy - 1) + '" x2="' + (lx - 37) + '" y2="' + cy + '" stroke="' + STROKE + '" stroke-width="2.5"/>' +
+            '<line x1="' + (rx + 18.5) + '" y1="' + (cy - 1) + '" x2="' + (rx + 37) + '" y2="' + cy + '" stroke="' + STROKE + '" stroke-width="2.5"/>' +
+          '</g>'
+        );
+      }
+
+      function buildEyesBlock(lx, rx, cy, ex, ey, pr, skin, mode, hasLashes) {
+        const leftShape = mode === 'almond'
+          ? '<path d="M ' + (lx - 16) + ' ' + cy + ' Q ' + lx + ' ' + (cy - 12) + ' ' + (lx + 16) + ' ' + (cy - 1) + ' Q ' + lx + ' ' + (cy + 12) + ' ' + (lx - 16) + ' ' + cy + ' Z"'
+          : (mode === 'circle'
+            ? '<circle cx="' + lx + '" cy="' + cy + '" r="' + ex + '"'
+            : '<ellipse cx="' + lx + '" cy="' + cy + '" rx="' + ex + '" ry="' + ey + '"');
+
+        const rightShape = mode === 'almond'
+          ? '<path d="M ' + (rx - 16) + ' ' + (cy - 1) + ' Q ' + rx + ' ' + (cy - 12) + ' ' + (rx + 16) + ' ' + cy + ' Q ' + rx + ' ' + (cy + 12) + ' ' + (rx - 16) + ' ' + (cy - 1) + ' Z"'
+          : (mode === 'circle'
+            ? '<circle cx="' + rx + '" cy="' + cy + '" r="' + ex + '"'
+            : '<ellipse cx="' + rx + '" cy="' + cy + '" rx="' + ex + '" ry="' + ey + '"');
+
+        const lashesL = hasLashes
+          ? '<path d="M ' + (lx - 14.5) + ' ' + (cy - 2.5) + ' L ' + (lx - 19.5) + ' ' + (cy - 5.5) + ' M ' + (lx - 15.5) + ' ' + (cy + 1.5) + ' L ' + (lx - 19.5) + ' ' + (cy + 0.5) + '" stroke="' + STROKE + '" stroke-width="1.8" stroke-linecap="round"/>'
+          : '';
+        const lashesR = hasLashes
+          ? '<path d="M ' + (rx + 14.5) + ' ' + (cy - 2.5) + ' L ' + (rx + 19.5) + ' ' + (cy - 5.5) + ' M ' + (rx + 15.5) + ' ' + (cy + 1.5) + ' L ' + (rx + 19.5) + ' ' + (cy + 0.5) + '" stroke="' + STROKE + '" stroke-width="1.8" stroke-linecap="round"/>'
+          : '';
+
+        const isToddler = mode === 'circle';
+
+        return (
+          '<g id="eye-left">' +
+            lashesL +
+            // Wide Round Startled Eye (shown ONLY during অবাক!)
+            '<circle id="eye-surprised-l" cx="' + lx + '" cy="' + cy + '" r="14.6" fill="#ffffff" stroke="' + STROKE + '" stroke-width="2.8" style="display:none;"/>' +
+            '<g id="eye-normal-l">' +
+              leftShape + ' fill="#ffffff" stroke="' + STROKE + '" stroke-width="2.8" stroke-linejoin="round"/>' +
+              '<g clip-path="url(#clip-eye-left)">' +
+                '<path id="sad-water-left" style="display:none;" d="M ' + (lx - 18) + ' ' + (cy + 5.5) + ' Q ' + lx + ' ' + (cy + 2.5) + ' ' + (lx + 18) + ' ' + (cy + 5.5) + ' L ' + (lx + 18) + ' ' + (cy + 16) + ' L ' + (lx - 18) + ' ' + (cy + 16) + ' Z" fill="#8fd3f4" opacity="0.8"/>' +
+                '<g id="pupil-left-wrap" transform="translate(0, 0)">' +
+                  '<circle cx="' + (lx + 1) + '" cy="' + (cy + 1) + '" r="' + pr + '" fill="#23160e"/>' +
+                  '<circle cx="' + (lx + 2.8) + '" cy="' + (cy - 0.8) + '" r="' + (isToddler ? '2.4' : '1.8') + '" fill="#ffffff"/>' +
+                  (isToddler ? '<circle cx="' + (lx - 1.8) + '" cy="' + (cy + 3.6) + '" r="1.2" fill="#ffffff" opacity="0.9"/>' : '') +
+                '</g>' +
+                '<path id="eyelid-left" d="M ' + (lx - 19) + ' ' + (cy - 20) + ' L ' + (lx + 19) + ' ' + (cy - 20) + ' L ' + (lx + 19) + ' ' + (cy - 2) + ' L ' + (lx - 19) + ' ' + (cy - 2) + ' Z" fill="' + skin + '" stroke="' + STROKE + '" stroke-width="2.7"/>' +
+              '</g>' +
+              leftShape + ' fill="none" stroke="' + STROKE + '" stroke-width="2.8" stroke-linejoin="round"/>' +
+            '</g>' +
+            // Smaller Startled Pupil (ONLY during অবাক!)
+            '<g id="pupil-surprised-l" style="display:none;">' +
+              '<circle cx="' + lx + '" cy="' + cy + '" r="3.4" fill="#1e130c"/>' +
+              '<circle cx="' + (lx + 1.3) + '" cy="' + (cy - 1.2) + '" r="1.4" fill="#ffffff"/>' +
+            '</g>' +
+          '</g>' +
+          '<g id="eye-right">' +
+            lashesR +
+            '<circle id="eye-surprised-r" cx="' + rx + '" cy="' + cy + '" r="14.6" fill="#ffffff" stroke="' + STROKE + '" stroke-width="2.8" style="display:none;"/>' +
+            '<g id="eye-normal-r">' +
+              rightShape + ' fill="#ffffff" stroke="' + STROKE + '" stroke-width="2.8" stroke-linejoin="round"/>' +
+              '<g clip-path="url(#clip-eye-right)">' +
+                '<path id="sad-water-right" style="display:none;" d="M ' + (rx - 18) + ' ' + (cy + 5.5) + ' Q ' + rx + ' ' + (cy + 2.5) + ' ' + (rx + 18) + ' ' + (cy + 5.5) + ' L ' + (rx + 18) + ' ' + (cy + 16) + ' L ' + (rx - 18) + ' ' + (cy + 16) + ' Z" fill="#8fd3f4" opacity="0.8"/>' +
+                '<g id="pupil-right-wrap" transform="translate(0, 0)">' +
+                  '<circle cx="' + (rx - 1) + '" cy="' + (cy + 1) + '" r="' + pr + '" fill="#23160e"/>' +
+                  '<circle cx="' + (rx + 0.8) + '" cy="' + (cy - 0.8) + '" r="' + (isToddler ? '2.4' : '1.8') + '" fill="#ffffff"/>' +
+                  (isToddler ? '<circle cx="' + (rx - 3.8) + '" cy="' + (cy + 3.6) + '" r="1.2" fill="#ffffff" opacity="0.9"/>' : '') +
+                '</g>' +
+                '<path id="eyelid-right" d="M ' + (rx - 19) + ' ' + (cy - 20) + ' L ' + (rx + 19) + ' ' + (cy - 20) + ' L ' + (rx + 19) + ' ' + (cy - 2) + ' L ' + (rx - 19) + ' ' + (cy - 2) + ' Z" fill="' + skin + '" stroke="' + STROKE + '" stroke-width="2.7"/>' +
+              '</g>' +
+              rightShape + ' fill="none" stroke="' + STROKE + '" stroke-width="2.8" stroke-linejoin="round"/>' +
+            '</g>' +
+            '<g id="pupil-surprised-r" style="display:none;">' +
+              '<circle cx="' + rx + '" cy="' + cy + '" r="3.4" fill="#1e130c"/>' +
+              '<circle cx="' + (rx + 1.3) + '" cy="' + (cy - 1.2) + '" r="1.4" fill="#ffffff"/>' +
+            '</g>' +
+          '</g>'
+        );
+      }
+
+      function buildMouthGroupSVG(mouthY) {
+        return (
+          '<g id="mouth-group">' +
+            // 1. স্বাভাবিক (Neutral)
+            '<g id="mouth-normal">' +
+              '<path d="M 198 ' + mouthY + ' Q 210 ' + (mouthY + 4.5) + ' 222 ' + mouthY + '" fill="none" stroke="' + STROKE + '" stroke-width="3" stroke-linecap="round"/>' +
+            '</g>' +
+            // 2. হাসি (Smile)
+            '<g id="mouth-happy" style="display:none;">' +
+              '<path d="M 194 ' + (mouthY - 2) + ' Q 210 ' + (mouthY + 12.5) + ' 226 ' + (mouthY - 2) + '" fill="none" stroke="' + STROKE + '" stroke-width="3.1" stroke-linecap="round"/>' +
+            '</g>' +
+            // 3. মন খারাপ (Upset — downward solemn mouth, ZERO tears)
+            '<g id="mouth-upset" style="display:none;">' +
+              '<path d="M 200 ' + (mouthY + 4.5) + ' Q 210 ' + (mouthY - 2.5) + ' 220 ' + (mouthY + 4.5) + '" fill="none" stroke="' + STROKE + '" stroke-width="3" stroke-linecap="round"/>' +
+            '</g>' +
+            // 4. দুঃখ (Crying — trembling sad mouth)
+            '<g id="mouth-sad" style="display:none;" transform="translate(0, 0)">' +
+              '<path d="M 196 ' + (mouthY + 7.5) + ' Q 210 ' + (mouthY - 6) + ' 224 ' + (mouthY + 7.5) + ' Q 210 ' + (mouthY + 4.5) + ' 196 ' + (mouthY + 7.5) + ' Z" fill="#6b2e26" stroke="' + STROKE + '" stroke-width="2.7" stroke-linejoin="round"/>' +
+            '</g>' +
+            // 5. রাগ (Angry — clenched angry teeth frown)
+            '<g id="mouth-angry" style="display:none;">' +
+              '<path d="M 195 ' + (mouthY + 5.5) + ' Q 210 ' + (mouthY - 5.5) + ' 225 ' + (mouthY + 5.5) + ' L 222 ' + (mouthY + 9.5) + ' Q 210 ' + (mouthY + 2) + ' 198 ' + (mouthY + 9.5) + ' Z" fill="#ffffff" stroke="' + STROKE + '" stroke-width="2.6" stroke-linejoin="round"/>' +
+              '<line x1="204" y1="' + (mouthY + 1) + '" x2="204" y2="' + (mouthY + 7) + '" stroke="' + STROKE + '" stroke-width="1.6"/>' +
+              '<line x1="210" y1="' + (mouthY - 0.5) + '" x2="210" y2="' + (mouthY + 6) + '" stroke="' + STROKE + '" stroke-width="1.6"/>' +
+              '<line x1="216" y1="' + (mouthY + 1) + '" x2="216" y2="' + (mouthY + 7) + '" stroke="' + STROKE + '" stroke-width="1.6"/>' +
+            '</g>' +
+            // 6. অবাক (Surprised — round 'O' mouth)
+            '<g id="mouth-surprised" style="display:none;">' +
+              '<ellipse cx="210" cy="' + (mouthY + 4) + '" rx="8.2" ry="11" fill="#5A221C" stroke="' + STROKE + '" stroke-width="3"/>' +
+              '<path d="M 204.5 ' + (mouthY + 10) + ' Q 210 ' + (mouthY + 6.5) + ' 215.5 ' + (mouthY + 10) + ' Q 210 ' + (mouthY + 13.5) + ' 204.5 ' + (mouthY + 10) + ' Z" fill="#c96b6b"/>' +
+            '</g>' +
+            // 4-Shape Lip-Sync Frames (0=closed/base, 1=half-open, 2=wide-open, 3=round 'O')
+            '<g id="mouth-talk-half" style="display:none;">' +
+              '<ellipse cx="210" cy="' + (mouthY + 2) + '" rx="10" ry="5.6" fill="#5A221C" stroke="' + STROKE + '" stroke-width="2.8"/>' +
+              '<path d="M 203 ' + (mouthY - 1.5) + ' Q 210 ' + (mouthY - 0.5) + ' 217 ' + (mouthY - 1.5) + ' L 216 ' + (mouthY + 1) + ' Q 210 ' + (mouthY + 1.5) + ' 204 ' + (mouthY + 1) + ' Z" fill="#ffffff"/>' +
+            '</g>' +
+            '<g id="mouth-talk-wide" style="display:none;">' +
+              '<ellipse cx="210" cy="' + (mouthY + 2.5) + '" rx="11.5" ry="8.4" fill="#5A221C" stroke="' + STROKE + '" stroke-width="2.9"/>' +
+              '<path d="M 202 ' + (mouthY - 3) + ' Q 210 ' + (mouthY - 1.5) + ' 218 ' + (mouthY - 3) + ' L 217 ' + mouthY + ' Q 210 ' + (mouthY + 1) + ' 203 ' + mouthY + ' Z" fill="#ffffff"/>' +
+              '<path d="M 203 ' + (mouthY + 7.5) + ' Q 210 ' + (mouthY + 4.5) + ' 217 ' + (mouthY + 7.5) + ' Q 210 ' + (mouthY + 10.5) + ' 203 ' + (mouthY + 7.5) + ' Z" fill="#d97070"/>' +
+            '</g>' +
+            '<g id="mouth-talk-round" style="display:none;">' +
+              '<ellipse cx="210" cy="' + (mouthY + 3) + '" rx="6.8" ry="8.2" fill="#5A221C" stroke="' + STROKE + '" stroke-width="2.8"/>' +
+            '</g>' +
+          '</g>'
+        );
+      }
+
+      function buildTearsGroupSVG(lx, rx, y) {
+        return (
+          '<g id="tears-group" style="display:none;">' +
+            '<g id="tear-left" transform="translate(0, 0)">' +
+              '<path d="M ' + lx + ' ' + y + ' C ' + lx + ' ' + y + ', ' + (lx - 4) + ' ' + (y + 7.5) + ', ' + (lx - 4) + ' ' + (y + 11) + ' C ' + (lx - 4) + ' ' + (y + 13.8) + ', ' + (lx - 2) + ' ' + (y + 15.5) + ', ' + lx + ' ' + (y + 15.5) + ' C ' + (lx + 2) + ' ' + (y + 15.5) + ', ' + (lx + 4) + ' ' + (y + 13.8) + ', ' + (lx + 4) + ' ' + (y + 11) + ' C ' + (lx + 4) + ' ' + (y + 7.5) + ', ' + lx + ' ' + y + ', ' + lx + ' ' + y + ' Z" fill="#7ec8ed" stroke="#356a8a" stroke-width="1.6"/>' +
+              '<circle cx="' + (lx - 1.2) + '" cy="' + (y + 10.5) + '" r="1.3" fill="#ffffff" opacity="0.9"/>' +
+            '</g>' +
+            '<g id="tear-right" transform="translate(0, 0)">' +
+              '<path d="M ' + rx + ' ' + y + ' C ' + rx + ' ' + y + ', ' + (rx - 4) + ' ' + (y + 7.5) + ', ' + (rx - 4) + ' ' + (y + 11) + ' C ' + (rx - 4) + ' ' + (y + 13.8) + ', ' + (rx - 2) + ' ' + (y + 15.5) + ', ' + rx + ' ' + (y + 15.5) + ' C ' + (rx + 2) + ' ' + (y + 15.5) + ', ' + (rx + 4) + ' ' + (y + 13.8) + ', ' + (rx + 4) + ' ' + (y + 11) + ' C ' + (rx + 4) + ' ' + (y + 7.5) + ', ' + rx + ' ' + y + ', ' + rx + ' ' + y + ' Z" fill="#7ec8ed" stroke="#356a8a" stroke-width="1.6"/>' +
+              '<circle cx="' + (rx - 1.2) + '" cy="' + (y + 10.5) + '" r="1.3" fill="#ffffff" opacity="0.9"/>' +
+            '</g>' +
+          '</g>'
+        );
+      }
+
+      /* --------------------------------------------------------------------
+       * 11. ASSEMBLE COMPLETE RIGGED SVG DOCUMENT (viewBox="0 0 420 500")
+       * -------------------------------------------------------------------- */
+      function buildCompleteCharacterSVG(charKey) {
+        const outfit = state.outfits[charKey];
+        const lungiLight = shadeHex(outfit.bottomColor, 26);
+
+        const bgSvg = buildSceneBgSVG();
+        const piriSvg = buildPiriStoolSVG();
+        const headBackSvg = buildHeadBackSVG(charKey, outfit);
+        const legsAndClothing = buildLegsAndClothingSVG(charKey, outfit);
+        const arms = buildArmsSVG(charKey, outfit);
+        const headData = buildUniqueHeadSVG(charKey, outfit);
+
+        return (
+          '<defs>' +
+            // Light Grid Background Pattern
+            '<pattern id="stage-grid-pattern" width="20" height="20" patternUnits="userSpaceOnUse">' +
+              '<rect width="20" height="20" fill="#f8fafc"/>' +
+              '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="#dbe3ec" stroke-width="1"/>' +
+            '</pattern>' +
+            // Angry vivid red forehead flush (clipped strictly inside unique facePath!)
+            '<linearGradient id="angry-red-grad" x1="0%" y1="0%" x2="0%" y2="100%">' +
+              '<stop offset="0%" stop-color="#D93829" stop-opacity="0.66"/>' +
+              '<stop offset="48%" stop-color="#D93829" stop-opacity="0.35"/>' +
+              '<stop offset="78%" stop-color="#D93829" stop-opacity="0.06"/>' +
+              '<stop offset="100%" stop-color="#D93829" stop-opacity="0"/>' +
+            '</linearGradient>' +
+            // Upset / Gloomy subtle dim forehead shadow ("মন খারাপ" — ZERO tears!)
+            '<linearGradient id="gloomy-forehead-grad" x1="0%" y1="0%" x2="0%" y2="100%">' +
+              '<stop offset="0%" stop-color="#384966" stop-opacity="0.38"/>' +
+              '<stop offset="56%" stop-color="#4c5d7a" stop-opacity="0.18"/>' +
+              '<stop offset="100%" stop-color="#4c5d7a" stop-opacity="0"/>' +
+            '</linearGradient>' +
+            // Checkered Lungi flat pattern
+            '<pattern id="lungi-grid" width="12" height="12" patternUnits="userSpaceOnUse">' +
+              '<rect width="12" height="12" fill="' + outfit.bottomColor + '"/>' +
+              '<line x1="0" y1="0" x2="12" y2="0" stroke="' + lungiLight + '" stroke-width="1.3" opacity="0.62"/>' +
+              '<line x1="0" y1="0" x2="0" y2="12" stroke="' + lungiLight + '" stroke-width="1.3" opacity="0.62"/>' +
+              '<line x1="6" y1="0" x2="6" y2="12" stroke="#ffffff" stroke-width="0.7" opacity="0.25"/>' +
+              '<line x1="0" y1="6" x2="12" y2="6" stroke="#ffffff" stroke-width="0.7" opacity="0.25"/>' +
+            '</pattern>' +
+            // Striped Toddler Tee flat pattern
+            '<pattern id="striped-toddler-pattern" width="20" height="16" patternUnits="userSpaceOnUse">' +
+              '<rect width="20" height="16" fill="' + outfit.topColor + '"/>' +
+              '<rect x="0" y="8" width="20" height="6" fill="' + outfit.accentColor + '"/>' +
+              '<line x1="0" y1="8" x2="20" y2="8" stroke="' + STROKE + '" stroke-width="1.2" opacity="0.38"/>' +
+              '<line x1="0" y1="14" x2="20" y2="14" stroke="' + STROKE + '" stroke-width="1.2" opacity="0.38"/>' +
+            '</pattern>' +
+            // Red-White Gamcha flat grid pattern
+            '<pattern id="gamcha-grid" width="9" height="9" patternUnits="userSpaceOnUse">' +
+              '<rect width="9" height="9" fill="#f3ede0"/>' +
+              '<rect x="0" y="0" width="4" height="9" fill="' + outfit.accentColor + '"/>' +
+              '<rect x="0" y="0" width="9" height="4" fill="' + outfit.accentColor + '" opacity="0.78"/>' +
+            '</pattern>' +
+            '<clipPath id="clip-face"><path d="' + headData.facePath + '"/></clipPath>' +
+            '<clipPath id="clip-eye-left">' + headData.eyeLeftClip + '</clipPath>' +
+            '<clipPath id="clip-eye-right">' + headData.eyeRightClip + '</clipPath>' +
+            '<clipPath id="clip-road-dots"><rect x="16" y="448" width="388" height="36"/></clipPath>' +
+          '</defs>' +
+          bgSvg +
+          '<g id="scale-anchor" transform="translate(210, 445) scale(1) translate(-210, -445)">' +
+            piriSvg +
+            '<g id="character-root" transform="translate(0, 0)">' +
+              legsAndClothing.legsSvg +
+              '<g id="torso-group" transform="rotate(0, 210, 358)">' +
+                headBackSvg +
+                legsAndClothing.clothingSvg +
+                arms.leftArmSvg +
+                arms.rightArmSvg +
+                headData.headSvg +
+              '</g>' +
+            '</g>' +
+          '</g>'
+        );
+      }
+
+      /* --------------------------------------------------------------------
+       * 12. RENDER ACTIVE CHARACTER, CACHE REFS, WEARABLES & 6 EXPRESSIONS
+       * -------------------------------------------------------------------- */
+      let activeVeinPos = [249, 112];
+      let activeShockPos = [286, 98];
+
+      function renderCharacter() {
+        try {
+          const svgEl = $('character-svg');
+          if (!svgEl) return;
+
+          const headPreview = buildUniqueHeadSVG(state.activeChar, state.outfits[state.activeChar]);
+          activeVeinPos = headPreview.veinPos;
+          activeShockPos = headPreview.shockPos;
+
+          svgEl.innerHTML = buildCompleteCharacterSVG(state.activeChar);
+
+          svgRefs = {
+            bgWhite: $('bg-white-rect'),
+            bgGrid: $('bg-grid-rect'),
+            bgGreen: $('bg-green-rect'),
+            bgHospital: $('bg-hospital-layer'),
+            bgUpoffice: $('bg-upoffice-layer'),
+            bgPaddy: $('bg-paddy-layer'),
+            roadMotion: $('road-motion-layer'),
+            roadDots: $('road-scroll-dots'),
+            shadowEllipse: $('shadow-ellipse'),
+            scaleAnchor: $('scale-anchor'),
+            piriStool: $('piri-stool'),
+            standingLegs: $('standing-legs'),
+            seatedLegs: $('seated-legs'),
+            charRoot: $('character-root'),
+            torsoGroup: $('torso-group'),
+            headBackGroup: $('head-back-group'),
+            headGroup: $('head-group'),
+            armRight: $('arm-right'),
+            forearmRight: $('forearm-right'),
+            armLeft: $('arm-left'),
+            forearmLeft: $('forearm-left'),
+            legRight: $('leg-right'),
+            legLeft: $('leg-left'),
+            phoneProp: $('phone-prop'),
+            phoneWaves: $('phone-waves'),
+            eyeNormalL: $('eye-normal-l'),
+            eyeNormalR: $('eye-normal-r'),
+            eyeSurprisedL: $('eye-surprised-l'),
+            eyeSurprisedR: $('eye-surprised-r'),
+            pupilSurprisedL: $('pupil-surprised-l'),
+            pupilSurprisedR: $('pupil-surprised-r'),
+            eyelidLeft: $('eyelid-left'),
+            eyelidRight: $('eyelid-right'),
+            pupilLeftWrap: $('pupil-left-wrap'),
+            pupilRightWrap: $('pupil-right-wrap'),
+            sadWaterLeft: $('sad-water-left'),
+            sadWaterRight: $('sad-water-right'),
+            eyebrowLeft: $('eyebrow-left'),
+            eyebrowRight: $('eyebrow-right'),
+            happyCheeks: $('happy-cheeks'),
+            gloomyOverlay: $('gloomy-forehead-overlay'),
+            angryRedOverlay: $('angry-red-overlay'),
+            angryVein: $('angry-vein-group'),
+            angryFrownLines: $('angry-frown-lines'),
+            surpriseTicks: $('surprise-ticks-group'),
+            tearsGroup: $('tears-group'),
+            tearLeft: $('tear-left'),
+            tearRight: $('tear-right'),
+            mouths: {
+              normal:    $('mouth-normal'),
+              happy:     $('mouth-happy'),
+              upset:     $('mouth-upset'),
+              sad:       $('mouth-sad'),
+              angry:     $('mouth-angry'),
+              surprised: $('mouth-surprised'),
+              half:      $('mouth-talk-half'),
+              wide:      $('mouth-talk-wide'),
+              round:     $('mouth-talk-round')
+            }
+          };
+
+          // Ground-aligned scale (Muntaha = 0.68 stands squarely on exact baseline y=445!)
+          const sc = PROFILES[state.activeChar].scale || 1.0;
+          if (svgRefs.scaleAnchor) {
+            svgRefs.scaleAnchor.setAttribute('transform', 'translate(210, 445) scale(' + sc + ') translate(-210, -445)');
+          }
+
+          applyWearablesVisibility();
+          applyBackdrop();
+          updateFaceVisuals();
+          applyRigTransforms();
+        } catch (err) {
+          console.error('Character render error:', err);
+        }
+      }
+
+      function applyWearablesVisibility() {
+        const key = state.activeChar;
+        const w = state.wearables[key] || {};
+
+        const setVis = (id, show) => {
+          const el = $(id);
+          if (el) el.style.display = show ? 'inline' : 'none';
+        };
+
+        if (key === 'nurse') {
+          setVis('acc-nurseCap', !!w.nurseCap);
+          setVis('acc-stethoscope', !!w.stethoscope);
+          setVis('acc-glasses', !!w.glasses);
+          setVis('acc-earrings', !!w.earrings);
+        } else if (key === 'shishu') {
+          setVis('acc-hairBow', !!w.hairBow);
+          setVis('acc-glasses', !!w.glasses);
+        } else if (key === 'chairman') {
+          setVis('acc-tupi', !!w.tupi);
+          setVis('acc-glasses', !!w.glasses);
+          setVis('acc-shawl', !!w.shawl);
+          setVis('acc-mustache', !!w.mustache);
+          setVis('acc-chinTuft', !!w.chinTuft);
+        } else {
+          // Krishok
+          setVis('acc-mathal', !!w.mathal);
+          setVis('acc-gamcha', !!w.gamcha);
+          setVis('acc-stubble', !!w.stubble);
+        }
+      }
+
+      function updateFaceVisuals() {
+        if (!svgRefs.eyebrowLeft || !svgRefs.eyelidLeft) return;
+        const expr = state.expression;
+        const key = state.activeChar;
+
+        const geomMap = {
+          nurse:    { bL: [183, 128], bR: [237, 128], lx: 183, rx: 237, cy: 147, normalLid: -5.2, happyLid: -9.2 },
+          shishu:   { bL: [181, 133], bR: [239, 133], lx: 181, rx: 239, cy: 154, normalLid: -17.5, happyLid: -18.5 },
+          chairman: { bL: [181, 129], bR: [239, 129], lx: 181, rx: 239, cy: 147, normalLid: -1.4, happyLid: -5.6 },
+          krishok:  { bL: [184, 129], bR: [236, 129], lx: 184, rx: 236, cy: 147, normalLid: -2.6, happyLid: -6.8 }
+        };
+        const g = geomMap[key];
+
+        // 1. Eyebrows across all 6 Expressions
+        if (expr === 'normal') {
+          svgRefs.eyebrowLeft.setAttribute('transform', 'translate(0, 0) rotate(0, ' + g.bL[0] + ', ' + g.bL[1] + ')');
+          svgRefs.eyebrowRight.setAttribute('transform', 'translate(0, 0) rotate(0, ' + g.bR[0] + ', ' + g.bR[1] + ')');
+        } else if (expr === 'happy') {
+          svgRefs.eyebrowLeft.setAttribute('transform', 'translate(0, -3.5) rotate(-6, ' + g.bL[0] + ', ' + g.bL[1] + ')');
+          svgRefs.eyebrowRight.setAttribute('transform', 'translate(0, -3.5) rotate(6, ' + g.bR[0] + ', ' + g.bR[1] + ')');
+        } else if (expr === 'upset') {
+          svgRefs.eyebrowLeft.setAttribute('transform', 'translate(0, 1.2) rotate(-11, ' + g.bL[0] + ', ' + g.bL[1] + ')');
+          svgRefs.eyebrowRight.setAttribute('transform', 'translate(0, 1.2) rotate(11, ' + g.bR[0] + ', ' + g.bR[1] + ')');
+        } else if (expr === 'sad') {
+          svgRefs.eyebrowLeft.setAttribute('transform', 'translate(0, -1) rotate(-17, ' + g.bL[0] + ', ' + g.bL[1] + ')');
+          svgRefs.eyebrowRight.setAttribute('transform', 'translate(0, -1) rotate(17, ' + g.bR[0] + ', ' + g.bR[1] + ')');
+        } else if (expr === 'angry') {
+          svgRefs.eyebrowLeft.setAttribute('transform', 'translate(2.5, 4.5) rotate(20, ' + g.bL[0] + ', ' + g.bL[1] + ')');
+          svgRefs.eyebrowRight.setAttribute('transform', 'translate(-2.5, 4.5) rotate(-20, ' + g.bR[0] + ', ' + g.bR[1] + ')');
+        } else if (expr === 'surprised') {
+          // High raised startled arch!
+          svgRefs.eyebrowLeft.setAttribute('transform', 'translate(-1, -7.5) rotate(-10, ' + g.bL[0] + ', ' + g.bL[1] + ')');
+          svgRefs.eyebrowRight.setAttribute('transform', 'translate(1, -7.5) rotate(10, ' + g.bR[0] + ', ' + g.bR[1] + ')');
+        }
+
+        // 2. Wide-Open Surprised Round Eyes vs Standard Clipped Eyes
+        const isSurprised = expr === 'surprised' && !state.isBlinking;
+        if (svgRefs.eyeNormalL) svgRefs.eyeNormalL.style.display = isSurprised ? 'none' : 'inline';
+        if (svgRefs.eyeNormalR) svgRefs.eyeNormalR.style.display = isSurprised ? 'none' : 'inline';
+        if (svgRefs.eyeSurprisedL) svgRefs.eyeSurprisedL.style.display = isSurprised ? 'inline' : 'none';
+        if (svgRefs.eyeSurprisedR) svgRefs.eyeSurprisedR.style.display = isSurprised ? 'inline' : 'none';
+        if (svgRefs.pupilSurprisedL) svgRefs.pupilSurprisedL.style.display = isSurprised ? 'inline' : 'none';
+        if (svgRefs.pupilSurprisedR) svgRefs.pupilSurprisedR.style.display = isSurprised ? 'inline' : 'none';
+
+        // 3. Downward-Gazing Pupils for "মন খারাপ"
+        const pupilShiftY = expr === 'upset' ? 3.2 : 0;
+        if (svgRefs.pupilLeftWrap) svgRefs.pupilLeftWrap.setAttribute('transform', 'translate(0, ' + pupilShiftY + ')');
+        if (svgRefs.pupilRightWrap) svgRefs.pupilRightWrap.setAttribute('transform', 'translate(0, ' + pupilShiftY + ')');
+
+        // 4. Eyelids across Expressions & Automatic Blinking
+        const topY = g.cy - 20;
+        const botY = g.cy + 16;
+        const l1 = g.lx - 19, l2 = g.lx + 19;
+        const r1 = g.rx - 19, r2 = g.rx + 19;
+
+        if (state.isBlinking) {
+          svgRefs.eyelidLeft.setAttribute('d', 'M ' + l1 + ' ' + topY + ' L ' + l2 + ' ' + topY + ' L ' + l2 + ' ' + botY + ' L ' + l1 + ' ' + botY + ' Z');
+          svgRefs.eyelidRight.setAttribute('d', 'M ' + r1 + ' ' + topY + ' L ' + r2 + ' ' + topY + ' L ' + r2 + ' ' + botY + ' L ' + r1 + ' ' + botY + ' Z');
+        } else if (expr === 'normal') {
+          const yN = g.cy + g.normalLid;
+          svgRefs.eyelidLeft.setAttribute('d', 'M ' + l1 + ' ' + topY + ' L ' + l2 + ' ' + topY + ' L ' + l2 + ' ' + yN + ' Q ' + g.lx + ' ' + (yN - 1.5) + ' ' + l1 + ' ' + yN + ' Z');
+          svgRefs.eyelidRight.setAttribute('d', 'M ' + r1 + ' ' + topY + ' L ' + r2 + ' ' + topY + ' L ' + r2 + ' ' + yN + ' Q ' + g.rx + ' ' + (yN - 1.5) + ' ' + r1 + ' ' + yN + ' Z');
+        } else if (expr === 'happy') {
+          const yH = g.cy + g.happyLid;
+          svgRefs.eyelidLeft.setAttribute('d', 'M ' + l1 + ' ' + topY + ' L ' + l2 + ' ' + topY + ' L ' + l2 + ' ' + yH + ' Q ' + g.lx + ' ' + (yH - 2) + ' ' + l1 + ' ' + yH + ' Z');
+          svgRefs.eyelidRight.setAttribute('d', 'M ' + r1 + ' ' + topY + ' L ' + r2 + ' ' + topY + ' L ' + r2 + ' ' + yH + ' Q ' + g.rx + ' ' + (yH - 2) + ' ' + r1 + ' ' + yH + ' Z');
+        } else if (expr === 'upset') {
+          // Heavy lowered eyelids (ZERO tears!)
+          const yIn = g.cy - 1.2;
+          const yOut = g.cy + 3.0;
+          svgRefs.eyelidLeft.setAttribute('d', 'M ' + l1 + ' ' + topY + ' L ' + l2 + ' ' + topY + ' L ' + l2 + ' ' + yIn + ' L ' + l1 + ' ' + yOut + ' Z');
+          svgRefs.eyelidRight.setAttribute('d', 'M ' + r1 + ' ' + topY + ' L ' + r2 + ' ' + topY + ' L ' + r2 + ' ' + yOut + ' L ' + r1 + ' ' + yIn + ' Z');
+        } else if (expr === 'sad') {
+          const yIn = g.cy - 5.5;
+          const yOut = g.cy + 1.5;
+          svgRefs.eyelidLeft.setAttribute('d', 'M ' + l1 + ' ' + topY + ' L ' + l2 + ' ' + topY + ' L ' + l2 + ' ' + yIn + ' L ' + l1 + ' ' + yOut + ' Z');
+          svgRefs.eyelidRight.setAttribute('d', 'M ' + r1 + ' ' + topY + ' L ' + r2 + ' ' + topY + ' L ' + r2 + ' ' + yOut + ' L ' + r1 + ' ' + yIn + ' Z');
+        } else if (expr === 'angry') {
+          const yIn = g.cy + 3.5;
+          const yOut = g.cy - 6;
+          svgRefs.eyelidLeft.setAttribute('d', 'M ' + l1 + ' ' + topY + ' L ' + l2 + ' ' + topY + ' L ' + l2 + ' ' + yIn + ' L ' + l1 + ' ' + yOut + ' Z');
+          svgRefs.eyelidRight.setAttribute('d', 'M ' + r1 + ' ' + topY + ' L ' + r2 + ' ' + topY + ' L ' + r2 + ' ' + yOut + ' L ' + r1 + ' ' + yIn + ' Z');
+        }
+
+        // 5. Special Expression Overlays (Strictly Mutually Exclusive!)
+        if (svgRefs.happyCheeks) svgRefs.happyCheeks.style.display = expr === 'happy' ? 'inline' : 'none';
+        if (svgRefs.gloomyOverlay) svgRefs.gloomyOverlay.style.display = expr === 'upset' ? 'inline' : 'none';
+        if (svgRefs.angryRedOverlay) svgRefs.angryRedOverlay.style.display = expr === 'angry' ? 'inline' : 'none';
+        if (svgRefs.angryVein) svgRefs.angryVein.style.display = expr === 'angry' ? 'inline' : 'none';
+        if (svgRefs.angryFrownLines) svgRefs.angryFrownLines.style.display = expr === 'angry' ? 'inline' : 'none';
+        if (svgRefs.surpriseTicks) svgRefs.surpriseTicks.style.display = expr === 'surprised' ? 'inline' : 'none';
+
+        const isCrying = expr === 'sad';
+        if (svgRefs.tearsGroup) svgRefs.tearsGroup.style.display = isCrying ? 'inline' : 'none';
+        if (svgRefs.sadWaterLeft) svgRefs.sadWaterLeft.style.display = isCrying ? 'inline' : 'none';
+        if (svgRefs.sadWaterRight) svgRefs.sadWaterRight.style.display = isCrying ? 'inline' : 'none';
+
+        // 6. Mouth & 4-Shape Lip-Sync (closed, half-open, wide-open, round 'O')
+        Object.keys(svgRefs.mouths).forEach((k) => {
+          if (svgRefs.mouths[k]) svgRefs.mouths[k].style.display = 'none';
+        });
+
+        if (state.talking && state.talkShape > 0) {
+          if (state.talkShape === 1 && svgRefs.mouths.half) svgRefs.mouths.half.style.display = 'inline';
+          else if (state.talkShape === 2 && svgRefs.mouths.wide) svgRefs.mouths.wide.style.display = 'inline';
+          else if (svgRefs.mouths.round) svgRefs.mouths.round.style.display = 'inline';
+        } else if (svgRefs.mouths[expr]) {
+          svgRefs.mouths[expr].style.display = 'inline';
+        }
+      }
+
+      function applyRigTransforms() {
+        if (!svgRefs.charRoot) return;
+        const r = state.rig;
+        const isSitting = state.action === 'sit';
+        const profile = PROFILES[state.activeChar];
+        const sc = profile.scale || 1.0;
+        const hSc = profile.headScale || 1.0;
+
+        if (svgRefs.piriStool) svgRefs.piriStool.style.display = isSitting ? 'inline' : 'none';
+        if (svgRefs.standingLegs) svgRefs.standingLegs.style.display = isSitting ? 'none' : 'inline';
+        if (svgRefs.seatedLegs) svgRefs.seatedLegs.style.display = isSitting ? 'inline' : 'none';
+        if (svgRefs.shadowEllipse) {
+          const baseRx = isSitting ? 44 : Math.max(24, 34 - Math.abs(r.bodyY) * 0.7);
+          svgRefs.shadowEllipse.setAttribute('rx', (baseRx * sc).toFixed(1));
+        }
+
+        svgRefs.charRoot.setAttribute('transform', 'translate(0, ' + r.bodyY.toFixed(2) + ')');
+
+        if (svgRefs.torsoGroup) {
+          svgRefs.torsoGroup.setAttribute('transform', 'rotate(' + r.torso.toFixed(2) + ', ' + PIVOTS.torso[0] + ', ' + PIVOTS.torso[1] + ')');
+        }
+
+        const headTf =
+          'translate(0, ' + r.headY.toFixed(2) + ') ' +
+          'rotate(' + r.head.toFixed(2) + ', ' + PIVOTS.head[0] + ', ' + PIVOTS.head[1] + ') ' +
+          'translate(' + PIVOTS.head[0] + ', ' + PIVOTS.head[1] + ') scale(' + hSc + ') translate(' + (-PIVOTS.head[0]) + ', ' + (-PIVOTS.head[1]) + ')';
+        if (svgRefs.headGroup) svgRefs.headGroup.setAttribute('transform', headTf);
+        if (svgRefs.headBackGroup) svgRefs.headBackGroup.setAttribute('transform', headTf);
+
+        if (svgRefs.armRight) {
+          svgRefs.armRight.setAttribute('transform', 'rotate(' + r.rShoulder.toFixed(2) + ', ' + PIVOTS.rShoulder[0] + ', ' + PIVOTS.rShoulder[1] + ')');
+        }
+        if (svgRefs.forearmRight) {
+          svgRefs.forearmRight.setAttribute('transform', 'rotate(' + r.rElbow.toFixed(2) + ', ' + PIVOTS.rElbow[0] + ', ' + PIVOTS.rElbow[1] + ')');
+        }
+        if (svgRefs.armLeft) {
+          svgRefs.armLeft.setAttribute('transform', 'rotate(' + r.lShoulder.toFixed(2) + ', ' + PIVOTS.lShoulder[0] + ', ' + PIVOTS.lShoulder[1] + ')');
+        }
+        if (svgRefs.forearmLeft) {
+          svgRefs.forearmLeft.setAttribute('transform', 'rotate(' + r.lElbow.toFixed(2) + ', ' + PIVOTS.lElbow[0] + ', ' + PIVOTS.lElbow[1] + ')');
+        }
+        if (svgRefs.legRight) {
+          svgRefs.legRight.setAttribute('transform', 'rotate(' + r.rLeg.toFixed(2) + ', ' + PIVOTS.rLeg[0] + ', ' + PIVOTS.rLeg[1] + ')');
+        }
+        if (svgRefs.legLeft) {
+          svgRefs.legLeft.setAttribute('transform', 'rotate(' + r.lLeg.toFixed(2) + ', ' + PIVOTS.lLeg[0] + ', ' + PIVOTS.lLeg[1] + ')');
+        }
+
+        // STRICT RULE: Simple flat phone ONLY visible during "📱 কানে ফোন" ('phone')!
+        const showPhone = state.action === 'phone';
+        if (svgRefs.phoneProp) svgRefs.phoneProp.style.display = showPhone ? 'inline' : 'none';
+        if (svgRefs.phoneWaves) svgRefs.phoneWaves.style.display = (showPhone && state.talking) ? 'inline' : 'none';
+      }
+
+      /* --------------------------------------------------------------------
+       * 13. 60FPS ANIMATION LOOP (7 ACTIONS + 6 EMOTIONS + SMOOTH OFFSETS)
+       * -------------------------------------------------------------------- */
+      function lerp(a, b, f) {
+        const res = a + (b - a) * Math.min(1, Math.max(0, f));
+        return Number.isFinite(res) ? res : 0;
+      }
+
+      let lastTs = 0;
+      const talkCadence = [1, 2, 3, 2, 0, 2, 1, 3, 1, 0, 2, 3];
+      let talkStep = 0;
+
+      function triggerBlink() {
+        state.isBlinking = true;
+        state.blinkRemain = 0.13;
+        updateFaceVisuals();
+      }
+
+      function animate(ts) {
+        if (!lastTs) lastTs = ts;
+        const rawDt = (ts - lastTs) / 1000;
+        const dt = Number.isFinite(rawDt) ? Math.min(0.05, Math.max(0, rawDt)) : 0.016;
+        lastTs = ts;
+
+        if (state.playing) {
+          state.time += dt;
+          const t = state.time;
+
+          // Automatic Natural Eye Blinking (paused while wide-eyed in Surprised state)
+          if (state.autoBlink && state.expression !== 'surprised') {
+            state.blinkTimer -= dt;
+            if (state.blinkTimer <= 0 && !state.isBlinking) {
+              triggerBlink();
+            }
+          }
+          if (state.isBlinking) {
+            state.blinkRemain -= dt;
+            if (state.blinkRemain <= 0) {
+              state.isBlinking = false;
+              state.blinkTimer = 2.6 + Math.random() * 2.2;
+              updateFaceVisuals();
+            }
+          }
+
+          // Decay brief startle upward head jolt when "অবাক" is selected
+          if (state.surprisePop > 0) {
+            state.surprisePop = Math.max(0, state.surprisePop - dt * 3.4);
+          }
+
+          // Pulsing Shock Lines when Surprised ("অবাক")
+          if (state.expression === 'surprised' && svgRefs.surpriseTicks) {
+            const sp = 0.94 + 0.12 * Math.sin(t * 9.5);
+            svgRefs.surpriseTicks.setAttribute(
+              'transform',
+              'translate(' + activeShockPos[0] + ', ' + activeShockPos[1] + ') scale(' + sp.toFixed(2) + ')'
+            );
+          }
+
+          // Pulsing Anger Vein Mark when Angry ("রাগ")
+          if (state.expression === 'angry' && svgRefs.angryVein) {
+            const ap = 0.8 + 0.18 * Math.sin(t * 10);
+            svgRefs.angryVein.setAttribute(
+              'transform',
+              'translate(' + activeVeinPos[0] + ', ' + activeVeinPos[1] + ') scale(' + ap.toFixed(2) + ')'
+            );
+          }
+
+          // Animated Falling Blue Teardrops + Quivering Crying Mouth when Sad ("দুঃখ")
+          if (state.expression === 'sad') {
+            if (svgRefs.tearLeft && svgRefs.tearRight) {
+              state.tearPhase = (state.tearPhase + dt * 0.64) % 1;
+              const p1 = state.tearPhase;
+              const p2 = (state.tearPhase + 0.45) % 1;
+              svgRefs.tearLeft.setAttribute('transform', 'translate(0, ' + (p1 * 24).toFixed(1) + ')');
+              svgRefs.tearLeft.setAttribute('opacity', (p1 < 0.72 ? 0.92 : Math.max(0, (1 - p1) * 3.2)).toFixed(2));
+              svgRefs.tearRight.setAttribute('transform', 'translate(0, ' + (p2 * 24).toFixed(1) + ')');
+              svgRefs.tearRight.setAttribute('opacity', (p2 < 0.72 ? 0.92 : Math.max(0, (1 - p2) * 3.2)).toFixed(2));
+            }
+            if (svgRefs.mouths.sad && !state.talking) {
+              const tremor = Math.sin(t * 28) * 0.8;
+              svgRefs.mouths.sad.setAttribute('transform', 'translate(' + tremor.toFixed(2) + ', 0)');
+            }
+          }
+
+          // Independent 4-Shape Lip-Sync Engine
+          if (state.talking) {
+            state.talkTimer += dt * state.talkSpeed;
+            if (state.talkTimer >= 0.105) {
+              state.talkTimer = 0;
+              talkStep = (talkStep + 1) % talkCadence.length;
+              state.talkShape = talkCadence[talkStep];
+              updateFaceVisuals();
+            }
+            if (state.action === 'phone' && svgRefs.phoneWaves) {
+              svgRefs.phoneWaves.setAttribute('opacity', (0.5 + 0.5 * Math.sin(t * 12)).toFixed(2));
+            }
+          } else if (state.talkShape !== 0) {
+            state.talkShape = 0;
+            updateFaceVisuals();
+          }
+
+          // Compute Procedural Target Joint Angles
+          const target = {
+            bodyY: 0,
+            torso: 0,
+            head: 0,
+            headY: 0,
+            rShoulder: 0,
+            rElbow: 0,
+            lShoulder: 0,
+            lElbow: 0,
+            rLeg: 0,
+            lLeg: 0
+          };
+
+          const talkNod = state.talking ? Math.sin(t * 7.2 * state.talkSpeed) * 2.2 : 0;
+          const upsetTilt = state.expression === 'upset' ? 7.0 : 0;
+          const upsetDropY = state.expression === 'upset' ? 4.0 : 0;
+          const popUpY = state.surprisePop > 0 ? -Math.sin(state.surprisePop * Math.PI) * 7.5 : 0;
+
+          if (state.action === 'idle') {
+            target.bodyY = Math.sin(t * 2.0) * 1.5;
+            target.torso = Math.sin(t * 1.0) * 0.6;
+            target.head = Math.sin(t * 1.4) * 1.5 + talkNod + upsetTilt;
+            target.headY = upsetDropY + popUpY;
+            target.rShoulder = Math.sin(t * 2.0) * 1.2;
+            target.rElbow = 2 + Math.sin(t * 2.0 - 0.5) * 1.2;
+            target.lShoulder = -Math.sin(t * 2.0) * 1.2;
+            target.lElbow = -2 - Math.sin(t * 2.0 - 0.5) * 1.2;
+          } else if (state.action === 'walk') {
+            const w = t * 5.0;
+            const stride = Math.sin(w);
+            const legMax = (PROFILES[state.activeChar].gender === 'female' && state.outfits[state.activeChar].topStyle === 'saree') ? 17 : 22;
+            target.rLeg = stride * legMax;
+            target.lLeg = -stride * legMax;
+            target.bodyY = -Math.abs(Math.sin(w)) * 5.6;
+            target.torso = 1.2 + Math.cos(w) * 1.4;
+            target.head = -Math.cos(w) * 2.0 + talkNod + upsetTilt;
+            target.headY = upsetDropY + popUpY;
+            target.rShoulder = -stride * 24;
+            target.rElbow = 8 + Math.max(0, -stride) * 13;
+            target.lShoulder = stride * 24;
+            target.lElbow = -8 - Math.max(0, stride) * 13;
+
+            state.roadOffset = (state.roadOffset - dt * 84) % 65;
+            if (svgRefs.roadDots) {
+              svgRefs.roadDots.setAttribute('transform', 'translate(' + state.roadOffset.toFixed(1) + ', 0)');
+            }
+          } else if (state.action === 'talkPose') {
+            // Expressive two-hand conversational gesture (কথা বলা)
+            target.bodyY = Math.sin(t * 2.7) * 1.5;
+            target.torso = Math.sin(t * 1.8) * 1.4;
+            target.head = Math.sin(t * 3.1) * 3.1 + talkNod + upsetTilt;
+            target.headY = upsetDropY + popUpY;
+            target.rShoulder = 32 + Math.sin(t * 4.1) * 16;
+            target.rElbow = 46 + Math.cos(t * 4.1) * 20;
+            target.lShoulder = -32 - Math.cos(t * 3.7) * 16;
+            target.lElbow = -46 - Math.sin(t * 3.7) * 20;
+          } else if (state.action === 'waveTalk') {
+            // Animated right-arm wave + animated lip-sync mouth movement (হাত নেড়ে কথা)!
+            target.bodyY = Math.sin(t * 2.6) * 1.6;
+            target.torso = 1.6 + Math.sin(t * 6.2) * 0.9;
+            target.head = -2.5 + Math.sin(t * 3.1) * 2.6 + Math.sin(t * 7.2) * 1.8 + upsetTilt;
+            target.headY = upsetDropY + popUpY;
+            target.rShoulder = 132 + Math.sin(t * 6.2) * 4.0;
+            target.rElbow = 18 + Math.sin(t * 6.2) * 24;
+            target.lShoulder = -6 - Math.sin(t * 3.2) * 3;
+            target.lElbow = -8;
+          } else if (state.action === 'sit') {
+            // Sits neatly on flat wooden piri stool (পিঁড়িতে বসা, bodyY = +44px)
+            target.bodyY = 44 + Math.sin(t * 1.8) * 0.9;
+            target.torso = Math.sin(t * 1.1) * 0.7;
+            target.head = Math.sin(t * 1.5) * 1.8 + talkNod + upsetTilt;
+            target.headY = upsetDropY + popUpY;
+            target.rShoulder = 14 + Math.sin(t * 1.8) * 1.2;
+            target.rElbow = -24;
+            target.lShoulder = -14 - Math.sin(t * 1.8) * 1.2;
+            target.lElbow = 24;
+          } else if (state.action === 'phone') {
+            // Smooth right-arm bend placing minimal flat phone snugly beside right ear (কানে ফোন)
+            target.bodyY = Math.sin(t * 1.9) * 1.2;
+            target.torso = -1.0 + Math.sin(t * 1.2) * 0.5;
+            target.head = -2.0 + Math.sin(t * 2.4) * 2.0 + talkNod + (upsetTilt * 0.5);
+            target.headY = upsetDropY * 0.5 + popUpY;
+            target.rShoulder = 112 + Math.sin(t * 1.9) * 1.0;
+            target.rElbow = 66 + Math.sin(t * 1.9) * 1.0;
+            target.lShoulder = -4 - Math.sin(t * 1.6) * 1.2;
+            target.lElbow = -4;
+          } else if (state.action === 'salute') {
+            // Crisp official/respectful right-hand salute to brow/cap (হাত তুলে সালাম)
+            target.bodyY = Math.sin(t * 1.8) * 1.0;
+            target.torso = 0.8;
+            target.head = -1.0 + talkNod * 0.6 + upsetTilt;
+            target.headY = upsetDropY + popUpY;
+            target.rShoulder = 136 + Math.sin(t * 1.8) * 0.9;
+            target.rElbow = 66 + Math.sin(t * 1.8) * 0.6;
+            target.lShoulder = -2;
+            target.lElbow = -2;
+          }
+
+          // Smoothly blend 8 manual joint slider offsets onto active action
+          target.head      += state.offsets.head;
+          target.torso     += state.offsets.torso;
+          target.rShoulder += state.offsets.rShoulder;
+          target.rElbow    += state.offsets.rElbow;
+          target.lShoulder += state.offsets.lShoulder;
+          target.lElbow    += state.offsets.lElbow;
+          target.rLeg      += state.offsets.rLeg;
+          target.lLeg      += state.offsets.lLeg;
+
+          const smooth = 12 * dt;
+          Object.keys(state.rig).forEach((k) => {
+            state.rig[k] = lerp(state.rig[k], target[k], smooth);
+          });
+
+          applyRigTransforms();
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      /* --------------------------------------------------------------------
+       * 14. UI RENDERING, SWATCHES, WEARABLES & BACKDROPS
+       * -------------------------------------------------------------------- */
+      const SLIDER_LABELS = {
+        head:      'val-rig-head',
+        lShoulder: 'val-rig-l-shoulder',
+        lElbow:    'val-rig-l-elbow',
+        rShoulder: 'val-rig-r-shoulder',
+        rElbow:    'val-rig-r-elbow',
+        torso:     'val-rig-torso',
+        lLeg:      'val-rig-l-leg',
+        rLeg:      'val-rig-r-leg'
+      };
+
+      function renderSwatchGrid(containerId, activeHex, onPick) {
+        const box = $(containerId);
+        if (!box) return;
+        box.innerHTML = '';
+
+        EARTHY_SWATCHES.forEach((sw) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'swatch-btn' + (activeHex.toLowerCase() === sw.hex.toLowerCase() ? ' selected' : '');
+          btn.innerHTML =
+            '<span class="swatch-dot" style="background:' + sw.hex + ';"></span>' +
+            '<span>' + sw.name + '</span>';
+          btn.addEventListener('click', () => onPick(sw.hex));
+          box.appendChild(btn);
+        });
+      }
+
+      function renderOutfitControls() {
+        const key = state.activeChar;
+        const profile = PROFILES[key];
+        const outfit = state.outfits[key];
+        const wState = state.wearables[key];
+
+        // Top Garment Style Buttons
+        if ($('label-top-style')) $('label-top-style').textContent = profile.topStyleLabel;
+        const topBox = $('top-style-buttons');
+        if (topBox) {
+          topBox.className = profile.topStyles.length === 2 ? 'grid-2' : 'grid-3';
+          topBox.innerHTML = '';
+          profile.topStyles.forEach((st) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'option-btn' + (outfit.topStyle === st.id ? ' active-accent' : '');
+            btn.textContent = st.label;
+            btn.addEventListener('click', () => {
+              state.outfits[key].topStyle = st.id;
+              renderCharacter();
+              renderOutfitControls();
+            });
+            topBox.appendChild(btn);
+          });
+        }
+
+        // Bottom Garment Style Buttons (Male Characters Only)
+        const botBlock = $('bottom-style-block');
+        const botBox = $('bottom-style-buttons');
+        if (botBlock && botBox) {
+          if (profile.bottomStyles) {
+            botBlock.classList.remove('is-hidden');
+            botBox.className = 'grid-3';
+            botBox.innerHTML = '';
+            profile.bottomStyles.forEach((st) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'option-btn' + (outfit.bottomStyle === st.id ? ' active-accent' : '');
+              btn.textContent = st.label;
+              btn.addEventListener('click', () => {
+                state.outfits[key].bottomStyle = st.id;
+                if (st.id === 'pajama') {
+                  state.outfits[key].bottomColor = '#F2EFE6';
+                } else if (state.outfits[key].bottomColor === '#F2EFE6') {
+                  state.outfits[key].bottomColor = st.id === 'pant' ? '#383E46' : '#5D7559';
+                }
+                renderCharacter();
+                renderOutfitControls();
+              });
+              botBox.appendChild(btn);
+            });
+          } else {
+            botBlock.classList.add('is-hidden');
+          }
+        }
+
+        // 3 Color Pickers & Muted Earthy Swatch Grids
+        if ($('picker-skin-color')) $('picker-skin-color').value = outfit.skin;
+        if ($('picker-top-color')) $('picker-top-color').value = outfit.topColor;
+        if ($('picker-bottom-color')) $('picker-bottom-color').value = outfit.bottomColor;
+
+        document.querySelectorAll('#skin-buttons .swatch-btn').forEach((btn) => {
+          btn.classList.toggle('selected', (btn.dataset.skin || '').toLowerCase() === outfit.skin.toLowerCase());
+        });
+
+        renderSwatchGrid('swatches-top', outfit.topColor, (hex) => {
+          state.outfits[key].topColor = hex;
+          renderCharacter();
+          renderOutfitControls();
+        });
+
+        renderSwatchGrid('swatches-bottom', outfit.bottomColor, (hex) => {
+          state.outfits[key].bottomColor = hex;
+          state.outfits[key].accentColor = hex;
+          renderCharacter();
+          renderOutfitControls();
+        });
+
+        // Character-Specific Wearable Accessories (ZERO Held Tools or Props!)
+        const accBox = $('accessories-container');
+        if (accBox) {
+          accBox.innerHTML = '';
+          profile.wearablesList.forEach((item) => {
+            const label = document.createElement('label');
+            label.className = 'toggle-pill';
+            label.innerHTML =
+              '<span>' + item.label + '</span>' +
+              '<input type="checkbox" data-acc-key="' + item.key + '" ' + (wState[item.key] ? 'checked' : '') + ' />';
+            const chk = label.querySelector('input');
+            if (chk) {
+              chk.addEventListener('change', (e) => {
+                state.wearables[key][item.key] = e.target.checked;
+                applyWearablesVisibility();
+              });
+            }
+            accBox.appendChild(label);
+          });
+        }
+      }
+
+      function applyBackdrop() {
+        const stage = $('stage-backdrop');
+        if (stage) {
+          stage.className = 'preview-stage stage-bg-' + state.backdrop;
+        }
+        if (svgRefs.bgWhite) svgRefs.bgWhite.style.display = state.backdrop === 'white' ? 'inline' : 'none';
+        if (svgRefs.bgGrid) svgRefs.bgGrid.style.display = state.backdrop === 'grid' ? 'inline' : 'none';
+        if (svgRefs.bgGreen) svgRefs.bgGreen.style.display = state.backdrop === 'greenscreen' ? 'inline' : 'none';
+        if (svgRefs.bgHospital) svgRefs.bgHospital.style.display = state.backdrop === 'hospital' ? 'inline' : 'none';
+        if (svgRefs.bgUpoffice) svgRefs.bgUpoffice.style.display = state.backdrop === 'upoffice' ? 'inline' : 'none';
+        if (svgRefs.bgPaddy) svgRefs.bgPaddy.style.display = state.backdrop === 'paddy' ? 'inline' : 'none';
+        if (svgRefs.roadMotion) {
+          svgRefs.roadMotion.style.display =
+            (state.backdrop === 'upoffice' || state.backdrop === 'paddy') ? 'inline' : 'none';
+        }
+      }
+
+      function updateUIState() {
+        const profile = PROFILES[state.activeChar];
+
+        // 4 Character Switcher Pills
+        document.querySelectorAll('.char-pill').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.char === state.activeChar);
+        });
+
+        // 4 Studio Tabs
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+        });
+        ['anim', 'outfit', 'rig', 'bg'].forEach((t) => {
+          const panel = $('tab-panel-' + t);
+          if (panel) panel.classList.toggle('active', state.activeTab === t);
+        });
+
+        // 7 Action Buttons
+        document.querySelectorAll('#action-buttons .option-btn').forEach((btn) => {
+          btn.classList.toggle('active-accent', btn.dataset.action === state.action);
+        });
+
+        // 6 Expression Buttons
+        document.querySelectorAll('#expression-buttons .option-btn').forEach((btn) => {
+          const isSelected = btn.dataset.expr === state.expression;
+          btn.classList.remove('active-teal', 'active-upset', 'active-angry', 'active-surprised');
+          if (isSelected) {
+            if (state.expression === 'angry') btn.classList.add('active-angry');
+            else if (state.expression === 'upset') btn.classList.add('active-upset');
+            else if (state.expression === 'surprised') btn.classList.add('active-surprised');
+            else btn.classList.add('active-teal');
+          }
+        });
+
+        // 6 Background Cards
+        document.querySelectorAll('#backdrop-buttons .bg-card-btn').forEach((btn) => {
+          btn.classList.toggle('active-accent', btn.dataset.bg === state.backdrop);
+        });
+
+        // Live Badges & Bio
+        if ($('badge-char')) $('badge-char').textContent = 'চরিত্র: ' + profile.nameBn;
+        if ($('badge-action')) $('badge-action').textContent = 'অ্যাকশন: ' + (ACTION_LABELS[state.action] || 'দাঁড়ানো');
+        if ($('badge-expr')) $('badge-expr').textContent = 'ভাব: ' + (EXPR_LABELS[state.expression] || 'স্বাভাবিক');
+        if ($('badge-talk')) $('badge-talk').classList.toggle('is-hidden', !state.talking);
+        if ($('char-bio-text')) $('char-bio-text').textContent = profile.bioBn;
+
+        // Talk Button
+        const talkBtn = $('btn-toggle-talk');
+        if (talkBtn) {
+          talkBtn.className = 'btn btn-full ' + (state.talking ? 'btn-rose' : 'btn-teal');
+        }
+        if ($('talk-icon')) $('talk-icon').textContent = state.talking ? '⏹️' : '🎙️';
+        if ($('talk-text')) $('talk-text').textContent = state.talking ? 'লিপ-সিঙ্ক বন্ধ করুন' : 'লিপ-সিঙ্ক চালু করুন';
+      }
+
+      /* --------------------------------------------------------------------
+       * 15. CAMERA ZOOM / PAN & EVENT BINDINGS
+       * -------------------------------------------------------------------- */
+      function applyCameraTransform() {
+        const wrap = $('svg-zoom-wrap');
+        if (wrap) {
+          wrap.style.transform = 'translateY(' + state.panY + 'px) scale(' + (state.zoom / 100).toFixed(2) + ')';
+        }
+        if ($('slider-zoom')) $('slider-zoom').value = state.zoom;
+        if ($('val-zoom')) $('val-zoom').textContent = toBnDigits(state.zoom) + '%';
+        if ($('slider-pan-y')) $('slider-pan-y').value = state.panY;
+        if ($('val-pan-y')) $('val-pan-y').textContent = state.panY + 'px';
+      }
+
+      function bindEvents() {
+        // 4 Character Switcher Pills
+        document.querySelectorAll('.char-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const next = btn.dataset.char;
+            if (!next || next === state.activeChar) return;
+            state.activeChar = next;
+            renderCharacter();
+            renderOutfitControls();
+            updateUIState();
+          });
+        });
+
+        // 4 Studio Tabs
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeTab = btn.dataset.tab || 'anim';
+            updateUIState();
+          });
+        });
+
+        // 7 Action Presets (automatically activates lip-sync when 'waveTalk' is clicked!)
+        document.querySelectorAll('#action-buttons .option-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const nextAct = btn.dataset.action || 'idle';
+            state.action = nextAct;
+            if (nextAct === 'waveTalk' && !state.talking) {
+              state.talking = true;
+              state.talkShape = 1;
+              updateFaceVisuals();
+            }
+            if (!state.playing) setPlayState(true);
+            updateUIState();
+            applyRigTransforms();
+          });
+        });
+
+        // 6 Facial Expressions (with brief startle head jolt when selecting অবাক!)
+        document.querySelectorAll('#expression-buttons .option-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const nextExpr = btn.dataset.expr || 'normal';
+            state.expression = nextExpr;
+            if (nextExpr === 'surprised') {
+              state.surprisePop = 1.0;
+              state.isBlinking = false;
+            }
+            updateUIState();
+            updateFaceVisuals();
+          });
+        });
+
+        // Independent 4-Shape Lip-Sync Toggle
+        if ($('btn-toggle-talk')) {
+          $('btn-toggle-talk').addEventListener('click', () => {
+            state.talking = !state.talking;
+            if (state.talking && !state.playing) setPlayState(true);
+            state.talkShape = state.talking ? 1 : 0;
+            updateUIState();
+            updateFaceVisuals();
+            applyRigTransforms();
+          });
+        }
+
+        // Lip-Sync Speed Slider
+        if ($('slider-talk-speed')) {
+          $('slider-talk-speed').addEventListener('input', (e) => {
+            const v = parseFloat(e.target.value);
+            state.talkSpeed = v;
+            const lbl = v < 0.85 ? 'ধীর' : (v > 1.35 ? 'দ্রুত' : 'মাঝারি');
+            if ($('val-talk-speed')) $('val-talk-speed').textContent = lbl + ' (' + toBnDigits(v.toFixed(1)) + 'x)';
+          });
+        }
+
+        // Auto Blink & Manual Blink
+        if ($('toggle-auto-blink')) {
+          $('toggle-auto-blink').addEventListener('change', (e) => {
+            state.autoBlink = e.target.checked;
+          });
+        }
+        if ($('btn-blink-now')) {
+          $('btn-blink-now').addEventListener('click', () => {
+            triggerBlink();
+            if (!state.playing) {
+              setTimeout(() => {
+                state.isBlinking = false;
+                updateFaceVisuals();
+              }, 150);
+            }
+          });
+        }
+
+        // 3 Native Color Pickers (Skin, Top, Bottom/Accent)
+        if ($('picker-skin-color')) {
+          $('picker-skin-color').addEventListener('input', (e) => {
+            state.outfits[state.activeChar].skin = e.target.value;
+            renderCharacter();
+            renderOutfitControls();
+          });
+        }
+        if ($('picker-top-color')) {
+          $('picker-top-color').addEventListener('input', (e) => {
+            state.outfits[state.activeChar].topColor = e.target.value;
+            renderCharacter();
+            renderOutfitControls();
+          });
+        }
+        if ($('picker-bottom-color')) {
+          $('picker-bottom-color').addEventListener('input', (e) => {
+            state.outfits[state.activeChar].bottomColor = e.target.value;
+            state.outfits[state.activeChar].accentColor = e.target.value;
+            renderCharacter();
+            renderOutfitControls();
+          });
+        }
+
+        // 5 Skin Tone Swatches
+        document.querySelectorAll('#skin-buttons .swatch-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (!btn.dataset.skin) return;
+            state.outfits[state.activeChar].skin = btn.dataset.skin;
+            renderCharacter();
+            renderOutfitControls();
+          });
+        });
+
+        // Reset Outfit Defaults
+        if ($('btn-reset-outfit')) {
+          $('btn-reset-outfit').addEventListener('click', () => {
+            const key = state.activeChar;
+            state.outfits[key] = { ...PROFILES[key].defaults };
+            PROFILES[key].wearablesList.forEach((item) => {
+              state.wearables[key][item.key] = item.default;
+            });
+            renderCharacter();
+            renderOutfitControls();
+          });
+        }
+
+        // 8 Smooth Manual Joint Sliders
+        document.querySelectorAll('.rig-slider').forEach((slider) => {
+          slider.addEventListener('input', (e) => {
+            const joint = e.target.dataset.joint;
+            const val = parseFloat(e.target.value);
+            if (!joint) return;
+
+            state.offsets[joint] = val;
+            const lbl = $(SLIDER_LABELS[joint]);
+            if (lbl) lbl.textContent = Math.round(val) + '°';
+
+            if (!state.playing) {
+              state.rig[joint] = val;
+              applyRigTransforms();
+            }
+          });
+        });
+
+        // Reset All 8 Joints ("রিসেট বাটন")
+        if ($('btn-reset-pose')) {
+          $('btn-reset-pose').addEventListener('click', () => {
+            Object.keys(state.offsets).forEach((k) => { state.offsets[k] = 0; });
+            document.querySelectorAll('.rig-slider').forEach((s) => {
+              s.value = 0;
+              const lbl = $(SLIDER_LABELS[s.dataset.joint]);
+              if (lbl) lbl.textContent = '0°';
+            });
+            if (!state.playing) {
+              Object.keys(state.offsets).forEach((k) => { state.rig[k] = 0; });
+              applyRigTransforms();
+            }
+          });
+        }
+
+        // 6 Background Cards
+        document.querySelectorAll('#backdrop-buttons .bg-card-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.backdrop = btn.dataset.bg || 'white';
+            applyBackdrop();
+            updateUIState();
+          });
+        });
+
+        // Zoom (60%–140%), Vertical Pan & Reset Camera
+        if ($('slider-zoom')) {
+          $('slider-zoom').addEventListener('input', (e) => {
+            state.zoom = Math.max(60, Math.min(140, parseInt(e.target.value, 10)));
+            applyCameraTransform();
+          });
+        }
+        if ($('slider-pan-y')) {
+          $('slider-pan-y').addEventListener('input', (e) => {
+            state.panY = Math.max(-70, Math.min(70, parseInt(e.target.value, 10)));
+            applyCameraTransform();
+          });
+        }
+        if ($('btn-reset-camera')) {
+          $('btn-reset-camera').addEventListener('click', () => {
+            state.zoom = 100;
+            state.panY = 0;
+            applyCameraTransform();
+          });
+        }
+
+        // Play / Pause Control
+        function setPlayState(play) {
+          state.playing = play;
+          if ($('play-icon')) $('play-icon').textContent = play ? '⏸' : '▶';
+          if ($('play-text')) $('play-text').textContent = play ? 'বিরতি' : 'চালু';
+        }
+        if ($('btn-play-pause')) $('btn-play-pause').addEventListener('click', () => setPlayState(!state.playing));
+      }
+
+      /* --------------------------------------------------------------------
+       * 16. IMMEDIATE SYNCHRONOUS BOOTSTRAP ON SCRIPT EXECUTION
+       *     Renders Nurse Sadia on frame 0 without waiting for slow events!
+       * -------------------------------------------------------------------- */
+      let initialized = false;
+      function startStudio() {
+        if (initialized) return;
+        initialized = true;
+        try {
+          bindEvents();
+          renderCharacter();
+          renderOutfitControls();
+          updateUIState();
+          applyCameraTransform();
+          requestAnimationFrame(animate);
+        } catch (err) {
+          console.error('Studio init error:', err);
+        }
+      }
+
+      startStudio();
+    })();
+  </script>
+</body>
+</html>

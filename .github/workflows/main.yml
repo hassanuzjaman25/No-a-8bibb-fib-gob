@@ -151,6 +151,16 @@ jobs:
             npx remotion still src/index.ts Main "out/stills/${ID}.png" --frame="$FRAME" --scale=1.0 --log=error
           ' _
 
+          # PNG স্টিলগুলো lossless WebP-তে বদলানো (পিক্সেল হুবহু একই, সাইজ ছোট)
+          python3 - << 'EOF'
+          import glob, os
+          from PIL import Image
+          for p in glob.glob("out/stills/*.png"):
+              Image.open(p).save(p[:-4] + ".webp", "WEBP", lossless=True)
+              os.remove(p)
+          print("Stills converted to WebP (lossless)")
+          EOF
+
           python3 - << 'EOF'
           import os, math
           from PIL import Image, ImageDraw
@@ -177,10 +187,10 @@ jobs:
                   y = PAD + r * (TILE_H + HEADER_H + PAD)
                   draw.rectangle([x, y, x + TILE_W, y + HEADER_H], fill=(45, 36, 28))
                   draw.text((x + 12, y + 10), f"{sid} (f:{frm})", fill=(255, 235, 180))
-                  img_path = f"out/stills/{sid}.png"
+                  img_path = f"out/stills/{sid}.webp"
                   if os.path.exists(img_path):
                       sheet.paste(Image.open(img_path).resize((TILE_W, TILE_H)), (x, y + HEADER_H))
-              sheet.save(f"out/grids/grid_page_{p+1}.png")
+              sheet.save(f"out/grids/grid_page_{p+1}.webp", "WEBP", quality=90)
           EOF
 
       # ==========================================
@@ -202,7 +212,7 @@ jobs:
           gemini_keys = list(dict.fromkeys([k.strip() for k in re.split(r'[,\s]+', raw_keys.strip()) if k.strip()]))
           or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
 
-          grids = sorted(glob.glob("out/grids/grid_page_*.png"))
+          grids = sorted(glob.glob("out/grids/grid_page_*.webp"))
           report_parts = []
           if os.path.exists("out/math_report.md"):
               with open("out/math_report.md", "r", encoding="utf-8") as f:
@@ -552,6 +562,16 @@ jobs:
             npx remotion still src/index.ts Main "out/stills/${ID}.png" --frame="$FRAME" --scale=1.0 --log=error
           ' _
 
+          # PNG স্টিলগুলো lossless WebP-তে বদলানো (পিক্সেল হুবহু একই, সাইজ ছোট)
+          python3 - << 'EOF'
+          import glob, os
+          from PIL import Image
+          for p in glob.glob("out/stills/*.png"):
+              Image.open(p).save(p[:-4] + ".webp", "WEBP", lossless=True)
+              os.remove(p)
+          print("Stills converted to WebP (lossless)")
+          EOF
+
           python3 - << 'EOF'
           import os, math
           from PIL import Image, ImageDraw
@@ -578,10 +598,10 @@ jobs:
                   y = PAD + r * (TILE_H + HEADER_H + PAD)
                   draw.rectangle([x, y, x + TILE_W, y + HEADER_H], fill=(45, 36, 28))
                   draw.text((x + 12, y + 10), f"{sid} (f:{frm})", fill=(255, 235, 180))
-                  img_path = f"out/stills/{sid}.png"
+                  img_path = f"out/stills/{sid}.webp"
                   if os.path.exists(img_path):
                       sheet.paste(Image.open(img_path).resize((TILE_W, TILE_H)), (x, y + HEADER_H))
-              sheet.save(f"out/grids/grid_page_{p+1}.png")
+              sheet.save(f"out/grids/grid_page_{p+1}.webp", "WEBP", quality=90)
           EOF
 
       # ==========================================
@@ -602,7 +622,7 @@ jobs:
           npx remotion render src/index.ts Main out/video.mp4 --log=error
 
       # ==========================================
-      # ধাপ ৫.৫: স্টিল PNG গুলো ভার্সন-নামের ZIP-এ ভরা
+      # ধাপ ৫.৫: স্টিল WebP গুলো ভার্সন-নামের ZIP-এ ভরা
       # ==========================================
       - name: Step 5.5 - Package Stills into Versioned ZIP
         if: always()
@@ -611,17 +631,19 @@ jobs:
           ZIP_BASE: ${{ steps.unzip_project.outputs.zip_base }}
         run: |
           if [ ! -d out/stills ]; then
-            echo "কোনো স্টিল PNG নেই — ZIP বানানো হচ্ছে না।"
+            echo "কোনো স্টিল WebP নেই — ZIP বানানো হচ্ছে না।"
             exit 0
           fi
           ZIP_BASE="${ZIP_BASE:-project}"
           ZIP_NAME="${ZIP_BASE}-stills-run-${GITHUB_RUN_NUMBER}.zip"
-          cd out
-          if [ -d grids ]; then
-            zip -q -r "$ZIP_NAME" stills grids
-          else
-            zip -q -r "$ZIP_NAME" stills
+          cd out/stills
+          if ! ls *.webp >/dev/null 2>&1; then
+            echo "কোনো স্টিল WebP নেই — ZIP বানানো হচ্ছে না।"
+            exit 0
           fi
+          zip -q "$ZIP_NAME" *.webp
+          mv "$ZIP_NAME" ..
+          cd ..
           echo "✅ $ZIP_NAME তৈরি হয়েছে।"
           ls -la "$ZIP_NAME"
 
@@ -636,7 +658,7 @@ jobs:
           name: "Remotion QA #${{ github.run_number }}"
           body: |
             সোর্স ZIP থেকে অটো-QA / অটো-ফিক্স / রেন্ডার করা হয়েছে।
-            Mode: ${{ github.event.inputs.mode || 'auto-fix' }}
+            Mode: ${{ github.event.inputs.mode || 'grid' }}
             Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           fail_on_unmatched_files: false
           files: |

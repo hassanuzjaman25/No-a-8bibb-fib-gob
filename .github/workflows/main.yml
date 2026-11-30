@@ -145,6 +145,36 @@ jobs:
           ls -la "$ZIP_NAME"
 
       # ==========================================
+      # ধাপ ৪.৫: ৩টি মূল ফাইল (Backgrounds / fullData / Characters) এক ZIP-এ
+      # — স্টিলের ZIP-এর পাশাপাশি রিলিজে আপলোড হবে, আলাদা করে ডাউনলোড করা যাবে
+      # ==========================================
+      - name: Step 4.5 - Package 3 Main Files into ZIP
+        if: always()
+        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        env:
+          ZIP_BASE: ${{ steps.unzip_project.outputs.zip_base }}
+        run: |
+          mkdir -p out
+          FILES=""
+          for f in src/Backgrounds.tsx src/fullData.ts src/Characters.tsx; do
+            if [ -f "$f" ]; then
+              FILES="$FILES $f"
+            else
+              echo "⚠️ পাওয়া যায়নি: $f"
+            fi
+          done
+          if [ -z "$FILES" ]; then
+            echo "মূল ৩ ফাইলের একটাও পাওয়া যায়নি — ZIP বানানো হচ্ছে না।"
+            exit 0
+          fi
+          ZIP_BASE="${ZIP_BASE:-project}"
+          ZIP_NAME="${ZIP_BASE}-key-files-run-${GITHUB_RUN_NUMBER}.zip"
+          zip -q -j "out/$ZIP_NAME" $FILES
+          echo "✅ out/$ZIP_NAME তৈরি হয়েছে।"
+          ls -la "out/$ZIP_NAME"
+          unzip -l "out/$ZIP_NAME"
+
+      # ==========================================
       # ধাপ ৫: রিলিজে আপলোড
       # ==========================================
       - name: Step 5 - Upload to GitHub Release
@@ -155,9 +185,11 @@ jobs:
           name: "Remotion Run #${{ github.run_number }}"
           body: |
             সোর্স ZIP থেকে স্টিল / ভিডিও রেন্ডার করা হয়েছে।
+            ৩টি মূল ফাইল (Backgrounds / fullData / Characters) আলাদা ZIP-এ আছে।
             Mode: ${{ github.event.inputs.mode || 'grid' }}
             Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           fail_on_unmatched_files: false
           files: |
             ${{ steps.unzip_project.outputs.project_dir }}/out/*.mp4
             ${{ steps.unzip_project.outputs.project_dir }}/out/*-stills-run-*.zip
+            ${{ steps.unzip_project.outputs.project_dir }}/out/*-key-files-run-*.zip

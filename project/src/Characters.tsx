@@ -1,5 +1,3 @@
-// File: src/Characters.tsx
-
 import React, { useMemo } from 'react';
 import { CAST_MAP, CHAR_SVG_DATA } from './charSvgData';
 import type { CharPlacement } from './fullData';

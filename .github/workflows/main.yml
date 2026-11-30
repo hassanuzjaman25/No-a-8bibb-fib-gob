@@ -142,10 +142,105 @@ jobs:
 
           python3 - << 'EOF'
           import re, json
-          with open('src/fullData.ts', 'r', encoding='utf-8') as f:
-              text = f.read()
-          m = re.search(r'export const SHOTS_FULL[^=]*=\s*(\[[\s\S]*\]);', text)
-          shots = json.loads(m.group(1))
+
+          def extract_shots_array(text):
+              # SHOTS_FULL = [ ... ] — ব্র্যাকেট গুনে ঠিক জায়গায় শেষ করা (greedy regex নয়)
+              m = re.search(r'export const SHOTS_FULL[^=]*=\s*\[', text)
+              if not m:
+                  return None
+              start = m.end() - 1
+              depth, i, in_str, esc = 0, start, None, False
+              while i < len(text):
+                  c = text[i]
+                  if in_str:
+                      if esc: esc = False
+                      elif c == '\\': esc = True
+                      elif c == in_str: in_str = None
+                  else:
+                      if c in '"\'`': in_str = c
+                      elif c == '[': depth += 1
+                      elif c == ']':
+                          depth -= 1
+                          if depth == 0: break
+                  i += 1
+              return text[start:i+1]
+
+          def strip_comments(s):
+              # স্ট্রিংয়ের ভেতরের // বাদ দিয়ে, আসল // আর /* */ কমেন্ট মোছা
+              out, i, in_str, esc = [], 0, None, False
+              while i < len(s):
+                  c = s[i]
+                  if in_str:
+                      out.append(c)
+                      if esc: esc = False
+                      elif c == '\\': esc = True
+                      elif c == in_str: in_str = None
+                      i += 1
+                  elif c in '"\'`':
+                      in_str = c; out.append(c); i += 1
+                  elif c == '/' and i + 1 < len(s) and s[i+1] == '/':
+                      while i < len(s) and s[i] != '\n': i += 1
+                  elif c == '/' and i + 1 < len(s) and s[i+1] == '*':
+                      j = s.find('*/', i + 2)
+                      i = len(s) if j == -1 else j + 2
+                  else:
+                      out.append(c); i += 1
+              return ''.join(out)
+
+          def single_to_double(s):
+              # single-quoted স্ট্রিং double-quoted করা (শুধু fallback হিসেবে)
+              out, i, in_s, in_d, esc = [], 0, False, False, False
+              while i < len(s):
+                  c = s[i]
+                  if in_d:
+                      out.append(c)
+                      if esc: esc = False
+                      elif c == '\\': esc = True
+                      elif c == '"': in_d = False
+                      i += 1
+                  elif in_s:
+                      if esc: out.append(c); esc = False
+                      elif c == '\\': out.append(c); esc = True
+                      elif c == "'": out.append('"'); in_s = False
+                      elif c == '"': out.append('\\"')
+                      else: out.append(c)
+                      i += 1
+                  elif c == "'":
+                      in_s = True; out.append('"'); i += 1
+                  elif c == '"':
+                      in_d = True; out.append(c); i += 1
+                  else:
+                      out.append(c); i += 1
+              return ''.join(out)
+
+          def parse_fulldata(path):
+              text = open(path, encoding='utf-8').read()
+              s = extract_shots_array(text)
+              if s is None:
+                  raise SystemExit('❌ src/fullData.ts-এ SHOTS_FULL পাওয়া যায়নি।')
+              try:
+                  return json.loads(s)
+              except json.JSONDecodeError:
+                  pass
+              s2 = re.sub(r',\s*([}\]])', r'\1', strip_comments(s))
+              s2 = re.sub(r':\s*undefined\b', ': null', s2)
+              try:
+                  return json.loads(s2)
+              except json.JSONDecodeError:
+                  pass
+              try:
+                  return json.loads(single_to_double(s2))
+              except json.JSONDecodeError as e:
+                  print(f'❌ fullData.ts-এর SHOTS_FULL পড়া যায়নি (line {e.lineno}, column {e.colno}): {e.msg}')
+                  lines = s2.split('\n')
+                  ln = e.lineno
+                  for i in range(max(0, ln-3), min(len(lines), ln+2)):
+                      mark = '>>>' if i + 1 == ln else '   '
+                      print(f'{mark} L{i+1}: {lines[i][:140]}')
+                  print('উপরে >>> চিহ্ন দেওয়া লাইনটায় ভুল আছে — ওই লাইনটা ঠিক করলেই চলবে।')
+                  raise SystemExit(1)
+
+          shots = parse_fulldata('src/fullData.ts')
           with open('out/frames.txt', 'w', encoding='utf-8') as out:
               for sh in shots:
                   mid_sec = (sh['start'] + sh['end']) / 2.0

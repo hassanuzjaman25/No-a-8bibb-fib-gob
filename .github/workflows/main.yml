@@ -1,4 +1,16 @@
-name: Render Remotion Video (Stills & Full)
+name: Render Remotion Video (Repo + ZIP)
+
+# ============================================================
+# দুইভাবে চলে — বস যেভাবে দেবেন, সেভাবেই চলবে:
+#  ১) ZIP আপলোড (আগের মতো): ZIP পুশ করলে আনজিপ করে project/
+#     ফোল্ডারে বসাবে, রিপোতেই কমিট করে দেবে ([skip ci] দিয়ে, যাতে
+#     আবার রান না হয়), তারপর রেন্ডার করবে।
+#  ২) গিটহাবে এডিট (ম্যানুয়াল): project/-এর যত ফাইল খুশি
+#     github.dev / পেন্সিল দিয়ে এডিট করে কমিট করুন — এডিটে
+#     ওয়ার্কফ্লো নিজে চলবে না (নইলে প্রথম ফাইল এডিট করলেই
+#     অর্ধেক-এডিট করা প্রজেক্ট রেন্ডার হয়ে যেত)। এডিট শেষ হলে
+#     Actions ট্যাবে গিয়ে Run workflow চাপলেই চলবে।
+# ============================================================
 
 on:
   push:
@@ -33,39 +45,89 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Find and Unzip the latest ZIP project
-        id: unzip_project
+      # ==========================================
+      # ধাপ ১: প্রজেক্ট খোঁজা — নতুন ZIP নাকি রিপোর project/ ফোল্ডার
+      # ==========================================
+      - name: Step 1 - Find project (new ZIP or repo folder)
+        id: find_project
         run: |
-          # ১. শেষ কমিটে কোন .zip এসেছে — ওইটাই সবার লাস্টে আপলোড করা ফাইল (নাম যাই হোক)
-          ZIP_FILE=$(git log -1 --diff-filter=AM --name-only --pretty=format: -- '*.zip' | head -n 1)
+          # ১. পুশ করা কমিটগুলোতে নতুন .zip এসেছে কি না
+          #    (শুধু এই পুশের কমিট দেখা — পুরোনো ZIP কমিট গুনলে গিটহাবের এডিট মুছে যেত!)
+          BEFORE="${{ github.event.before }}"
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            ZIP_FILE=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- '*.zip' | head -n 1)
+          else
+            ZIP_FILE=$(git show --name-only --pretty=format: --diff-filter=AM HEAD -- '*.zip' | head -n 1)
+          fi
 
-          # ২. শেষ কমিটে zip না থাকলে (যেমন manual run) — আগের নিয়মে সবচেয়ে নতুনটা
-          if [ -z "$ZIP_FILE" ] || [ ! -f "$ZIP_FILE" ]; then
+          if [ -n "$ZIP_FILE" ] && [ -f "$ZIP_FILE" ]; then
+            echo "✅ নতুন ZIP পাওয়া গেছে: $ZIP_FILE"
+            NEW_ZIP="true"
+          elif [ -f project/package.json ]; then
+            # ZIP নয় — গিটহাবে এডিট করা ফাইল দিয়েই চলবে (এডিট মুছবে না)
+            echo "✅ রিপোর project/ ফোল্ডার ব্যবহার হচ্ছে (গিটহাবে এডিট করা ফাইল)"
+            echo "project_dir=project" >> $GITHUB_OUTPUT
+            echo "zip_base=project" >> $GITHUB_OUTPUT
+            echo "new_zip=false" >> $GITHUB_OUTPUT
+            exit 0
+          else
+            # প্রথমবার নতুন ওয়ার্কফ্লো চালানো — রিপোতে শুধু ZIP আছে, project/ এখনো নেই
             ZIP_FILE=$(find . -maxdepth 2 -type f -name "*.zip" -printf "%T@ %p\n" | sort -nr | head -n 1 | cut -d' ' -f2-)
+            if [ -n "$ZIP_FILE" ] && [ -f "$ZIP_FILE" ]; then
+              echo "✅ পুরোনো ZIP থেকে প্রজেক্ট নেওয়া হচ্ছে: $ZIP_FILE"
+              NEW_ZIP="true"
+            else
+              echo "❌ রিপোজিটরিতে কোনো .zip ফাইল বা project/ ফোল্ডার পাওয়া যায়নি!"
+              exit 1
+            fi
           fi
 
-          if [ -z "$ZIP_FILE" ]; then
-            echo "❌ রিপোজিটরিতে কোনো .zip ফাইল পাওয়া যায়নি!"
+          # ---- নতুন ZIP আনজিপ করে project/ ফোল্ডারে বসানো ----
+          rm -rf project project-tmp
+          mkdir -p project-tmp
+          unzip -q "$ZIP_FILE" -d project-tmp
+
+          INNER=$(find project-tmp -maxdepth 1 -mindepth 1 -type d | head -n 1)
+          COUNT=$(find project-tmp -maxdepth 1 -mindepth 1 | wc -l)
+          if [ "$COUNT" = "1" ] && [ -n "$INNER" ]; then
+            # ZIP-এর ভেতরে একটাই ফোল্ডার — সেটাই প্রজেক্ট
+            mv "$INNER" project
+          else
+            mkdir -p project
+            cp -a project-tmp/. project/
+          fi
+          rm -rf project-tmp
+
+          if [ ! -f project/package.json ]; then
+            echo "❌ জিপের ভেতরে package.json পাওয়া যায়নি!"
             exit 1
           fi
-          echo "✅ পাওয়া গেছে: $ZIP_FILE"
 
-          rm -rf work_project
-          mkdir -p work_project
-          unzip -q "$ZIP_FILE" -d work_project
-
-          PKG_PATH=$(find work_project -maxdepth 3 -name "package.json" | head -n 1)
-          if [ -z "$PKG_PATH" ]; then
-            echo "❌ জিপের ভেতরে package.json পাওয়া যায়নি!"
-            exit 1
-          fi
-
-          PROJ_DIR=$(dirname "$PKG_PATH")
-          echo "project_dir=$PROJ_DIR" >> $GITHUB_OUTPUT
+          echo "project_dir=project" >> $GITHUB_OUTPUT
           echo "zip_base=$(basename "$ZIP_FILE" .zip | tr ' ' '_')" >> $GITHUB_OUTPUT
+          echo "new_zip=$NEW_ZIP" >> $GITHUB_OUTPUT
+
+      # ==========================================
+      # ধাপ ১.৫: আনজিপ করা প্রজেক্ট রিপোতেই কমিট করা
+      # — যাতে পরে গিটহাবেই (github.dev / পেন্সিল) এডিট করা যায়।
+      # [skip ci] দিয়ে কমিট হয়, তাই এই পুশে ওয়ার্কফ্লো আবার চলবে না।
+      # ==========================================
+      - name: Step 1.5 - Commit unzipped project back to repo
+        if: ${{ steps.find_project.outputs.new_zip == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add project
+          if git diff --cached --quiet; then
+            echo "project/-এ কোনো বদল নেই — কমিট হচ্ছে না।"
+            exit 0
+          fi
+          git commit -m "project/ আপডেট: ${{ steps.find_project.outputs.zip_base }} থেকে [skip ci]"
+          git push origin HEAD
+          echo "✅ project/ রিপোতে কমিট হয়েছে — এখন গিটহাবেই এডিট করা যাবে।"
 
       - name: Install dependencies
-        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        working-directory: ${{ steps.find_project.outputs.project_dir }}
         run: npm install
 
       # ==========================================
@@ -73,7 +135,7 @@ jobs:
       # ==========================================
       - name: Step 2 - Generate Stills
         if: ${{ (github.event.inputs.mode || 'grid') == 'grid' }}
-        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        working-directory: ${{ steps.find_project.outputs.project_dir }}
         run: |
           pip install -q pillow
           mkdir -p out/stills
@@ -113,7 +175,7 @@ jobs:
       # ==========================================
       - name: Step 3 - Render Full Video
         if: ${{ github.event.inputs.mode == 'full' }}
-        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        working-directory: ${{ steps.find_project.outputs.project_dir }}
         run: |
           mkdir -p out
           npx remotion render src/index.ts Main out/video.mp4 --log=error
@@ -123,9 +185,9 @@ jobs:
       # ==========================================
       - name: Step 4 - Package Stills into Versioned ZIP
         if: always()
-        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        working-directory: ${{ steps.find_project.outputs.project_dir }}
         env:
-          ZIP_BASE: ${{ steps.unzip_project.outputs.zip_base }}
+          ZIP_BASE: ${{ steps.find_project.outputs.zip_base }}
         run: |
           if [ ! -d out/stills ]; then
             echo "কোনো স্টিল WebP নেই — ZIP বানানো হচ্ছে না।"
@@ -150,9 +212,9 @@ jobs:
       # ==========================================
       - name: Step 4.5 - Package 3 Main Files into ZIP
         if: always()
-        working-directory: ${{ steps.unzip_project.outputs.project_dir }}
+        working-directory: ${{ steps.find_project.outputs.project_dir }}
         env:
-          ZIP_BASE: ${{ steps.unzip_project.outputs.zip_base }}
+          ZIP_BASE: ${{ steps.find_project.outputs.zip_base }}
         run: |
           mkdir -p out
           FILES=""
@@ -186,10 +248,11 @@ jobs:
           body: |
             সোর্স ZIP থেকে স্টিল / ভিডিও রেন্ডার করা হয়েছে।
             ৩টি মূল ফাইল (Backgrounds / fullData / Characters) আলাদা ZIP-এ আছে।
+            project/ ফোল্ডারে গিটহাবেই এডিট করা যাবে (github.dev) — এডিট শেষে Actions থেকে Run workflow চাপতে হবে।
             Mode: ${{ github.event.inputs.mode || 'grid' }}
             Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           fail_on_unmatched_files: false
           files: |
-            ${{ steps.unzip_project.outputs.project_dir }}/out/*.mp4
-            ${{ steps.unzip_project.outputs.project_dir }}/out/*-stills-run-*.zip
-            ${{ steps.unzip_project.outputs.project_dir }}/out/*-key-files-run-*.zip
+            ${{ steps.find_project.outputs.project_dir }}/out/*.mp4
+            ${{ steps.find_project.outputs.project_dir }}/out/*-stills-run-*.zip
+            ${{ steps.find_project.outputs.project_dir }}/out/*-key-files-run-*.zip

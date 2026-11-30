@@ -1,0 +1,363 @@
+import React, { useMemo } from 'react';
+import { CAST_MAP, CHAR_SVG_DATA } from './charSvgData';
+import type { CharPlacement } from './fullData';
+
+interface CharacterProps {
+  char: CharPlacement;
+  instanceId: string;
+  frame: number;
+  sec: number;
+  shotProgress: number;
+}
+
+type RigExpr = 'normal' | 'happy' | 'upset' | 'sad' | 'angry' | 'surprised';
+
+function mapExpr(expr?: string): RigExpr {
+  switch (expr) {
+    case 'warm':
+    case 'happy':
+      return 'happy';
+    case 'worried':
+    case 'upset':
+      return 'upset';
+    case 'sad':
+      return 'sad';
+    case 'angry':
+      return 'angry';
+    case 'shocked':
+    case 'surprised':
+      return 'surprised';
+    default:
+      return 'normal';
+  }
+}
+
+function setGroupDisplay(svg: string, id: string, visible: boolean): string {
+  const disp = visible ? 'inline' : 'none';
+  const re = new RegExp(`(<(?:g|rect|path|circle|ellipse)[^>]*\\bid="${id}"[^>]*?)>`, 'g');
+  return svg.replace(re, (_full, head) => {
+    if (/style="[^"]*"/.test(head)) {
+      const updated = head.replace(/style="[^"]*"/, (st: string) => {
+        if (/display\s*:/.test(st)) {
+          return st.replace(/display\s*:\s*[^;"]+;?/, `display:${disp};`);
+        }
+        return st.slice(0, -1) + `;display:${disp};"`;
+      });
+      return `${updated}>`;
+    }
+    return `${head} style="display:${disp};">`;
+  });
+}
+
+function setGroupTransform(svg: string, id: string, transform: string): string {
+  const re = new RegExp(`(<(?:g|path|ellipse|circle)[^>]*\\bid="${id}"[^>]*?)>`, 'g');
+  return svg.replace(re, (_full, head) => {
+    if (/transform="[^"]*"/.test(head)) {
+      return `${head.replace(/transform="[^"]*"/, `transform="${transform}"`)}>`;
+    }
+    return `${head} transform="${transform}">`;
+  });
+}
+
+function scopeSvgIds(svg: string, prefix: string): string {
+  let out = svg.replace(/\bid="([^"]+)"/g, `id="${prefix}$1"`);
+  out = out.replace(/url\(#([^)]+)\)/g, `url(#${prefix}$1)`);
+  out = out.replace(/href="#([^"]+)"/g, `href="#${prefix}$1"`);
+  return out;
+}
+
+export const Character: React.FC<CharacterProps> = ({
+  char,
+  instanceId,
+  frame,
+  sec,
+  shotProgress,
+}) => {
+  const libName = CAST_MAP[char.key] ?? 'shihab22';
+  const rec = CHAR_SVG_DATA[libName] ?? CHAR_SVG_DATA['shihab22'];
+
+  const pose = char.pose ?? 'stand';
+  const facing = char.facing ?? 'right';
+
+  let curX = char.x;
+  let isActivelyMoving = false;
+  if (char.walkFromX !== undefined && char.walkToX !== undefined) {
+    curX = char.walkFromX + (char.walkToX - char.walkFromX) * shotProgress;
+    isActivelyMoving = shotProgress > 0 && shotProgress < 0.99;
+  }
+  const isWalking = isActivelyMoving || pose === 'walk';
+  const isSitting =
+    pose === 'sit' ||
+    pose === 'sit_bench' ||
+    pose === 'sit_bus' ||
+    pose === 'sit_bus_phone' ||
+    pose === 'sit_floor';
+  const isLying = pose === 'bed_lie';
+  const isPhone = pose === 'phone_ear' || pose === 'sit_bus_phone';
+  const showPiri = pose === 'sit' && rec.hasPiri;
+
+  const isTalking =
+    Boolean(char.talking) ||
+    Boolean(char.talkRanges?.some(([s, e]) => sec >= s && sec < e));
+
+  const expr = mapExpr(char.expr);
+  const hashSeed = instanceId.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const blinkCycle = (frame + hashSeed * 13) % 102;
+  const nearMidpoint = shotProgress >= 0.40 && shotProgress <= 0.60;
+  const isBlinking = char.eyesClosed ? true : (!nearMidpoint && blinkCycle >= 96 && blinkCycle <= 98);
+
+  const talkPhase = Math.floor(frame / 2) % 8;
+  const talkMouth = isTalking
+    ? rec.talkStyle === 'half'
+      ? ['half', 'wide', 'round', 'closed', 'wide', 'half', 'round', 'closed'][talkPhase]
+      : ['small', 'med', 'wide', 'closed', 'med', 'wide', 'small', 'closed'][talkPhase]
+    : 'closed';
+
+  const breathY = isWalking
+    ? -Math.abs(Math.sin(sec * Math.PI * 4.0)) * 4.8
+    : char.eyesClosed || isLying
+    ? 0
+    : Math.sin(frame * 0.08 + hashSeed) * 1.3;
+  const walkSwing = isWalking ? Math.sin(sec * Math.PI * 4.0) : 0;
+  const legR = isWalking ? walkSwing * 20 : 0;
+  const legL = isWalking ? -walkSwing * 20 : 0;
+
+  let headRot =
+    char.eyesClosed || isLying
+      ? 0
+      : (char.tilt ?? 0) +
+        (isTalking ? Math.sin(frame * 0.36) * 2.2 : Math.sin(frame * 0.06 + hashSeed) * 0.8);
+  let torsoRot = isWalking ? Math.sin(sec * Math.PI * 4.0) * 1.6 : 0;
+  let rShoulder = isWalking ? -walkSwing * 15 : 0;
+  let rElbow = isWalking ? Math.max(0, walkSwing * 13) : 0;
+  let lShoulder = isWalking ? walkSwing * 15 : 0;
+  let lElbow = isWalking ? Math.max(0, -walkSwing * 13) : 0;
+
+  if (isPhone) {
+    if (libName === 'baba') {
+      rShoulder = 118;
+      rElbow = 66;
+    } else {
+      rShoulder = 100;
+      rElbow = 80;
+    }
+    headRot = -3;
+  } else if (pose === 'head_down') {
+    headRot = 10;
+    rShoulder = -8;
+    lShoulder = 8;
+  } else if (pose === 'point_wall') {
+    rShoulder = 68;
+    rElbow = 10;
+    headRot = -4;
+  } else if (pose === 'whisper') {
+    rShoulder = -32;
+    rElbow = -48;
+    headRot = -4;
+  } else if (pose === 'hold_calendar') {
+    rShoulder = -42;
+    rElbow = -58;
+    lShoulder = 42;
+    lElbow = 58;
+    headRot = 5;
+  } else if (isTalking) {
+    rShoulder = -16 + Math.sin(frame * 0.24) * 7;
+    rElbow = -28 + Math.cos(frame * 0.24) * 5;
+  }
+
+  const isSareeSitting = isSitting && (libName === 'ma' || libName === 'bou' || libName === 'hasina');
+  const effectiveGroundY = isSitting
+    ? isSareeSitting
+      ? 426
+      : rec.groundY - 45
+    : rec.groundY;
+
+  const animatedInner = useMemo(() => {
+    let s = rec.inner;
+    const p = rec.pivots;
+
+    s = setGroupDisplay(s, 'standing-legs', !isSitting && !isLying);
+    s = setGroupDisplay(s, 'seated-legs', isSitting && !isLying);
+    if (isLying) {
+      s = setGroupDisplay(s, 'outfit-garment', false);
+      s = setGroupDisplay(s, 'arm-left', false);
+      s = setGroupDisplay(s, 'arm-right', false);
+      s = setGroupDisplay(s, 'acc-gamcha', false);
+    }
+    if (isSareeSitting) {
+      s = setGroupTransform(s, 'seated-legs', 'translate(0, 20)');
+    }
+    if (rec.hasPiri) {
+      s = setGroupDisplay(s, 'piri-stool', showPiri);
+    }
+
+    if (char.key === 'kashem_chacha') {
+      s = setGroupDisplay(s, 'acc-mathal', false);
+    }
+    if (char.key === 'abba') {
+      s = setGroupDisplay(s, 'acc-glasses', Boolean(char.wearGlasses));
+      s = setGroupDisplay(s, 'acc-tupi', Boolean(char.wearTupi));
+      if (char.cleanPanjabi) {
+        s = setGroupDisplay(s, 'acc-gamcha', false);
+      }
+    }
+
+    // Use dedicated foreground smartphone prop rendered in hand beside ear (never obscured by hand/hair)
+    s = setGroupDisplay(s, 'phone-prop', false);
+    s = setGroupDisplay(s, 'phone-waves', false);
+
+    s = setGroupTransform(s, 'character-root', `translate(0, ${breathY.toFixed(2)})`);
+    s = setGroupTransform(s, 'torso-group', `rotate(${torsoRot.toFixed(2)}, ${p.torso[0]}, ${p.torso[1]})`);
+    s = setGroupTransform(s, 'body-group', `rotate(${torsoRot.toFixed(2)}, ${p.torso[0]}, ${p.torso[1]})`);
+
+    const headTf = `rotate(${headRot.toFixed(2)}, ${p.head[0]}, ${p.head[1]})`;
+    s = setGroupTransform(s, 'head-group', headTf);
+    if (rec.hasHeadBack) {
+      s = setGroupTransform(s, 'head-back-group', headTf);
+    }
+
+    s = setGroupTransform(s, 'arm-right', `rotate(${rShoulder.toFixed(2)}, ${p.rShoulder[0]}, ${p.rShoulder[1]})`);
+    s = setGroupTransform(s, 'arm-right-upper', `rotate(${rShoulder.toFixed(2)}, ${p.rShoulder[0]}, ${p.rShoulder[1]})`);
+    s = setGroupTransform(s, 'forearm-right', `rotate(${rElbow.toFixed(2)}, ${p.rElbow[0]}, ${p.rElbow[1]})`);
+    s = setGroupTransform(s, 'arm-right-lower', `rotate(${rElbow.toFixed(2)}, ${p.rElbow[0]}, ${p.rElbow[1]})`);
+
+    s = setGroupTransform(s, 'arm-left', `rotate(${lShoulder.toFixed(2)}, ${p.lShoulder[0]}, ${p.lShoulder[1]})`);
+    s = setGroupTransform(s, 'arm-left-upper', `rotate(${lShoulder.toFixed(2)}, ${p.lShoulder[0]}, ${p.lShoulder[1]})`);
+    s = setGroupTransform(s, 'forearm-left', `rotate(${lElbow.toFixed(2)}, ${p.lElbow[0]}, ${p.lElbow[1]})`);
+    s = setGroupTransform(s, 'arm-left-lower', `rotate(${lElbow.toFixed(2)}, ${p.lElbow[0]}, ${p.lElbow[1]})`);
+
+    s = setGroupTransform(s, 'leg-right', `rotate(${legR.toFixed(2)}, ${p.rLeg[0]}, ${p.rLeg[1]})`);
+    s = setGroupTransform(s, 'leg-left', `rotate(${legL.toFixed(2)}, ${p.lLeg[0]}, ${p.lLeg[1]})`);
+
+    s = setGroupDisplay(s, 'happy-cheeks', expr === 'happy' || Boolean(char.blush));
+    s = setGroupDisplay(s, 'gloomy-forehead-overlay', expr === 'upset' || Boolean(char.shadowFace));
+
+    const showTears = Boolean(char.tears);
+    s = setGroupDisplay(s, 'sad-water-left', showTears);
+    s = setGroupDisplay(s, 'sad-water-right', showTears);
+    s = setGroupDisplay(s, 'tears-group', showTears);
+
+    s = setGroupDisplay(s, 'angry-red-overlay', expr === 'angry');
+    s = setGroupDisplay(s, 'angry-frown-lines', expr === 'angry');
+    s = setGroupDisplay(s, 'angry-vein-group', expr === 'angry');
+
+    const showSurprisedEyes = expr === 'surprised' && !isBlinking && rec.hasSurprised;
+    s = setGroupDisplay(s, 'eye-surprised-l', showSurprisedEyes);
+    s = setGroupDisplay(s, 'eye-surprised-r', showSurprisedEyes);
+    s = setGroupDisplay(s, 'pupil-surprised-l', showSurprisedEyes);
+    s = setGroupDisplay(s, 'pupil-surprised-r', showSurprisedEyes);
+    s = setGroupDisplay(s, 'surprise-ticks-group', expr === 'surprised');
+    s = setGroupDisplay(s, 'eye-normal-l', !showSurprisedEyes);
+    s = setGroupDisplay(s, 'eye-normal-r', !showSurprisedEyes);
+
+    if (isBlinking) {
+      s = setGroupTransform(s, 'eyelid-left', 'translate(0, 14)');
+      s = setGroupTransform(s, 'eyelid-right', 'translate(0, 14)');
+    }
+
+    const allMouths = [
+      'mouth-normal', 'mouth-happy', 'mouth-upset', 'mouth-sad', 'mouth-angry', 'mouth-surprised',
+      'mouth-talk-small', 'mouth-talk-med', 'mouth-talk-wide', 'mouth-talk-half', 'mouth-talk-round',
+    ];
+    for (const mid of allMouths) {
+      s = setGroupDisplay(s, mid, false);
+    }
+
+    if (talkMouth !== 'closed') {
+      s = setGroupDisplay(s, `mouth-talk-${talkMouth}`, true);
+    } else {
+      const targetMouth =
+        expr === 'surprised' && !rec.hasSurprised ? 'mouth-talk-small' : `mouth-${expr}`;
+      s = setGroupDisplay(s, targetMouth, true);
+    }
+
+    return scopeSvgIds(s, `${instanceId}_`);
+  }, [
+    rec, instanceId, char.key, char.wearGlasses, char.wearTupi, char.cleanPanjabi,
+    isSitting, isSareeSitting, isLying, isPhone, isTalking, showPiri, breathY, torsoRot, headRot,
+    rShoulder, rElbow, lShoulder, lElbow, legR, legL, expr,
+    char.blush, char.shadowFace, char.tears, isBlinking, talkMouth,
+  ]);
+
+  const baseScale = 0.72 * (char.scale ?? 1.0);
+  const flipX = facing === 'left' ? -1 : 1;
+
+  if (isLying) {
+    // Dedicated gravity-accurate lying pose: Baba's peaceful head rests deeply INTO the pillow (y=516),
+    // with a soft cotton chador draped flat along the mattress (y=510..548) and relaxed foot contour.
+    return (
+      <g>
+        {/* Soft pillow indentation shadow under head */}
+        <ellipse cx="116" cy="522" rx="34" ry="10" fill="#8c7758" opacity="0.45" />
+        {/* Baba's peaceful sleeping head nestled into the pillow */}
+        <g
+          transform={`translate(116, 516) rotate(-84) scale(${(baseScale * 0.66).toFixed(4)}, ${(
+            baseScale * 0.66
+          ).toFixed(4)}) translate(${-rec.cx}, -155)`}
+        >
+          <g dangerouslySetInnerHTML={{ __html: animatedInner }} />
+        </g>
+        {/* Panjabi collar tucked neatly beneath chador */}
+        <rect x="148" y="512" width="22" height="28" rx="7" fill="#e8e2d0" stroke="#3A261B" strokeWidth="2.2" />
+        {/* Draped cream cotton chador lying flat & grounded on the mattress */}
+        <path
+          d="M 162 512 C 218 498, 298 504, 366 512 C 392 515, 412 522, 418 538 L 418 548 L 158 548 Z"
+          fill="#f2ead9"
+          stroke="#4d3b2b"
+          strokeWidth="2.8"
+          strokeLinejoin="round"
+        />
+        {/* Natural soft cloth folds along mattress */}
+        <path d="M 182 526 Q 278 518 398 532" fill="none" stroke="#c9b89c" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M 208 538 Q 302 532 390 540" fill="none" stroke="#c9b89c" strokeWidth="1.8" strokeLinecap="round" />
+      </g>
+    );
+  }
+
+  return (
+    <g
+      transform={`translate(${curX.toFixed(1)}, ${char.bottom.toFixed(1)}) scale(${(
+        flipX * baseScale
+      ).toFixed(4)}, ${baseScale.toFixed(4)}) translate(${-rec.cx}, ${-effectiveGroundY})`}
+    >
+      {pose !== 'sit_bus' && pose !== 'sit_bus_phone' && (
+        <ellipse
+          cx={rec.cx}
+          cy={effectiveGroundY}
+          rx={isSitting ? 42 : 36}
+          ry="8.5"
+          fill="#3a2f24"
+          opacity="0.26"
+        />
+      )}
+
+      <g dangerouslySetInnerHTML={{ __html: animatedInner }} />
+
+      {/* Foreground Smartphone Prop held cleanly beside ear in right hand */}
+      {isPhone && (
+        <g transform={libName === 'baba' ? 'translate(139, 162) rotate(-14)' : 'translate(141, 162) rotate(-14)'}>
+          <rect x="-10" y="-19" width="20" height="38" rx="4.5" fill="#1e252d" stroke="#12161a" strokeWidth="2.8" />
+          <rect x="-7" y="-14" width="14" height="26" rx="2" fill="#89c4eb" />
+          <line x1="-4" y1="-10" x2="3" y2="-10" stroke="#ffffff" strokeWidth="2" opacity="0.8" strokeLinecap="round" />
+          {/* Hand fingers gripping the side of the phone */}
+          <circle cx="7" cy="4" r="7.5" fill={libName === 'baba' ? '#D8AD82' : '#EED2B5'} stroke="#3A2416" strokeWidth="2.6" />
+        </g>
+      )}
+
+      {/* Folded Vintage Calendar Prop held cleanly at chest height between Jahid's two bent hands */}
+      {pose === 'hold_calendar' && (
+        <g transform="translate(210, 268)">
+          <rect x="-30" y="-24" width="60" height="48" rx="4" fill="#faf3e0" stroke="#4a3623" strokeWidth="2.8" />
+          <rect x="-30" y="-24" width="60" height="14" rx="2" fill="#9c3b30" stroke="#4a3623" strokeWidth="2.2" />
+          <line x1="-22" y1="0" x2="22" y2="0" stroke="#b8a586" strokeWidth="1.6" />
+          <line x1="-22" y1="12" x2="22" y2="12" stroke="#b8a586" strokeWidth="1.6" />
+          <circle cx="-11" cy="2" r="5.5" fill="none" stroke="#c92a2a" strokeWidth="2.6" />
+          <circle cx="11" cy="11" r="5.5" fill="none" stroke="#c92a2a" strokeWidth="2.6" />
+          {/* Left & Right gripping hands wrapping calendar edges */}
+          <circle cx="-28" cy="4" r="7.8" fill="#EED2B5" stroke="#3A2416" strokeWidth="2.8" />
+          <circle cx="28" cy="4" r="7.8" fill="#EED2B5" stroke="#3A2416" strokeWidth="2.8" />
+        </g>
+      )}
+    </g>
+  );
+};

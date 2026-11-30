@@ -1,0 +1,21 @@
+{
+  "name": "deyaler-calendar-part1",
+  "version": "1.0.0",
+  "description": "SFA Golpo - Deyaler Calendar Part 1 (v6.52: 62-Char Rigged SVG Library, Ultra-Detailed Approved Backgrounds, 1.00x-1.07x Gentle Continuous Camera, Smooth Location Dissolves, Word-Synced Solid Popups, Script-Accurate Tears, 3s Part-2 CTA, Li Kaium Simanto Unicode, Voice 150% + BGM 5%)",
+  "private": true,
+  "scripts": {
+    "start": "remotion studio",
+    "render": "npx remotion render src/index.ts Main out/deyaler_calendar_part1.mp4 --codec=h264 --crf=18",
+    "render-draft": "npx remotion render src/index.ts Main out/deyaler_calendar_part1_draft.mp4 --scale=0.5 --codec=h264 --crf=26"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.220",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.220"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

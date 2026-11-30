@@ -131,7 +131,21 @@ jobs:
         run: npm install
 
       # ==========================================
+      # ধাপ ১.৬: প্রজেক্ট একবারই বান্ডল করা
+      # — প্রতিটা still আলাদা করে বান্ডল করলে ৪৩টা still = ৪৩ বার বান্ডল
+      #   (১০-১৫ মিনিট); একবার বান্ডল করে সব still/video ওই বান্ডল
+      #   থেকেই নিলে বান্ডল হয় মাত্র একবার।
+      # ==========================================
+      - name: Step 1.6 - Bundle project once
+        working-directory: ${{ steps.find_project.outputs.project_dir }}
+        run: |
+          npx remotion bundle src/index.ts --out-dir=build --log=error
+          test -f build/index.html && echo "✅ Bundle তৈরি হয়েছে।"
+
+      # ==========================================
       # ধাপ ২: স্টিল তৈরি — প্রতি শটের একটা করে WebP ছবি (সিন বাই সিন)
+      # — still গুলো আগের বান্ডল (build/) থেকেই নেওয়া হয়; বান্ডল
+      #   থেকে না হলে (পুরোনো Remotion) src/index.ts দিয়ে আবার চেষ্টা হবে।
       # ==========================================
       - name: Step 2 - Generate Stills
         if: ${{ (github.event.inputs.mode || 'grid') == 'grid' }}
@@ -252,7 +266,7 @@ jobs:
           cat out/frames.txt | xargs -n 2 -P 4 bash -c '
             ID="$1"
             FRAME="$2"
-            npx remotion still src/index.ts Main "out/stills/${ID}.png" --frame="$FRAME" --scale=1.0 --log=error
+            npx remotion still build Main "out/stills/${ID}.png" --frame="$FRAME" --scale=1.0 --log=error || npx remotion still src/index.ts Main "out/stills/${ID}.png" --frame="$FRAME" --scale=1.0 --log=error
           ' _
 
           # PNG স্টিলগুলো lossless WebP-তে বদলানো (পিক্সেল হুবহু একই, সাইজ ছোট)
@@ -273,7 +287,7 @@ jobs:
         working-directory: ${{ steps.find_project.outputs.project_dir }}
         run: |
           mkdir -p out
-          npx remotion render src/index.ts Main out/video.mp4 --log=error
+          npx remotion render build Main out/video.mp4 --log=error || npx remotion render src/index.ts Main out/video.mp4 --log=error
 
       # ==========================================
       # ধাপ ৪: স্টিল WebP গুলো ভার্সন-নামের ZIP-এ ভরা (ফ্ল্যাট — s01.webp, s02.webp...)

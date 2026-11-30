@@ -69,12 +69,12 @@ export const FullVideo: React.FC = () => {
     let lastBubbleText = '';
     for (const sh of SHOTS_FULL) {
       if (sh.introCard) {
-        events.push({ file: 'pop.wav', from: Math.round(sh.start * fps), volume: 0.45 });
+        events.push({ file: 'pop.wav', from: Math.round(sh.start * fps), volume: 0.20 });
       }
       if (sh.bubbles) {
         for (const b of sh.bubbles) {
           if (b.text !== lastBubbleText) {
-            events.push({ file: 'pop.wav', from: Math.round(b.start * fps), volume: 0.5 });
+            events.push({ file: 'pop.wav', from: Math.round(b.start * fps), volume: 0.20 });
             lastBubbleText = b.text;
           }
         }
@@ -83,15 +83,15 @@ export const FullVideo: React.FC = () => {
       }
       if (sh.popups) {
         for (const p of sh.popups) {
-          events.push({ file: 'pop.wav', from: Math.round(p.start * fps), volume: 0.45 });
+          events.push({ file: 'pop.wav', from: Math.round(p.start * fps), volume: 0.20 });
         }
       }
       if (sh.ctaLines && sh.ctaLines.length > 0) {
-        events.push({ file: 'pop.wav', from: Math.round(sh.start * fps), volume: 0.48 });
+        events.push({ file: 'pop.wav', from: Math.round(sh.start * fps), volume: 0.20 });
       }
       if (sh.sfx) {
         for (const fx of sh.sfx) {
-          events.push({ file: fx.file, from: Math.round(fx.at * fps), volume: fx.volume ?? 0.3 });
+          events.push({ file: fx.file, from: Math.round(fx.at * fps), volume: fx.volume ?? 0.12 });
         }
       }
     }

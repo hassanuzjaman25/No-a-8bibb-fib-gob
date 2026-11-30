@@ -88,7 +88,7 @@ export const SHOTS_FULL: FullShot[] = [
         "x": 385,
         "bottom": 765,
         "expr": "sad",
-        "pose": "stand",
+        "pose": "head_down",
         "facing": "left"
       }
     ],
@@ -115,7 +115,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "file": "trunk_creak.wav",
         "at": 1.82,
-        "volume": 0.3
+        "volume": 0.14
       }
     ],
     "chars": [
@@ -155,7 +155,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "file": "paper_flip.wav",
         "at": 5.26,
-        "volume": 0.28
+        "volume": 0.14
       }
     ],
     "chars": [],
@@ -207,22 +207,20 @@ export const SHOTS_FULL: FullShot[] = [
     "id": "s04",
     "start": 9.9,
     "end": 13.42,
-    "bg": "abbas_room_calendar_wall",
-    "trunkOpen": true,
+    "bg": "abbas_glasses_closeup",
     "darkVignette": true,
-    "chars": [
+    "chars": [],
+    "popups": [
       {
-        "key": "jahid",
-        "x": 385,
-        "bottom": 765,
-        "expr": "worried",
-        "pose": "hold_calendar",
-        "facing": "left"
+        "kind": "badge",
+        "text": "চশমা ছাড়া পড়া যায় না",
+        "start": 11.3,
+        "end": 13.42
       }
     ],
-    "note": "...কী যেন লেখা। চশমা ছাড়া পড়া যায় না।",
+    "note": "ক্লোজ-আপ ইনসার্ট: পুরোনো ক্যালেন্ডার ও আব্বার চশমা — চশমা ছাড়া পড়া যায় না।",
     "fromZoom": 1.0,
-    "zoom": 1.025,
+    "zoom": 1.04,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -255,8 +253,8 @@ export const SHOTS_FULL: FullShot[] = [
       }
     ],
     "note": "আব্বার চশমাটা নিয়া পড়লাম।",
-    "fromZoom": 1.025,
-    "zoom": 1.05,
+    "fromZoom": 1.0,
+    "zoom": 1.04,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -272,7 +270,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "file": "rain_ambient.wav",
         "at": 15.5,
-        "volume": 0.28
+        "volume": 0.09
       }
     ],
     "chars": [
@@ -282,7 +280,13 @@ export const SHOTS_FULL: FullShot[] = [
         "bottom": 780,
         "expr": "worried",
         "pose": "phone_ear",
-        "facing": "right"
+        "facing": "right",
+        "talkRanges": [
+          [
+            15.6,
+            18.6
+          ]
+        ]
       }
     ],
     "popups": [
@@ -311,7 +315,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "file": "paper_flip.wav",
         "at": 19.38,
-        "volume": 0.24
+        "volume": 0.12
       }
     ],
     "chars": [
@@ -319,9 +323,15 @@ export const SHOTS_FULL: FullShot[] = [
         "key": "jahid",
         "x": 325,
         "bottom": 765,
-        "expr": "normal",
+        "expr": "worried",
         "pose": "phone_ear",
-        "facing": "right"
+        "facing": "right",
+        "talkRanges": [
+          [
+            20.85,
+            22.15
+          ]
+        ]
       }
     ],
     "popups": [
@@ -350,7 +360,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "file": "bus_hum.wav",
         "at": 22.4,
-        "volume": 0.22
+        "volume": 0.08
       }
     ],
     "chars": [
@@ -360,7 +370,13 @@ export const SHOTS_FULL: FullShot[] = [
         "bottom": 780,
         "expr": "upset",
         "pose": "phone_ear",
-        "facing": "right"
+        "facing": "right",
+        "talkRanges": [
+          [
+            23.2,
+            24.2
+          ]
+        ]
       }
     ],
     "popups": [
@@ -392,14 +408,20 @@ export const SHOTS_FULL: FullShot[] = [
         "bottom": 775,
         "expr": "worried",
         "pose": "phone_ear",
-        "facing": "right"
+        "facing": "right",
+        "talkRanges": [
+          [
+            24.4,
+            25.95
+          ]
+        ]
       },
       {
         "key": "rumi",
         "x": 475,
-        "bottom": 790,
+        "bottom": 775,
         "expr": "upset",
-        "pose": "stand",
+        "pose": "head_down",
         "facing": "left"
       }
     ],
@@ -431,7 +453,7 @@ export const SHOTS_FULL: FullShot[] = [
         "x": 325,
         "bottom": 765,
         "expr": "upset",
-        "pose": "stand",
+        "pose": "head_down",
         "facing": "right"
       }
     ],
@@ -518,7 +540,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "file": "whoosh.wav",
         "at": 34.65,
-        "volume": 0.22
+        "volume": 0.11
       }
     ],
     "chars": [
@@ -528,7 +550,9 @@ export const SHOTS_FULL: FullShot[] = [
         "bottom": 775,
         "expr": "normal",
         "pose": "phone_ear",
-        "facing": "right"
+        "facing": "right",
+        "walkFromX": 315,
+        "walkToX": 350
       }
     ],
     "note": "আমার মনে পড়ল। প্রতিবার ফোন রাখার আগে আমি কইতাম...",
@@ -548,7 +572,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "jahid",
-        "x": 345,
+        "x": 350,
         "bottom": 775,
         "expr": "warm",
         "pose": "phone_ear",
@@ -565,7 +589,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "আব্বা, এই শুক্রবার আসমু।",
         "y": 155,
-        "speakerX": 345,
+        "speakerX": 350,
         "start": 38.65,
         "end": 40.75
       }
@@ -587,10 +611,12 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "jahid",
-        "x": 345,
+        "x": 350,
         "bottom": 775,
         "expr": "normal",
-        "pose": "stand",
+        "pose": "walk",
+        "walkFromX": 350,
+        "walkToX": 385,
         "facing": "right"
       }
     ],
@@ -621,7 +647,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "file": "pen_write.wav",
         "at": 44.3,
-        "volume": 0.3
+        "volume": 0.14
       }
     ],
     "chars": [
@@ -664,7 +690,7 @@ export const SHOTS_FULL: FullShot[] = [
         "x": 430,
         "bottom": 765,
         "expr": "sad",
-        "pose": "stand",
+        "pose": "head_down",
         "facing": "left",
         "wearGlasses": true
       }
@@ -692,7 +718,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "file": "paper_flip.wav",
         "at": 48.65,
-        "volume": 0.28
+        "volume": 0.13
       }
     ],
     "chars": [],
@@ -783,7 +809,7 @@ export const SHOTS_FULL: FullShot[] = [
         "x": 385,
         "bottom": 765,
         "expr": "sad",
-        "pose": "hold_calendar",
+        "pose": "wipe_eyes",
         "facing": "left",
         "wearGlasses": true,
         "shadowFace": true,
@@ -798,7 +824,7 @@ export const SHOTS_FULL: FullShot[] = [
         "end": 61.65
       }
     ],
-    "note": "১১ বছরের ১১টা পাতায় একই হিসাব।",
+    "note": "১১ বছরের ১১টা পাতায় একই হিসাব — চোখ মুছছে জাহিদ।",
     "fromZoom": 1.0,
     "zoom": 1.04,
     "fromFocusX": 360,
@@ -853,7 +879,7 @@ export const SHOTS_FULL: FullShot[] = [
         "tears": true
       }
     ],
-    "note": "আমি মাটিতে বইসা পড়লাম।",
+    "note": "আমি মাটিতে বইসা পড়লাম (ডোম-বেস sit_floor + টপটপ অশ্রু)।",
     "fromZoom": 1.0,
     "zoom": 1.017,
     "fromFocusX": 360,
@@ -884,9 +910,9 @@ export const SHOTS_FULL: FullShot[] = [
         "x": 535,
         "bottom": 765,
         "expr": "sad",
-        "pose": "walk",
+        "pose": "stand",
         "facing": "left",
-        "walkFromX": 720,
+        "walkFromX": 565,
         "walkToX": 535,
         "talkRanges": [
           [
@@ -905,7 +931,7 @@ export const SHOTS_FULL: FullShot[] = [
         "end": 69.75
       }
     ],
-    "note": "কাশেম চাচা আস্তে কইলেন, বাবা কাল সন্ধ্যায়...",
+    "note": "কাশেম চাচা পাশে এসে আস্তে কইলেন...",
     "fromZoom": 1.017,
     "zoom": 1.033,
     "fromFocusX": 360,
@@ -973,7 +999,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "file": "whoosh.wav",
         "at": 71.95,
-        "volume": 0.22
+        "volume": 0.11
       }
     ],
     "chars": [
@@ -982,7 +1008,9 @@ export const SHOTS_FULL: FullShot[] = [
         "x": 455,
         "bottom": 755,
         "expr": "happy",
-        "pose": "stand",
+        "pose": "walk",
+        "walkFromX": 490,
+        "walkToX": 455,
         "facing": "left",
         "wearGlasses": true,
         "cleanPanjabi": true,
@@ -1005,7 +1033,7 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "note": "কইলেন, জাহিদ কাল আসব। ঘরটা ঝাড়ু দিয়া রাখি।",
     "fromZoom": 1.0,
-    "zoom": 1.018,
+    "zoom": 1.017,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -1023,7 +1051,9 @@ export const SHOTS_FULL: FullShot[] = [
         "x": 515,
         "bottom": 760,
         "expr": "sad",
-        "pose": "stand",
+        "pose": "walk",
+        "walkFromX": 545,
+        "walkToX": 510,
         "facing": "left",
         "tears": true
       }
@@ -1037,8 +1067,8 @@ export const SHOTS_FULL: FullShot[] = [
       }
     ],
     "note": "ঘরের মেঝে ঝকঝক করতেছিল।",
-    "fromZoom": 1.018,
-    "zoom": 1.035,
+    "fromZoom": 1.017,
+    "zoom": 1.033,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -1053,10 +1083,10 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "jahid",
-        "x": 515,
+        "x": 510,
         "bottom": 760,
         "expr": "sad",
-        "pose": "stand",
+        "pose": "wipe_eyes",
         "facing": "left",
         "tears": true
       }
@@ -1070,8 +1100,8 @@ export const SHOTS_FULL: FullShot[] = [
       }
     ],
     "note": "আমার পুরানা বিছানায় নতুন চাদর।",
-    "fromZoom": 1.035,
-    "zoom": 1.052,
+    "fromZoom": 1.033,
+    "zoom": 1.05,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -1081,20 +1111,9 @@ export const SHOTS_FULL: FullShot[] = [
     "id": "s29",
     "start": 80.04,
     "end": 83.5,
-    "bg": "jahids_prepared_room_clean",
+    "bg": "madur_plates_glasses_closeup",
     "darkVignette": true,
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 530,
-        "bottom": 755,
-        "expr": "sad",
-        "pose": "head_down",
-        "facing": "left",
-        "shadowFace": true,
-        "tears": true
-      }
-    ],
+    "chars": [],
     "popups": [
       {
         "kind": "items",
@@ -1103,9 +1122,9 @@ export const SHOTS_FULL: FullShot[] = [
         "end": 83.5
       }
     ],
-    "note": "মাদুরে দুইটা থালা উল্টাইয়া রাখা। পাশে দুইটা গ্লাস।",
-    "fromZoom": 1.052,
-    "zoom": 1.07,
+    "note": "ক্লোজ-আপ ইনসার্ট: মাদুরে দুইটা থালা উল্টাইয়া রাখা। পাশে দুইটা গ্লাস।",
+    "fromZoom": 1.0,
+    "zoom": 1.04,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -1119,6 +1138,13 @@ export const SHOTS_FULL: FullShot[] = [
     "trunkOpen": true,
     "nightTint": true,
     "darkVignette": true,
+    "sfx": [
+      {
+        "file": "night_crickets.wav",
+        "at": 83.55,
+        "volume": 0.08
+      }
+    ],
     "chars": [
       {
         "key": "abba",
@@ -1139,7 +1165,7 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "note": "আব্বা এক রাত আগে চইলা গেলেন।",
     "fromZoom": 1.0,
-    "zoom": 1.014,
+    "zoom": 1.017,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -1158,7 +1184,7 @@ export const SHOTS_FULL: FullShot[] = [
         "x": 385,
         "bottom": 765,
         "expr": "sad",
-        "pose": "head_down",
+        "pose": "sit_floor",
         "facing": "left",
         "shadowFace": true,
         "tears": true
@@ -1173,8 +1199,8 @@ export const SHOTS_FULL: FullShot[] = [
       }
     ],
     "note": "আমি আইলাম এক রাত দেরিতে।",
-    "fromZoom": 1.014,
-    "zoom": 1.028,
+    "fromZoom": 1.017,
+    "zoom": 1.033,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -1193,15 +1219,15 @@ export const SHOTS_FULL: FullShot[] = [
         "x": 385,
         "bottom": 765,
         "expr": "sad",
-        "pose": "stand",
+        "pose": "wipe_eyes",
         "facing": "left",
         "shadowFace": true,
         "tears": true
       }
     ],
     "note": "এইবার সত্যিই আসছিলাম।",
-    "fromZoom": 1.028,
-    "zoom": 1.042,
+    "fromZoom": 1.033,
+    "zoom": 1.05,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -1210,25 +1236,77 @@ export const SHOTS_FULL: FullShot[] = [
   {
     "id": "s33",
     "start": 90.35,
-    "end": 92.65,
-    "bg": "abbas_room_calendar_wall",
-    "trunkOpen": true,
+    "end": 93.15,
+    "bg": "village_courtyard_janaza",
     "darkVignette": true,
-    "chars": [
+    "sfx": [
       {
-        "key": "jahid",
-        "x": 385,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "sit_floor",
-        "facing": "left",
-        "shadowFace": true,
-        "tears": true
+        "file": "crowd_murmur.wav",
+        "at": 90.4,
+        "volume": 0.08
       }
     ],
-    "note": "আর এই প্রথম আব্বা দেখতে পাইলেন না।",
-    "fromZoom": 1.042,
-    "zoom": 1.056,
+    "chars": [
+      {
+        "key": "villager1",
+        "x": 150,
+        "bottom": 700,
+        "scale": 0.88,
+        "expr": "sad",
+        "pose": "head_down",
+        "facing": "right"
+      },
+      {
+        "key": "villager3",
+        "x": 235,
+        "bottom": 692,
+        "scale": 0.86,
+        "expr": "sad",
+        "pose": "head_down",
+        "facing": "right"
+      },
+      {
+        "key": "jahid",
+        "x": 325,
+        "bottom": 706,
+        "scale": 0.92,
+        "expr": "sad",
+        "pose": "wipe_eyes",
+        "facing": "right",
+        "shadowFace": true,
+        "tears": true
+      },
+      {
+        "key": "kashem_chacha",
+        "x": 420,
+        "bottom": 704,
+        "scale": 0.9,
+        "expr": "sad",
+        "pose": "head_down",
+        "facing": "left"
+      },
+      {
+        "key": "villager4",
+        "x": 505,
+        "bottom": 694,
+        "scale": 0.86,
+        "expr": "sad",
+        "pose": "head_down",
+        "facing": "left"
+      },
+      {
+        "key": "villager2",
+        "x": 580,
+        "bottom": 700,
+        "scale": 0.88,
+        "expr": "sad",
+        "pose": "head_down",
+        "facing": "left"
+      }
+    ],
+    "note": "আইকনিক দৃশ্য: উঠানে সাদা কাফন ও খাটিয়ায় আব্বার জানাজা, চারপাশে জাহিদ, কাশেম চাচা ও গ্রামবাসী।",
+    "fromZoom": 1.0,
+    "zoom": 1.04,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -1236,7 +1314,7 @@ export const SHOTS_FULL: FullShot[] = [
   },
   {
     "id": "s34",
-    "start": 92.65,
+    "start": 93.15,
     "end": 95.7,
     "bg": "abbas_room_calendar_wall",
     "trunkOpen": true,
@@ -1244,8 +1322,8 @@ export const SHOTS_FULL: FullShot[] = [
     "sfx": [
       {
         "file": "footsteps.wav",
-        "at": 92.8,
-        "volume": 0.24
+        "at": 93.25,
+        "volume": 0.13
       }
     ],
     "chars": [
@@ -1263,13 +1341,13 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "kind": "items",
         "text": "১২ নাম্বার ক্যালেন্ডারটা নামাইলাম",
-        "start": 94.7,
+        "start": 94.6,
         "end": 95.7
       }
     ],
     "note": "দাফনের পর আমি আব্বার ঘর থিকা ১২ নাম্বার ক্যালেন্ডারটা...",
-    "fromZoom": 1.056,
-    "zoom": 1.07,
+    "fromZoom": 1.0,
+    "zoom": 1.04,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -1286,7 +1364,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "file": "paper_flip.wav",
         "at": 95.9,
-        "volume": 0.26
+        "volume": 0.13
       }
     ],
     "chars": [],
@@ -1313,7 +1391,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "file": "pen_write.wav",
         "at": 98.6,
-        "volume": 0.34
+        "volume": 0.15
       }
     ],
     "chars": [],
@@ -1343,12 +1421,12 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "file": "morning_birds.wav",
         "at": 101.2,
-        "volume": 0.22
+        "volume": 0.09
       },
       {
         "file": "footsteps.wav",
         "at": 101.4,
-        "volume": 0.22
+        "volume": 0.12
       }
     ],
     "chars": [
@@ -1391,7 +1469,7 @@ export const SHOTS_FULL: FullShot[] = [
         "x": 380,
         "bottom": 770,
         "expr": "sad",
-        "pose": "stand",
+        "pose": "wipe_eyes",
         "facing": "right",
         "shadowFace": true,
         "tears": true
@@ -1419,13 +1497,22 @@ export const SHOTS_FULL: FullShot[] = [
     "end": 109.1,
     "bg": "mymensingh_village_home_courtyard",
     "darkVignette": false,
+    "sfx": [
+      {
+        "file": "morning_birds.wav",
+        "at": 105.95,
+        "volume": 0.08
+      }
+    ],
     "chars": [
       {
         "key": "abba",
         "x": 360,
         "bottom": 745,
         "expr": "warm",
-        "pose": "stand",
+        "pose": "walk",
+        "walkFromX": 345,
+        "walkToX": 370,
         "wearGlasses": true
       }
     ],
@@ -1437,7 +1524,7 @@ export const SHOTS_FULL: FullShot[] = [
         "end": 109.1
       }
     ],
-    "note": "আপনার সেই মানুষটা আছে তো? সময় থাকতে তাদের সময় দিন।",
+    "note": "আপনার সেই মানুষটা আছে তো? সময় থাকতে তাদের সময় দিন (উঠানে হাঁস-মুরগি ও পাখি)।",
     "fromZoom": 1.0,
     "zoom": 1.025,
     "fromFocusX": 360,
@@ -1454,10 +1541,10 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "abba",
-        "x": 360,
+        "x": 370,
         "bottom": 745,
         "expr": "sad",
-        "pose": "stand",
+        "pose": "head_down",
         "wearGlasses": true,
         "shadowFace": true
       }

@@ -1,7 +1,7 @@
 {
   "name": "deyaler-calendar-part2",
   "version": "1.0.0",
-  "description": "SFA Golpo - Deyaler Calendar Part 2 (v6.52: 1.5s Part-1 Comment Link Intro, 62-Char Rigged SVG Continuity, Approved Part 1 + 3 New Part 2 Backgrounds, 1.00x-1.07x Gentle Camera, Smooth Dissolves, Word-Synced Popups, Script-Accurate Tears, Li Kaium Simanto Unicode, Voice 150% + BGM 5%)",
+  "description": "SFA Golpo - Deyaler Calendar Part 2 (v6.54: 1.5s Part-1 Comment Link Intro, 62-Char Rigged SVG Continuity, 12 High-Detail Backgrounds incl. Janaza/Khatiya & Close-Up Inserts, Living FlyingBirds + CourtyardPoultry + Interior Micro-Life, Non-Statue Acting, Minimal Dome-Base sit_floor, Dripping Tears, 1.00x-1.07x Gentle Camera, Balanced Soft SFX 0.06-0.22, Li Kaium Simanto Unicode, Voice 150% + BGM 5%)",
   "private": true,
   "scripts": {
     "start": "remotion studio",

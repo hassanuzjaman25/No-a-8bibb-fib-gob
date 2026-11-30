@@ -1,5 +1,3 @@
-// File: src/fullData.ts
-
 export interface TimedBubble {
   text: string;
   y: number;

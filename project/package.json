@@ -1,12 +1,12 @@
 {
-  "name": "deyaler-calendar-part2",
+  "name": "insaf-foundation-roktodan-ad",
   "version": "1.0.0",
-  "description": "SFA Golpo - Deyaler Calendar Part 2 (v6.54: 1.5s Part-1 Comment Link Intro, 62-Char Rigged SVG Continuity, 12 High-Detail Backgrounds incl. Janaza/Khatiya & Close-Up Inserts, Living FlyingBirds + CourtyardPoultry + Interior Micro-Life, Non-Statue Acting, Minimal Dome-Base sit_floor, Dripping Tears, 1.00x-1.07x Gentle Camera, Balanced Soft SFX 0.06-0.22, Li Kaium Simanto Unicode, Voice 150% + BGM 5%)",
+  "description": "Insaf Foundation Blood Donation 2D Promotional Ad (v6.55: 9 Distinct Library Characters, Real Logo Big Pop-Up & Poster, Panoramic 1120x900 7-Volunteer Hero Glide, Upright Heads, Eye-Gaze, Blooming Rose, Balanced Soft SFX, Voice 150% + BGM 5%)",
   "private": true,
   "scripts": {
     "start": "remotion studio",
-    "render": "npx remotion render src/index.ts Main out/deyaler_calendar_part2.mp4 --codec=h264 --crf=18",
-    "render-draft": "npx remotion render src/index.ts Main out/deyaler_calendar_part2_draft.mp4 --scale=0.5 --codec=h264 --crf=26"
+    "render": "npx remotion render src/index.ts Main out/insaf_foundation_roktodan_ad.mp4 --codec=h264 --crf=18",
+    "render-draft": "npx remotion render src/index.ts Main out/insaf_foundation_roktodan_ad_draft.mp4 --scale=0.5 --codec=h264 --crf=26"
   },
   "dependencies": {
     "@remotion/cli": "4.0.220",

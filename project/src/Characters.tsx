@@ -145,18 +145,15 @@ export const Character: React.FC<CharacterProps> = ({
   const legR = isWalking ? walkSwing * 20 : 0;
   const legL = isWalking ? -walkSwing * 20 : 0;
 
+  // v6.55 Upright Natural Head & Torso Posture (no constant leaning/tilting!)
   let headRot =
     char.eyesClosed || isLying
       ? 0
       : (char.tilt ?? 0) +
         (isTalking
-          ? Math.sin(frame * 0.36) * 2.6
-          : Math.sin(frame * 0.075 + hashSeed) * 1.6);
-  let torsoRot = isWalking
-    ? Math.sin(sec * Math.PI * 4.0) * 1.8
-    : char.eyesClosed || isLying
-    ? 0
-    : Math.sin(frame * 0.055 + hashSeed) * 1.0;
+          ? Math.sin(frame * 0.34) * 1.1
+          : Math.sin(frame * 0.06 + hashSeed) * 0.5);
+  let torsoRot = isWalking ? Math.sin(sec * Math.PI * 4.0) * 1.4 : 0;
   let rShoulder = isWalking ? -walkSwing * 15 : 0;
   let rElbow = isWalking ? Math.max(0, walkSwing * 13) : 0;
   let lShoulder = isWalking ? walkSwing * 15 : 0;
@@ -170,36 +167,48 @@ export const Character: React.FC<CharacterProps> = ({
       rShoulder = 100;
       rElbow = 80;
     }
-    headRot = -3;
+    headRot = (char.tilt ?? 0);
   } else if (isFloorSit) {
     rShoulder = 10;
     rElbow = -14;
     lShoulder = -10;
     lElbow = 14;
-    headRot = (char.tilt ?? 0) + 4;
+    headRot = (char.tilt ?? 0);
   } else if (pose === 'wipe_eyes') {
-    headRot = 8 + Math.sin(frame * 0.12) * 2.2;
+    headRot = (char.tilt ?? 0) + 2;
     rShoulder = 95 + Math.sin(frame * 0.22) * 5;
     rElbow = 72 + Math.cos(frame * 0.22) * 4;
     lShoulder = -8;
+  } else if (pose === 'give_object') {
+    // Realistic handoff: arm raises and extends smoothly toward receiver!
+    const reach = Math.min(1, shotProgress * 1.6);
+    rShoulder = -52 * reach;
+    rElbow = -26 * reach;
+    headRot = (char.tilt ?? 0);
+  } else if (pose === 'receive_object') {
+    // Realistic handoff: arm reaches forward to receive object smoothly!
+    const reach = Math.min(1, Math.max(0, (shotProgress - 0.18) * 1.6));
+    lShoulder = 48 * reach;
+    lElbow = 24 * reach;
+    headRot = (char.tilt ?? 0);
   } else if (pose === 'head_down') {
-    headRot = 11 + Math.sin(frame * 0.06 + hashSeed) * 1.4;
-    rShoulder = -10;
-    lShoulder = 10;
+    headRot = (char.tilt ?? 0) + 4;
+    rShoulder = -8;
+    lShoulder = 8;
   } else if (pose === 'point_wall') {
     rShoulder = 68;
     rElbow = 10;
-    headRot = -4;
+    headRot = (char.tilt ?? 0);
   } else if (pose === 'whisper') {
     rShoulder = -32;
     rElbow = -48;
-    headRot = -4;
+    headRot = (char.tilt ?? 0);
   } else if (pose === 'hold_calendar') {
     rShoulder = -42;
     rElbow = -58;
     lShoulder = 42;
     lElbow = 58;
-    headRot = 5;
+    headRot = (char.tilt ?? 0);
   } else if (isTalking) {
     rShoulder = -16 + Math.sin(frame * 0.24) * 7;
     rElbow = -28 + Math.cos(frame * 0.24) * 5;
@@ -258,18 +267,21 @@ export const Character: React.FC<CharacterProps> = ({
       s = setGroupDisplay(s, 'piri-stool', showPiri);
     }
 
-    if (char.key === 'kashem_chacha') {
+    if (libName === 'krishok') {
       s = setGroupDisplay(s, 'acc-mathal', false);
+      s = setGroupDisplay(s, 'acc-gamcha', false);
     }
-    if (char.key === 'jahid') {
-      s = setGroupDisplay(s, 'acc-glasses', Boolean(char.wearGlasses));
+    if (libName === 'ratan') {
+      s = setGroupDisplay(s, 'acc-earPen', false);
+      s = setGroupDisplay(s, 'acc-gamcha', false);
     }
-    if (char.key === 'abba') {
+    if (libName === 'baba') {
+      s = setGroupDisplay(s, 'acc-gamcha', false);
       s = setGroupDisplay(s, 'acc-glasses', Boolean(char.wearGlasses));
       s = setGroupDisplay(s, 'acc-tupi', Boolean(char.wearTupi));
-      if (char.cleanPanjabi) {
-        s = setGroupDisplay(s, 'acc-gamcha', false);
-      }
+    }
+    if (libName === 'shihab22') {
+      s = setGroupDisplay(s, 'acc-glasses', Boolean(char.wearGlasses));
     }
 
     // Use dedicated foreground smartphone prop rendered in hand beside ear (never obscured by hand/hair)
@@ -334,6 +346,12 @@ export const Character: React.FC<CharacterProps> = ({
     s = setGroupDisplay(s, 'eye-normal-l', !showSurprisedEyes);
     s = setGroupDisplay(s, 'eye-normal-r', !showSurprisedEyes);
 
+    if (typeof char.lookX === 'number' && char.lookX !== 0) {
+      const lx = facing === 'left' ? -char.lookX : char.lookX;
+      s = setGroupTransform(s, 'pupil-left-wrap', `translate(${lx.toFixed(1)}, 0)`);
+      s = setGroupTransform(s, 'pupil-right-wrap', `translate(${lx.toFixed(1)}, 0)`);
+    }
+
     if (isBlinking) {
       s = setGroupTransform(s, 'eyelid-left', 'translate(0, 14)');
       s = setGroupTransform(s, 'eyelid-right', 'translate(0, 14)');
@@ -360,7 +378,7 @@ export const Character: React.FC<CharacterProps> = ({
     rec, instanceId, char.key, char.wearGlasses, char.wearTupi, char.cleanPanjabi,
     frame, hashSeed, isFloorSit, floorStyle, isSitting, isSareeSitting, isLying, isPhone, isTalking, showPiri, breathY, torsoRot, headRot,
     rShoulder, rElbow, lShoulder, lElbow, legR, legL, expr,
-    char.blush, char.shadowFace, char.tears, isBlinking, talkMouth,
+    char.blush, char.shadowFace, char.tears, char.lookX, facing, isBlinking, talkMouth,
   ]);
 
   const baseScale = 0.72 * (char.scale ?? 1.0);

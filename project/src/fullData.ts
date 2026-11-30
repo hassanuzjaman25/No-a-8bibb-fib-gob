@@ -477,26 +477,74 @@ export const SHOTS_FULL: FullShot[] = [
     }
   },
   {
-    "id": "s09",
+    "id": "s09a",
     "start": 26.58,
-    "end": 30.5,
-    "bg": "ad_hospital_corridor_poster",
+    "end": 28.6,
+    "bg": "ad_busy_crowd_street",
     "darkVignette": true,
+    "sfx": [
+      {
+        "file": "footsteps.wav",
+        "at": 26.65,
+        "volume": 0.13
+      }
+    ],
     "chars": [
       {
+        "key": "extra_crowd4",
+        "x": 120,
+        "bottom": 745,
+        "scale": 0.88,
+        "expr": "normal",
+        "pose": "stand",
+        "facing": "right",
+        "lookX": 3.0
+      },
+      {
         "key": "caller",
-        "x": 325,
-        "bottom": 765,
+        "x": 270,
+        "bottom": 768,
+        "scale": 0.98,
         "expr": "sad",
-        "pose": "phone_ear",
+        "pose": "walk",
+        "walkFromX": 145,
+        "walkToX": 290,
         "facing": "right",
         "tears": true,
         "talkRanges": [
           [
             26.6,
-            30.4
+            28.55
           ]
         ]
+      },
+      {
+        "key": "extra_passer1",
+        "x": 420,
+        "bottom": 755,
+        "scale": 0.92,
+        "expr": "normal",
+        "pose": "stand",
+        "facing": "left",
+        "lookX": -3.0
+      },
+      {
+        "key": "extra_passer2",
+        "x": 525,
+        "bottom": 760,
+        "scale": 0.94,
+        "expr": "normal",
+        "pose": "stand",
+        "facing": "left"
+      },
+      {
+        "key": "extra_crowd5",
+        "x": 625,
+        "bottom": 752,
+        "scale": 0.9,
+        "expr": "normal",
+        "pose": "stand",
+        "facing": "left"
       }
     ],
     "popups": [
@@ -504,16 +552,108 @@ export const SHOTS_FULL: FullShot[] = [
         "kind": "items",
         "text": "হাজারো মানুষের কাছে ছুটে গেছি...",
         "start": 26.75,
-        "end": 30.45
+        "end": 28.55
       }
     ],
     "fromZoom": 1.0,
-    "zoom": 1.08,
+    "zoom": 1.06,
     "fromFocusX": 360,
-    "focusX": 370,
+    "focusX": 360,
     "fromFocusY": 475,
-    "focusY": 465,
-    "note": "হাজারো মানুষের কাছে ছুটে গেছি, কারো সাহায্য পাইনি"
+    "focusY": 485,
+    "note": "ব্যস্ত রাস্তায়/হসপিটালের সামনে হাজারো মানুষের কাছে ছুটে গিয়ে সাহায্যের আকুতি!"
+  },
+  {
+    "id": "s09b",
+    "start": 28.6,
+    "end": 30.5,
+    "bg": "ad_busy_crowd_street",
+    "darkVignette": true,
+    "sfx": [
+      {
+        "file": "footsteps.wav",
+        "at": 28.68,
+        "volume": 0.11
+      }
+    ],
+    "chars": [
+      {
+        "key": "extra_crowd4",
+        "x": 120,
+        "bottom": 745,
+        "scale": 0.88,
+        "expr": "normal",
+        "pose": "walk",
+        "walkFromX": 120,
+        "walkToX": -60,
+        "facing": "left"
+      },
+      {
+        "key": "caller",
+        "x": 290,
+        "bottom": 768,
+        "scale": 0.98,
+        "expr": "sad",
+        "pose": "head_down",
+        "facing": "right",
+        "tears": true,
+        "shadowFace": true,
+        "talkRanges": [
+          [
+            28.6,
+            30.4
+          ]
+        ]
+      },
+      {
+        "key": "extra_passer1",
+        "x": 420,
+        "bottom": 755,
+        "scale": 0.92,
+        "expr": "normal",
+        "pose": "walk",
+        "walkFromX": 420,
+        "walkToX": 585,
+        "facing": "right"
+      },
+      {
+        "key": "extra_passer2",
+        "x": 525,
+        "bottom": 760,
+        "scale": 0.94,
+        "expr": "normal",
+        "pose": "walk",
+        "walkFromX": 525,
+        "walkToX": 710,
+        "facing": "right"
+      },
+      {
+        "key": "extra_crowd5",
+        "x": 625,
+        "bottom": 752,
+        "scale": 0.9,
+        "expr": "normal",
+        "pose": "walk",
+        "walkFromX": 625,
+        "walkToX": 820,
+        "facing": "right"
+      }
+    ],
+    "popups": [
+      {
+        "kind": "clock",
+        "text": "কিন্তু কারো সাহায্য পাইনি...",
+        "start": 28.75,
+        "end": 30.45
+      }
+    ],
+    "fromZoom": 1.06,
+    "zoom": 1.16,
+    "fromFocusX": 360,
+    "focusX": 325,
+    "fromFocusY": 485,
+    "focusY": 500,
+    "note": "কেউ সাহায্য না করে চলে যাচ্ছে, অসহায় মানুষটি ভেঙে পড়ছেন..."
   },
   {
     "id": "s10",
@@ -1026,7 +1166,7 @@ export const SHOTS_FULL: FullShot[] = [
     "focusX": 360,
     "fromFocusY": 450,
     "focusY": 445,
-    "note": "সোনালি আলোয় রূপক দৃশ্য শুরু"
+    "note": "ছোট শুকনো চারাগাছ ধীরে ধীরে বেড়ে উঠছে (রক্তদান শুধু রক্ত দেওয়া নয়)"
   },
   {
     "id": "s18",
@@ -1050,7 +1190,7 @@ export const SHOTS_FULL: FullShot[] = [
     "focusX": 360,
     "fromFocusY": 445,
     "focusY": 420,
-    "note": "তাজা লাল গোলাপ ফুটে ওঠার রূপক অ্যানিমেশন"
+    "note": "চারাগাছটি বড় হয়ে তাজা লাল গোলাপ ফুটে উঠছে!"
   },
   {
     "id": "s19",

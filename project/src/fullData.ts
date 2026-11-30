@@ -397,7 +397,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "key": "rumi",
         "x": 475,
-        "bottom": 790, // FIX: Rumi grounded correctly
+        "bottom": 775,
         "expr": "upset",
         "pose": "stand",
         "facing": "left"
@@ -853,7 +853,7 @@ export const SHOTS_FULL: FullShot[] = [
         "tears": true
       }
     ],
-    "note": "আমি মাটিতে বইসা পড়লাম। (Note: If this renders as standing, please clear remotion cache)",
+    "note": "আমি মাটিতে বইসা পড়লাম।",
     "fromZoom": 1.0,
     "zoom": 1.017,
     "fromFocusX": 360,
@@ -886,8 +886,6 @@ export const SHOTS_FULL: FullShot[] = [
         "expr": "sad",
         "pose": "stand",
         "facing": "left",
-        "walkFromX": 720, // FIX: Make Kashem Chacha walk in from outside the frame
-        "walkToX": 535,
         "talkRanges": [
           [
             68.46,

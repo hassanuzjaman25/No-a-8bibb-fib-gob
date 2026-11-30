@@ -59,6 +59,28 @@ function setGroupTransform(svg: string, id: string, transform: string): string {
   });
 }
 
+function setGroupOpacity(svg: string, id: string, opacity: number): string {
+  const re = new RegExp(`(<(?:g|path|ellipse|circle)[^>]*\\bid="${id}"[^>]*?)>`, 'g');
+  return svg.replace(re, (_full, head) => {
+    if (/opacity="[^"]*"/.test(head)) {
+      return `${head.replace(/opacity="[^"]*"/, `opacity="${opacity.toFixed(2)}"`)}>`;
+    }
+    return `${head} opacity="${opacity.toFixed(2)}">`;
+  });
+}
+
+const FLOOR_GARMENT_STYLE: Record<string, { lap: string; fold: string; skin: string; shirtBottomY: number }> = {
+  shihab22: { lap: '#3B4048', fold: '#545b66', skin: '#EED2B5', shirtBottomY: 302 },
+  baba:     { lap: '#5B735E', fold: '#7c9680', skin: '#D8AD82', shirtBottomY: 326 },
+  krishok:  { lap: '#5D7559', fold: '#7d9679', skin: '#CE9B6E', shirtBottomY: 314 },
+  bou:      { lap: '#7E5A9E', fold: '#9e7ab8', skin: '#F3D4B8', shirtBottomY: 310 },
+  ma:       { lap: '#96545E', fold: '#b5727d', skin: '#E5C29D', shirtBottomY: 310 },
+  hasina:   { lap: '#a85644', fold: '#c47462', skin: '#e4be96', shirtBottomY: 310 },
+  ratan:    { lap: '#536e7a', fold: '#748f9c', skin: '#d6a77c', shirtBottomY: 316 },
+  tanvir:   { lap: '#3b424a', fold: '#58616b', skin: '#f0d3b5', shirtBottomY: 322 },
+  rafi:     { lap: '#6E5440', fold: '#8c705b', skin: '#e4be96', shirtBottomY: 316 },
+};
+
 function scopeSvgIds(svg: string, prefix: string): string {
   let out = svg.replace(/\bid="([^"]+)"/g, `id="${prefix}$1"`);
   out = out.replace(/url\(#([^)]+)\)/g, `url(#${prefix}$1)`);
@@ -86,12 +108,13 @@ export const Character: React.FC<CharacterProps> = ({
     isActivelyMoving = shotProgress > 0 && shotProgress < 0.99;
   }
   const isWalking = isActivelyMoving || pose === 'walk';
+  const isFloorSit = pose === 'sit_floor';
   const isSitting =
     pose === 'sit' ||
     pose === 'sit_bench' ||
     pose === 'sit_bus' ||
     pose === 'sit_bus_phone' ||
-    pose === 'sit_floor';
+    isFloorSit;
   const isLying = pose === 'bed_lie';
   const isPhone = pose === 'phone_ear' || pose === 'sit_bus_phone';
   const showPiri = pose === 'sit' && rec.hasPiri;
@@ -142,14 +165,19 @@ export const Character: React.FC<CharacterProps> = ({
       rElbow = 80;
     }
     headRot = -3;
+  } else if (isFloorSit) {
+    rShoulder = 10;
+    rElbow = -14;
+    lShoulder = -10;
+    lElbow = 14;
+    headRot = (char.tilt ?? 0) + 4;
   } else if (pose === 'head_down') {
     headRot = 10;
     rShoulder = -8;
     lShoulder = 8;
   } else if (pose === 'point_wall') {
-    // FIX: Using front arm (Left Arm) instead of back arm to point at the wall
-    lShoulder = -75;
-    lElbow = -15;
+    rShoulder = 68;
+    rElbow = 10;
     headRot = -4;
   } else if (pose === 'whisper') {
     rShoulder = -32;
@@ -167,7 +195,11 @@ export const Character: React.FC<CharacterProps> = ({
   }
 
   const isSareeSitting = isSitting && (libName === 'ma' || libName === 'bou' || libName === 'hasina');
-  const effectiveGroundY = isSitting
+  const floorStyle = FLOOR_GARMENT_STYLE[libName] ?? FLOOR_GARMENT_STYLE['shihab22'];
+  const floorBaseY = floorStyle.shirtBottomY + 52;
+  const effectiveGroundY = isFloorSit
+    ? floorBaseY
+    : isSitting
     ? isSareeSitting
       ? 426
       : rec.groundY - 45
@@ -178,7 +210,30 @@ export const Character: React.FC<CharacterProps> = ({
     const p = rec.pivots;
 
     s = setGroupDisplay(s, 'standing-legs', !isSitting && !isLying);
-    s = setGroupDisplay(s, 'seated-legs', isSitting && !isLying);
+    s = setGroupDisplay(s, 'seated-legs', isSitting && !isFloorSit && !isLying);
+    if (isFloorSit) {
+      // Remove standing lower-garment box inside outfit-garment so the wide dome lap sits seamlessly under the shirt/panjabi
+      s = s.replace(/<path d="M 183 298 L 237 298[^"]*"[^>]*><\/path>/, '');
+      s = s.replace(/<path d="M 172 312 L 228 312[^"]*"[^>]*\/>/, '');
+      s = s.replace(/<path d="M 182 310 L 238 310[^"]*"[^>]*\/>/, '');
+      const cx = rec.cx;
+      const topY = floorStyle.shirtBottomY - 6;
+      const domeY = topY + 46;
+      const domeSvg =
+        `<g id="sit-floor-dome">` +
+        `<ellipse cx="${cx}" cy="${domeY + 8}" rx="88" ry="11" fill="#3a2f24" opacity="0.24" />` +
+        `<path d="M ${cx - 82} ${domeY} C ${cx - 82} ${topY + 14}, ${cx - 48} ${topY}, ${cx} ${topY} C ${cx + 48} ${topY}, ${cx + 82} ${topY + 14}, ${cx + 82} ${domeY} Q ${cx} ${domeY + 10} ${cx - 82} ${domeY} Z" fill="${floorStyle.lap}" stroke="#3A2416" stroke-width="3.4" stroke-linejoin="round" />` +
+        `<path d="M ${cx - 54} ${topY + 16} Q ${cx} ${topY + 8} ${cx + 54} ${topY + 16}" fill="none" stroke="${floorStyle.fold}" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />` +
+        `</g>`;
+      const feetSvg =
+        `<g id="sit-floor-feet">` +
+        `<path d="M ${cx - 72} ${domeY - 9} L ${cx + 12} ${domeY + 6} Q ${cx + 19} ${domeY + 8} ${cx + 16} ${domeY + 12} Q ${cx + 12} ${domeY + 15} ${cx + 4} ${domeY + 13} L ${cx - 74} ${domeY - 1} Q ${cx - 78} ${domeY - 5} ${cx - 72} ${domeY - 9} Z" fill="${floorStyle.skin}" stroke="#3A2416" stroke-width="2.9" stroke-linejoin="round" />` +
+        `<path d="M ${cx + 72} ${domeY - 9} L ${cx - 12} ${domeY + 6} Q ${cx - 19} ${domeY + 8} ${cx - 16} ${domeY + 12} Q ${cx - 12} ${domeY + 15} ${cx - 4} ${domeY + 13} L ${cx + 74} ${domeY - 1} Q ${cx + 78} ${domeY - 5} ${cx + 72} ${domeY - 9} Z" fill="${floorStyle.skin}" stroke="#3A2416" stroke-width="2.9" stroke-linejoin="round" />` +
+        `</g>`;
+      s = s.replace('<g id="torso-group"', domeSvg + '<g id="torso-group"');
+      s = s.replace('<g id="body-group"', domeSvg + '<g id="body-group"');
+      s = s + feetSvg;
+    }
     if (isLying) {
       s = setGroupDisplay(s, 'outfit-garment', false);
       s = setGroupDisplay(s, 'arm-left', false);
@@ -240,6 +295,20 @@ export const Character: React.FC<CharacterProps> = ({
     s = setGroupDisplay(s, 'sad-water-left', showTears);
     s = setGroupDisplay(s, 'sad-water-right', showTears);
     s = setGroupDisplay(s, 'tears-group', showTears);
+    if (showTears) {
+      // Smooth continuous dripping tears down the cheeks (left & right staggered naturally!)
+      const dropCycle = 34;
+      const pL = ((frame + hashSeed * 3) % dropCycle) / dropCycle;
+      const pR = ((frame + hashSeed * 3 + 17) % dropCycle) / dropCycle;
+      const dropYL = pL * pL * 38;
+      const dropYR = pR * pR * 38;
+      const opL = pL < 0.14 ? pL / 0.14 : pL > 0.78 ? (1 - pL) / 0.22 : 1.0;
+      const opR = pR < 0.14 ? pR / 0.14 : pR > 0.78 ? (1 - pR) / 0.22 : 1.0;
+      s = setGroupTransform(s, 'tear-left', `translate(0, ${dropYL.toFixed(1)})`);
+      s = setGroupTransform(s, 'tear-right', `translate(0, ${dropYR.toFixed(1)})`);
+      s = setGroupOpacity(s, 'tear-left', opL);
+      s = setGroupOpacity(s, 'tear-right', opR);
+    }
 
     s = setGroupDisplay(s, 'angry-red-overlay', expr === 'angry');
     s = setGroupDisplay(s, 'angry-frown-lines', expr === 'angry');
@@ -278,7 +347,7 @@ export const Character: React.FC<CharacterProps> = ({
     return scopeSvgIds(s, `${instanceId}_`);
   }, [
     rec, instanceId, char.key, char.wearGlasses, char.wearTupi, char.cleanPanjabi,
-    isSitting, isSareeSitting, isLying, isPhone, isTalking, showPiri, breathY, torsoRot, headRot,
+    frame, hashSeed, isFloorSit, floorStyle, isSitting, isSareeSitting, isLying, isPhone, isTalking, showPiri, breathY, torsoRot, headRot,
     rShoulder, rElbow, lShoulder, lElbow, legR, legL, expr,
     char.blush, char.shadowFace, char.tears, isBlinking, talkMouth,
   ]);
@@ -287,9 +356,13 @@ export const Character: React.FC<CharacterProps> = ({
   const flipX = facing === 'left' ? -1 : 1;
 
   if (isLying) {
+    // Dedicated gravity-accurate lying pose: Baba's peaceful head rests deeply INTO the pillow (y=516),
+    // with a soft cotton chador draped flat along the mattress (y=510..548) and relaxed foot contour.
     return (
       <g>
+        {/* Soft pillow indentation shadow under head */}
         <ellipse cx="116" cy="522" rx="34" ry="10" fill="#8c7758" opacity="0.45" />
+        {/* Baba's peaceful sleeping head nestled into the pillow */}
         <g
           transform={`translate(116, 516) rotate(-84) scale(${(baseScale * 0.66).toFixed(4)}, ${(
             baseScale * 0.66
@@ -297,7 +370,9 @@ export const Character: React.FC<CharacterProps> = ({
         >
           <g dangerouslySetInnerHTML={{ __html: animatedInner }} />
         </g>
+        {/* Panjabi collar tucked neatly beneath chador */}
         <rect x="148" y="512" width="22" height="28" rx="7" fill="#e8e2d0" stroke="#3A261B" strokeWidth="2.2" />
+        {/* Draped cream cotton chador lying flat & grounded on the mattress */}
         <path
           d="M 162 512 C 218 498, 298 504, 366 512 C 392 515, 412 522, 418 538 L 418 548 L 158 548 Z"
           fill="#f2ead9"
@@ -305,6 +380,7 @@ export const Character: React.FC<CharacterProps> = ({
           strokeWidth="2.8"
           strokeLinejoin="round"
         />
+        {/* Natural soft cloth folds along mattress */}
         <path d="M 182 526 Q 278 518 398 532" fill="none" stroke="#c9b89c" strokeWidth="2.2" strokeLinecap="round" />
         <path d="M 208 538 Q 302 532 390 540" fill="none" stroke="#c9b89c" strokeWidth="1.8" strokeLinecap="round" />
       </g>
@@ -317,7 +393,7 @@ export const Character: React.FC<CharacterProps> = ({
         flipX * baseScale
       ).toFixed(4)}, ${baseScale.toFixed(4)}) translate(${-rec.cx}, ${-effectiveGroundY})`}
     >
-      {pose !== 'sit_bus' && pose !== 'sit_bus_phone' && (
+      {pose !== 'sit_bus' && pose !== 'sit_bus_phone' && !isFloorSit && (
         <ellipse
           cx={rec.cx}
           cy={effectiveGroundY}
@@ -330,15 +406,18 @@ export const Character: React.FC<CharacterProps> = ({
 
       <g dangerouslySetInnerHTML={{ __html: animatedInner }} />
 
+      {/* Foreground Smartphone Prop held cleanly beside ear in right hand */}
       {isPhone && (
         <g transform={libName === 'baba' ? 'translate(139, 162) rotate(-14)' : 'translate(141, 162) rotate(-14)'}>
           <rect x="-10" y="-19" width="20" height="38" rx="4.5" fill="#1e252d" stroke="#12161a" strokeWidth="2.8" />
           <rect x="-7" y="-14" width="14" height="26" rx="2" fill="#89c4eb" />
           <line x1="-4" y1="-10" x2="3" y2="-10" stroke="#ffffff" strokeWidth="2" opacity="0.8" strokeLinecap="round" />
+          {/* Hand fingers gripping the side of the phone */}
           <circle cx="7" cy="4" r="7.5" fill={libName === 'baba' ? '#D8AD82' : '#EED2B5'} stroke="#3A2416" strokeWidth="2.6" />
         </g>
       )}
 
+      {/* Folded Vintage Calendar Prop held cleanly at chest height between Jahid's two bent hands */}
       {pose === 'hold_calendar' && (
         <g transform="translate(210, 268)">
           <rect x="-30" y="-24" width="60" height="48" rx="4" fill="#faf3e0" stroke="#4a3623" strokeWidth="2.8" />
@@ -347,6 +426,7 @@ export const Character: React.FC<CharacterProps> = ({
           <line x1="-22" y1="12" x2="22" y2="12" stroke="#b8a586" strokeWidth="1.6" />
           <circle cx="-11" cy="2" r="5.5" fill="none" stroke="#c92a2a" strokeWidth="2.6" />
           <circle cx="11" cy="11" r="5.5" fill="none" stroke="#c92a2a" strokeWidth="2.6" />
+          {/* Left & Right gripping hands wrapping calendar edges */}
           <circle cx="-28" cy="4" r="7.8" fill="#EED2B5" stroke="#3A2416" strokeWidth="2.8" />
           <circle cx="28" cy="4" r="7.8" fill="#EED2B5" stroke="#3A2416" strokeWidth="2.8" />
         </g>

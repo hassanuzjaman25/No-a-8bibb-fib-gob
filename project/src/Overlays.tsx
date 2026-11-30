@@ -237,6 +237,92 @@ export const EndCtaCard: React.FC<{
   );
 };
 
+
+export const IntroLinkCard: React.FC<{
+  title: string;
+  subtitle: string;
+  localFrame: number;
+}> = ({ title, subtitle, localFrame }) => {
+  const sc = spring({ frame: localFrame, fps: 30, config: { damping: 15, stiffness: 180 } });
+  const fadeOut = interpolate(localFrame, [36, 45], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const cx = 360;
+  const cy = 445;
+  const cardW = 600;
+  const cardH = 210;
+
+  return (
+    <g opacity={fadeOut}>
+      <rect width="720" height="900" fill="#18110b" opacity="0.72" />
+      <g transform={`translate(${cx}, ${cy}) scale(${sc}) translate(${-cx}, ${-cy})`}>
+        <rect
+          x={cx - cardW / 2 - 5}
+          y={cy - cardH / 2 - 5}
+          width={cardW + 10}
+          height={cardH + 10}
+          rx={28}
+          fill="none"
+          stroke="#d9a648"
+          strokeWidth="3"
+          opacity="0.55"
+        />
+        <rect
+          x={cx - cardW / 2}
+          y={cy - cardH / 2}
+          width={cardW}
+          height={cardH}
+          rx={24}
+          fill="#faf2de"
+          stroke="#705435"
+          strokeWidth="4"
+        />
+        <rect
+          x={cx - 125}
+          y={cy - cardH / 2 - 20}
+          width={250}
+          height={40}
+          rx={20}
+          fill="#8f3b2e"
+          stroke="#faf2de"
+          strokeWidth="3"
+        />
+        <text
+          x={cx}
+          y={cy - cardH / 2 + 8}
+          textAnchor="middle"
+          fill="#fff7e6"
+          fontSize="22"
+          fontWeight="800"
+          fontFamily="'Li Kaium Simanto Unicode', sans-serif"
+        >
+          {title}
+        </text>
+        <text
+          x={cx}
+          y={cy + 16}
+          textAnchor="middle"
+          fill="#2b1e14"
+          fontSize="33"
+          fontWeight="800"
+          fontFamily="'Li Kaium Simanto Unicode', sans-serif"
+        >
+          {subtitle}
+        </text>
+        <text
+          x={cx}
+          y={cy + 62}
+          textAnchor="middle"
+          fill="#8f3b2e"
+          fontSize="24"
+          fontWeight="700"
+          fontFamily="'Li Kaium Simanto Unicode', sans-serif"
+        >
+          নিচে কমেন্ট বক্সে দেখুন
+        </text>
+      </g>
+    </g>
+  );
+};
+
 export const Watermark: React.FC<{ frame: number; totalFrames: number }> = ({ frame, totalFrames }) => {
   const driftX = interpolate(frame, [0, totalFrames], [56, 596], { extrapolateRight: 'clamp' });
   const driftY = interpolate(frame, [0, totalFrames], [44, 58], { extrapolateRight: 'clamp' });

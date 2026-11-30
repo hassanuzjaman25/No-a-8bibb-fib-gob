@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoCon
 import { SHOTS_FULL } from './fullData';
 import { Background } from './Backgrounds';
 import { Character } from './Characters';
-import { EndCtaCard, PopupCard, SpeechBubble, Watermark } from './Overlays';
+import { EndCtaCard, IntroLinkCard, PopupCard, SpeechBubble, Watermark } from './Overlays';
 
 export const FullVideo: React.FC = () => {
   const frame = useCurrentFrame();
@@ -68,6 +68,9 @@ export const FullVideo: React.FC = () => {
     const events: { file: string; from: number; volume: number }[] = [];
     let lastBubbleText = '';
     for (const sh of SHOTS_FULL) {
+      if (sh.introCard) {
+        events.push({ file: 'pop.wav', from: Math.round(sh.start * fps), volume: 0.45 });
+      }
       if (sh.bubbles) {
         for (const b of sh.bubbles) {
           if (b.text !== lastBubbleText) {
@@ -84,7 +87,7 @@ export const FullVideo: React.FC = () => {
         }
       }
       if (sh.ctaLines && sh.ctaLines.length > 0) {
-        events.push({ file: 'pop.wav', from: Math.round(sh.start * fps), volume: 0.5 });
+        events.push({ file: 'pop.wav', from: Math.round(sh.start * fps), volume: 0.48 });
       }
       if (sh.sfx) {
         for (const fx of sh.sfx) {
@@ -111,7 +114,10 @@ export const FullVideo: React.FC = () => {
         `}
       </style>
 
-      <Audio src={staticFile('voice.mp3')} volume={1.5} />
+      {/* Voiceover starts cleanly after the 1.5s Part-1 Comment Link intro card (frame 45) */}
+      <Sequence from={45}>
+        <Audio src={staticFile('voice.mp3')} volume={1.5} />
+      </Sequence>
       <Audio src={staticFile('bgm.mp3')} volume={0.05} endAt={durationInFrames} loop />
 
       {allSfxEvents.map((ev, i) => (
@@ -140,7 +146,9 @@ export const FullVideo: React.FC = () => {
             sec={sec}
             shotProgress={shotProgress}
             trunkOpen={Boolean(shot.trunkOpen)}
-            calendarNoteVisible={Boolean(shot.calendarNoteVisible)}
+            calendarHeader={shot.calendarHeader}
+            calendarNoteLines={shot.calendarNoteLines}
+            calendarNoteColor={shot.calendarNoteColor}
             nightTint={Boolean(shot.nightTint)}
             dawnTint={Boolean(shot.dawnTint)}
           />
@@ -158,6 +166,14 @@ export const FullVideo: React.FC = () => {
               </g>
             ))}
         </g>
+
+        {shot.introCard && (
+          <IntroLinkCard
+            title={shot.introCard.title}
+            subtitle={shot.introCard.subtitle}
+            localFrame={localFrame}
+          />
+        )}
 
         {activeBubble && (
           <SpeechBubble

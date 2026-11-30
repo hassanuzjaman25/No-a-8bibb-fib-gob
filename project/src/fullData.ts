@@ -397,7 +397,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "key": "rumi",
         "x": 475,
-        "bottom": 775,
+        "bottom": 790,
         "expr": "upset",
         "pose": "stand",
         "facing": "left"
@@ -884,8 +884,10 @@ export const SHOTS_FULL: FullShot[] = [
         "x": 535,
         "bottom": 765,
         "expr": "sad",
-        "pose": "stand",
+        "pose": "walk",
         "facing": "left",
+        "walkFromX": 720,
+        "walkToX": 535,
         "talkRanges": [
           [
             68.46,

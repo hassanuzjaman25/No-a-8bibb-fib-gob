@@ -188,6 +188,59 @@ export const BrandOutroCard: React.FC<{
   );
 };
 
+
+/** SIDE 2D BLOOD BAG POP-UP when "এক ব্যাগ রক্ত" is spoken (positioned cleanly on left side!) */
+export const BloodBagSidePopup: React.FC<{
+  label: string;
+  side?: 'left' | 'right';
+  localFrame: number;
+}> = ({ label, side = 'left', localFrame }) => {
+  const sp = spring({ frame: localFrame, fps: 30, config: { damping: 14, stiffness: 240 } });
+  const sc = 0.65 + 0.35 * sp;
+  const cx = side === 'left' ? 142 : 578;
+  const cy = 445;
+  const pulse = 1 + 0.05 * Math.sin(localFrame * 0.25);
+
+  return (
+    <g transform={`translate(${cx}, ${cy}) scale(${sc}) translate(${-cx}, ${-cy})`}>
+      {/* Drop shadow */}
+      <rect x={cx - 94} y={cy - 122} width="196" height="252" rx="26" fill="#1a0e0e" opacity="0.34" />
+      {/* Cream card base with crimson border */}
+      <rect x={cx - 98} y={cy - 126} width="196" height="252" rx="26" fill="#fffaf2" stroke="#b8252a" strokeWidth="4.5" />
+      {/* Hanging loop & top seal */}
+      <circle cx={cx} cy={cy - 98} r="10" fill="none" stroke="#59666b" strokeWidth="3.5" />
+      <rect x={cx - 46} y={cy - 86} width="92" height="126" rx="16" fill="#fff0f0" stroke="#3d2424" strokeWidth="3.8" />
+      {/* Crimson blood fill */}
+      <rect x={cx - 40} y={cy - 52} width="80" height="86" rx="10" fill="#c9242b" />
+      {/* Glossy highlight on bag */}
+      <line x1={cx - 28} y1={cy - 40} x2={cx - 28} y2={cy + 20} stroke="#ff999e" strokeWidth="5" strokeLinecap="round" opacity="0.6" />
+      {/* Pulsing white heart inside blood bag */}
+      <g transform={`translate(${cx}, ${cy - 8}) scale(${pulse.toFixed(3)}) translate(${-cx}, ${-(cy - 8)})`}>
+        <path
+          d={`M ${cx} ${cy + 10} C ${cx - 20} ${cy - 4}, ${cx - 22} ${cy - 20}, ${cx - 10} ${cy - 24} C ${cx - 4} ${cy - 26}, ${cx} ${cy - 18}, ${cx} ${cy - 15} C ${cx} ${cy - 18}, ${cx + 4} ${cy - 26}, ${cx + 10} ${cy - 24} C ${cx + 22} ${cy - 20}, ${cx + 20} ${cy - 4}, ${cx} ${cy + 10} Z`}
+          fill="#ffffff"
+        />
+      </g>
+      {/* Bottom blood bag ports */}
+      <rect x={cx - 20} y={cy + 40} width="10" height="16" rx="3" fill="#b8252a" stroke="#3d2424" strokeWidth="2.2" />
+      <rect x={cx + 10} y={cy + 40} width="10" height="16" rx="3" fill="#b8252a" stroke="#3d2424" strokeWidth="2.2" />
+      {/* Bold Bangla Label Pill */}
+      <rect x={cx - 84} y={cy + 66} width="168" height="44" rx="22" fill="#b8252a" stroke="#f5d27a" strokeWidth="3" />
+      <text
+        x={cx}
+        y={cy + 96}
+        textAnchor="middle"
+        fill="#fffaf2"
+        fontSize="24"
+        fontWeight="800"
+        fontFamily="'Li Kaium Simanto Unicode', sans-serif"
+      >
+        {label}
+      </text>
+    </g>
+  );
+};
+
 export const Watermark: React.FC<{ frame: number; totalFrames: number }> = ({ frame, totalFrames }) => {
   const driftX = interpolate(frame, [0, totalFrames], [56, 570], { extrapolateRight: 'clamp' });
   const driftY = interpolate(frame, [0, totalFrames], [44, 58], { extrapolateRight: 'clamp' });

@@ -50,6 +50,13 @@ export interface CharPlacement {
   lookX?: number;
 }
 
+export interface BloodBagPopupSpec {
+  label: string;
+  side?: 'left' | 'right';
+  start: number;
+  end: number;
+}
+
 export interface FullShot {
   id: string;
   start: number;
@@ -59,6 +66,8 @@ export interface FullShot {
   bubbles?: TimedBubble[];
   popups?: PopupSpec[];
   logoPopup?: LogoPopupSpec;
+  bloodBagPopup?: BloodBagPopupSpec;
+  donating?: boolean;
   ctaLines?: string[];
   sfx?: SfxCue[];
   darkVignette?: boolean;
@@ -76,49 +85,73 @@ export const SHOTS_FULL: FullShot[] = [
     "id": "s01",
     "start": 0.0,
     "end": 3.92,
-    "bg": "ad_hero_blood_drop",
+    "bg": "ad_blood_donation_clean",
     "darkVignette": false,
-    "chars": [],
+    "chars": [
+      {
+        "key": "extra_nurse",
+        "x": 475,
+        "bottom": 760,
+        "scale": 0.94,
+        "expr": "warm",
+        "pose": "stand",
+        "facing": "left",
+        "lookX": -3.5
+      }
+    ],
     "popups": [
       {
         "kind": "year",
         "text": "রক্তদান",
         "start": 0.32,
         "end": 3.85,
-        "y": 735
+        "y": 790
       }
     ],
     "fromZoom": 1.0,
-    "zoom": 1.05,
+    "zoom": 1.06,
     "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 450,
-    "focusY": 450,
-    "note": "ওপেনিং হিরো রক্তবিন্দু ও অ্যানিমেটেড হার্টবিট পালস"
+    "focusX": 350,
+    "fromFocusY": 475,
+    "focusY": 485,
+    "note": "ওপেনিং দৃশ্য: পরিচ্ছন্ন রক্তদান কেন্দ্রে ডোনার রক্ত দিচ্ছেন, পাশে নার্স",
+    "donating": true
   },
   {
     "id": "s02",
     "start": 3.92,
     "end": 7.5,
-    "bg": "ad_hero_blood_drop",
+    "bg": "ad_blood_donation_clean",
     "darkVignette": false,
-    "chars": [],
+    "chars": [
+      {
+        "key": "extra_nurse",
+        "x": 475,
+        "bottom": 760,
+        "scale": 0.94,
+        "expr": "happy",
+        "pose": "stand",
+        "facing": "left",
+        "lookX": -3.5
+      }
+    ],
     "popups": [
       {
         "kind": "badge",
         "text": "একটি মানুষের জীবন বাঁচানোর মাধ্যম",
         "start": 4.4,
         "end": 7.45,
-        "y": 735
+        "y": 790
       }
     ],
-    "fromZoom": 1.05,
-    "zoom": 1.1,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 450,
-    "focusY": 450,
-    "note": "এটি একটি মানুষের জীবন বাঁচানোর মাধ্যম।"
+    "fromZoom": 1.06,
+    "zoom": 1.13,
+    "fromFocusX": 350,
+    "focusX": 340,
+    "fromFocusY": 485,
+    "focusY": 490,
+    "note": "এটি একটি মানুষের জীবন বাঁচানোর মাধ্যম (ব্লাড ব্যাগ পূর্ণ হচ্ছে)",
+    "donating": true
   },
   {
     "id": "s03",
@@ -130,16 +163,55 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "file": "whoosh.wav",
         "at": 7.55,
-        "volume": 0.11
+        "volume": 0.1
+      },
+      {
+        "file": "footsteps.wav",
+        "at": 8.6,
+        "volume": 0.12
       }
     ],
     "chars": [
       {
+        "key": "extra_passer1",
+        "x": 205,
+        "bottom": 760,
+        "scale": 0.94,
+        "expr": "normal",
+        "pose": "walk",
+        "walkFromX": 225,
+        "walkToX": 145,
+        "facing": "left"
+      },
+      {
         "key": "caller",
-        "x": 345,
+        "x": 360,
         "bottom": 765,
+        "scale": 1.0,
         "expr": "worried",
         "pose": "stand",
+        "facing": "right"
+      },
+      {
+        "key": "extra_passer2",
+        "x": 515,
+        "bottom": 760,
+        "scale": 0.94,
+        "expr": "normal",
+        "pose": "walk",
+        "walkFromX": 495,
+        "walkToX": 575,
+        "facing": "right"
+      },
+      {
+        "key": "extra_passer3",
+        "x": 595,
+        "bottom": 755,
+        "scale": 0.9,
+        "expr": "normal",
+        "pose": "walk",
+        "walkFromX": 575,
+        "walkToX": 655,
         "facing": "right"
       }
     ],
@@ -152,12 +224,12 @@ export const SHOTS_FULL: FullShot[] = [
       }
     ],
     "fromZoom": 1.0,
-    "zoom": 1.06,
+    "zoom": 1.05,
     "fromFocusX": 360,
-    "focusX": 355,
+    "focusX": 360,
     "fromFocusY": 475,
     "focusY": 485,
-    "note": "হসপিটাল করিডোরে অসহায় মানুষ একা দাঁড়িয়ে"
+    "note": "অসহায় মানুষের পাশ থেকে আশেপাশের মানুষগুলো মুখ ফিরিয়ে চলে যাচ্ছে!"
   },
   {
     "id": "s04",
@@ -167,22 +239,63 @@ export const SHOTS_FULL: FullShot[] = [
     "darkVignette": true,
     "chars": [
       {
+        "key": "extra_passer1",
+        "x": 145,
+        "bottom": 760,
+        "scale": 0.94,
+        "expr": "normal",
+        "pose": "walk",
+        "walkFromX": 145,
+        "walkToX": -95,
+        "facing": "left"
+      },
+      {
         "key": "caller",
-        "x": 345,
+        "x": 360,
         "bottom": 765,
+        "scale": 1.0,
         "expr": "sad",
         "pose": "head_down",
         "facing": "right",
         "shadowFace": true
+      },
+      {
+        "key": "extra_passer2",
+        "x": 575,
+        "bottom": 760,
+        "scale": 0.94,
+        "expr": "normal",
+        "pose": "walk",
+        "walkFromX": 575,
+        "walkToX": 825,
+        "facing": "right"
+      },
+      {
+        "key": "extra_passer3",
+        "x": 655,
+        "bottom": 755,
+        "scale": 0.9,
+        "expr": "normal",
+        "pose": "walk",
+        "walkFromX": 655,
+        "walkToX": 890,
+        "facing": "right"
       }
     ],
-    "fromZoom": 1.06,
+    "fromZoom": 1.05,
     "zoom": 1.12,
-    "fromFocusX": 355,
-    "focusX": 350,
+    "fromFocusX": 360,
+    "focusX": 360,
     "fromFocusY": 485,
     "focusY": 495,
-    "note": "পাশে কেউ এসে দাঁড়ায় না..."
+    "note": "সবাই চলে যাওয়ার পর অসহায় মানুষটা একা হয়ে পড়েছেন...",
+    "sfx": [
+      {
+        "file": "footsteps.wav",
+        "at": 10.75,
+        "volume": 0.1
+      }
+    ]
   },
   {
     "id": "s05",
@@ -303,21 +416,19 @@ export const SHOTS_FULL: FullShot[] = [
         "end": 23.5
       }
     ],
-    "popups": [
-      {
-        "kind": "year",
-        "text": "জরুরি ১ ব্যাগ রক্ত",
-        "start": 21.85,
-        "end": 23.55
-      }
-    ],
     "fromZoom": 1.08,
     "zoom": 1.18,
     "fromFocusX": 420,
     "focusX": 475,
     "fromFocusY": 495,
     "focusY": 515,
-    "note": "বাবা, আমার এক ব্যাগ রক্ত লাগবে..."
+    "note": "বাবা, আমার এক ব্যাগ রক্ত লাগবে... (বাম পাশে রক্তের ব্যাগ পপ-আপ!)",
+    "bloodBagPopup": {
+      "label": "১ ব্যাগ রক্ত",
+      "side": "left",
+      "start": 21.85,
+      "end": 23.55
+    }
   },
   {
     "id": "s08",
@@ -357,7 +468,13 @@ export const SHOTS_FULL: FullShot[] = [
     "focusX": 350,
     "fromFocusY": 515,
     "focusY": 490,
-    "note": "ক্যামেরা প্যান করে বেডে শুয়ে থাকা অসুস্থ মা ও কলারকে একসাথে দেখায়"
+    "note": "অসুস্থ মা + এক ব্যাগ রক্তের জন্য (বাম পাশে রক্তের ব্যাগ পপ-আপ!)",
+    "bloodBagPopup": {
+      "label": "১ ব্যাগ রক্ত",
+      "side": "left",
+      "start": 25.35,
+      "end": 26.58
+    }
   },
   {
     "id": "s09",
@@ -810,18 +927,10 @@ export const SHOTS_FULL: FullShot[] = [
     "darkVignette": false,
     "chars": [
       {
-        "key": "yasin",
-        "x": 300,
+        "key": "extra_nurse",
+        "x": 495,
         "bottom": 760,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "caller",
-        "x": 465,
-        "bottom": 760,
+        "scale": 0.92,
         "expr": "warm",
         "pose": "stand",
         "facing": "left",
@@ -842,7 +951,8 @@ export const SHOTS_FULL: FullShot[] = [
     "focusX": 360,
     "fromFocusY": 475,
     "focusY": 475,
-    "note": "নিরাপদ ও পরিচ্ছন্ন রক্তদান কেন্দ্রে হাসিমুখে স্বেচ্ছাসেবী ও কৃতজ্ঞ পরিবার"
+    "note": "বিনা স্বার্থে নিজের রক্তদান (ডোনার + নার্স)",
+    "donating": true
   },
   {
     "id": "s16",
@@ -853,7 +963,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "yasin",
-        "x": 300,
+        "x": 285,
         "bottom": 760,
         "expr": "happy",
         "pose": "stand",
@@ -862,7 +972,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "caller",
-        "x": 465,
+        "x": 455,
         "bottom": 760,
         "expr": "happy",
         "pose": "stand",
@@ -884,7 +994,8 @@ export const SHOTS_FULL: FullShot[] = [
     "focusX": 360,
     "fromFocusY": 475,
     "focusY": 475,
-    "note": "তারা দাঁড়িয়েছেন অসহায় মানুষের পাশে"
+    "note": "তারা দাঁড়িয়েছেন অসহায় মানুষের পাশে",
+    "donating": false
   },
   {
     "id": "s17",

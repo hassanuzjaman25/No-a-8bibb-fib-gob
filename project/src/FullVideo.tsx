@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoCon
 import { SHOTS_FULL } from './fullData';
 import { Background } from './Backgrounds';
 import { Character } from './Characters';
-import { BrandLogoPopup, BrandOutroCard, PopupCard, SpeechBubble, Watermark } from './Overlays';
+import { BloodBagSidePopup, BrandLogoPopup, BrandOutroCard, PopupCard, SpeechBubble, Watermark } from './Overlays';
 
 export const FullVideo: React.FC = () => {
   const frame = useCurrentFrame();
@@ -64,9 +64,15 @@ export const FullVideo: React.FC = () => {
   const activeLogo = shot.logoPopup && sec >= shot.logoPopup.start && sec < shot.logoPopup.end ? shot.logoPopup : null;
   const logoLocalFrame = activeLogo ? Math.max(0, frame - Math.round(activeLogo.start * fps)) : 0;
 
+  const activeBag = shot.bloodBagPopup && sec >= shot.bloodBagPopup.start && sec < shot.bloodBagPopup.end ? shot.bloodBagPopup : null;
+  const bagLocalFrame = activeBag ? Math.max(0, frame - Math.round(activeBag.start * fps)) : 0;
+
   const allSfxEvents = useMemo(() => {
     const events: { file: string; from: number; volume: number }[] = [];
     for (const sh of SHOTS_FULL) {
+      if (sh.bloodBagPopup) {
+        events.push({ file: 'pop.wav', from: Math.round(sh.bloodBagPopup.start * fps), volume: 0.20 });
+      }
       if (sh.logoPopup) {
         events.push({ file: 'pop.wav', from: Math.round(sh.logoPopup.start * fps), volume: 0.22 });
       }
@@ -126,7 +132,7 @@ export const FullVideo: React.FC = () => {
         </defs>
 
         <g transform={`translate(360, 450) scale(${curZoom}) translate(${-curFocusX}, ${-curFocusY})`}>
-          <Background type={shot.bg} frame={frame} sec={sec} shotProgress={shotProgress} />
+          <Background type={shot.bg} frame={frame} sec={sec} shotProgress={shotProgress} donating={Boolean(shot.donating)} />
           {[...shot.chars]
             .sort((a, b) => (a.bottom ?? 760) - (b.bottom ?? 760))
             .map((c, idx) => (
@@ -158,6 +164,10 @@ export const FullVideo: React.FC = () => {
             localFrame={popupLocalFrame}
             y={activePopup.y}
           />
+        )}
+
+        {activeBag && (
+          <BloodBagSidePopup label={activeBag.label} side={activeBag.side} localFrame={bagLocalFrame} />
         )}
 
         {activeLogo && (

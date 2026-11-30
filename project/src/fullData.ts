@@ -1,3 +1,5 @@
+// File: src/fullData.ts
+
 export interface TimedBubble {
   text: string;
   y: number;
@@ -18,6 +20,11 @@ export interface SfxCue {
   file: string;
   at: number;
   volume?: number;
+}
+
+export interface IntroCardSpec {
+  title: string;
+  subtitle: string;
 }
 
 export interface CharPlacement {
@@ -48,12 +55,15 @@ export interface FullShot {
   end: number;
   bg: string;
   chars: CharPlacement[];
+  introCard?: IntroCardSpec;
   bubbles?: TimedBubble[];
   popups?: PopupSpec[];
   ctaLines?: string[];
   sfx?: SfxCue[];
   trunkOpen?: boolean;
-  calendarNoteVisible?: boolean;
+  calendarHeader?: string;
+  calendarNoteLines?: string[];
+  calendarNoteColor?: string;
   nightTint?: boolean;
   dawnTint?: boolean;
   darkVignette?: boolean;
@@ -68,39 +78,69 @@ export interface FullShot {
 
 export const SHOTS_FULL: FullShot[] = [
   {
-    "id": "s01",
+    "id": "s00",
     "start": 0.0,
-    "end": 3.04,
+    "end": 1.5,
     "bg": "abbas_room_calendar_wall",
+    "trunkOpen": true,
+    "darkVignette": true,
+    "chars": [
+      {
+        "key": "jahid",
+        "x": 385,
+        "bottom": 765,
+        "expr": "sad",
+        "pose": "stand",
+        "facing": "left"
+      }
+    ],
+    "introCard": {
+      "title": "দেয়ালের ক্যালেন্ডার • পর্ব ২",
+      "subtitle": "পার্ট ওয়ানের লিংক কমেন্ট বক্সে"
+    },
+    "note": "১.৫ সেকেন্ডের ওপেনিং কার্ড: পার্ট ওয়ানের লিংক কমেন্ট বক্সে",
+    "fromZoom": 1.0,
+    "zoom": 1.025,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s01",
+    "start": 1.5,
+    "end": 4.54,
+    "bg": "abbas_room_calendar_wall",
+    "trunkOpen": true,
     "darkVignette": true,
     "sfx": [
       {
-        "file": "clock_tick.wav",
-        "at": 0.3,
-        "volume": 0.25
+        "file": "trunk_creak.wav",
+        "at": 1.82,
+        "volume": 0.3
       }
     ],
     "chars": [
       {
         "key": "jahid",
-        "x": 465,
+        "x": 385,
         "bottom": 765,
-        "expr": "upset",
-        "pose": "stand",
+        "expr": "worried",
+        "pose": "hold_calendar",
         "facing": "left"
       }
     ],
     "popups": [
       {
-        "kind": "year",
-        "text": "১১ বছর",
-        "start": 1.1,
-        "end": 3.04
+        "kind": "items",
+        "text": "সবচেয়ে পুরানা ক্যালেন্ডার",
+        "start": 2.54,
+        "end": 4.54
       }
     ],
-    "note": "আব্বার ঘরের দেয়ালে এগারো বছর ধইরা...",
-    "fromZoom": 1.0,
-    "zoom": 1.04,
+    "note": "আমি ট্রাঙ্ক থিকা সবচেয়ে পুরানা ক্যালেন্ডারটা বাইর করলাম।",
+    "fromZoom": 1.025,
+    "zoom": 1.05,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -108,14 +148,15 @@ export const SHOTS_FULL: FullShot[] = [
   },
   {
     "id": "s02",
-    "start": 3.04,
-    "end": 5.44,
+    "start": 4.54,
+    "end": 6.78,
     "bg": "calendar_closeup_detail",
     "darkVignette": true,
+    "calendarHeader": "জানুয়ারি — প্রথম মাসের পাতা",
     "sfx": [
       {
         "file": "paper_flip.wav",
-        "at": 3.15,
+        "at": 5.26,
         "volume": 0.28
       }
     ],
@@ -123,12 +164,12 @@ export const SHOTS_FULL: FullShot[] = [
     "popups": [
       {
         "kind": "badge",
-        "text": "দেয়ালের ক্যালেন্ডার",
-        "start": 3.4,
-        "end": 5.44
+        "text": "প্রথম মাসের পাতা",
+        "start": 5.26,
+        "end": 6.78
       }
     ],
-    "note": "একটা ক্যালেন্ডার ঝুলত।",
+    "note": "প্রথম মাসের পাতা।",
     "fromZoom": 1.0,
     "zoom": 1.025,
     "fromFocusX": 360,
@@ -138,20 +179,25 @@ export const SHOTS_FULL: FullShot[] = [
   },
   {
     "id": "s03",
-    "start": 5.44,
-    "end": 8.7,
+    "start": 6.78,
+    "end": 9.9,
     "bg": "calendar_closeup_detail",
     "darkVignette": true,
+    "calendarHeader": "জানুয়ারি — প্রথম মাসের পাতা",
+    "calendarNoteLines": [
+      "পেন্সিলে ছোট ছোট লেখা..."
+    ],
+    "calendarNoteColor": "#7a7066",
     "chars": [],
     "popups": [
       {
         "kind": "items",
-        "text": "প্রতি মাসে তিনটি তারিখে লাল গোল দাগ",
-        "start": 5.8,
-        "end": 8.7
+        "text": "লাল গোল দাগের নিচে পেন্সিলে লেখা",
+        "start": 6.9,
+        "end": 9.9
       }
     ],
-    "note": "প্রতি মাসে তিনটা তারিখে লাল কলমের গোল দাগ।",
+    "note": "লাল গোল দাগের নিচে পেন্সিলে ছোট ছোট অক্ষরে...",
     "fromZoom": 1.025,
     "zoom": 1.05,
     "fromFocusX": 360,
@@ -161,24 +207,24 @@ export const SHOTS_FULL: FullShot[] = [
   },
   {
     "id": "s04",
-    "start": 8.7,
-    "end": 12.2,
+    "start": 9.9,
+    "end": 13.42,
     "bg": "abbas_room_calendar_wall",
+    "trunkOpen": true,
     "darkVignette": true,
     "chars": [
       {
         "key": "jahid",
-        "x": 465,
+        "x": 385,
         "bottom": 765,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left",
-        "shadowFace": true
+        "expr": "worried",
+        "pose": "hold_calendar",
+        "facing": "left"
       }
     ],
-    "note": "আব্বা মারা যাওয়ার পর আমি বুঝলাম, ওই দাগগুলা কীসের।",
+    "note": "...কী যেন লেখা। চশমা ছাড়া পড়া যায় না।",
     "fromZoom": 1.0,
-    "zoom": 1.017,
+    "zoom": 1.025,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -186,50 +232,32 @@ export const SHOTS_FULL: FullShot[] = [
   },
   {
     "id": "s05",
-    "start": 12.2,
-    "end": 15.1,
+    "start": 13.42,
+    "end": 15.46,
     "bg": "abbas_room_calendar_wall",
+    "trunkOpen": true,
     "darkVignette": true,
     "chars": [
       {
         "key": "jahid",
-        "x": 465,
+        "x": 385,
         "bottom": 765,
         "expr": "sad",
-        "pose": "head_down",
+        "pose": "hold_calendar",
         "facing": "left",
-        "shadowFace": true,
-        "tears": true
+        "wearGlasses": true
       }
     ],
-    "note": "আর বুঝার পর আমি আর দাঁড়াইয়া থাকতে পারি নাই।",
-    "fromZoom": 1.017,
-    "zoom": 1.033,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s06",
-    "start": 15.1,
-    "end": 16.65,
-    "bg": "abbas_room_calendar_wall",
-    "darkVignette": true,
-    "chars": [
+    "popups": [
       {
-        "key": "jahid",
-        "x": 465,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "sit_floor",
-        "facing": "left",
-        "shadowFace": true,
-        "tears": true
+        "kind": "items",
+        "text": "আব্বার চশমাটা নিয়া পড়লাম",
+        "start": 13.5,
+        "end": 15.46
       }
     ],
-    "note": "(ক্যালেন্ডারের সামনে ভেঙে পড়া)",
-    "fromZoom": 1.033,
+    "note": "আব্বার চশমাটা নিয়া পড়লাম।",
+    "fromZoom": 1.025,
     "zoom": 1.05,
     "fromFocusX": 360,
     "focusX": 360,
@@ -237,35 +265,76 @@ export const SHOTS_FULL: FullShot[] = [
     "focusY": 475
   },
   {
-    "id": "s07",
-    "start": 16.65,
-    "end": 19.7,
-    "bg": "uttara_flat_living",
+    "id": "s06",
+    "start": 15.46,
+    "end": 18.95,
+    "bg": "rainy_dhaka_traffic_street",
+    "darkVignette": true,
     "sfx": [
       {
-        "file": "whoosh.wav",
-        "at": 16.7,
-        "volume": 0.22
+        "file": "rain_ambient.wav",
+        "at": 15.5,
+        "volume": 0.28
       }
     ],
     "chars": [
       {
         "key": "jahid",
-        "x": 360,
-        "bottom": 775,
+        "x": 355,
+        "bottom": 780,
+        "expr": "worried",
+        "pose": "phone_ear",
+        "facing": "right"
+      }
+    ],
+    "popups": [
+      {
+        "kind": "items",
+        "text": "“বৃষ্টি। রাস্তা খারাপ। ভালোই হইছে, না আইসা।”",
+        "start": 15.65,
+        "end": 18.95
+      }
+    ],
+    "note": "বৃষ্টি। রাস্তা খারাপ। ভালোই হইছে, না আইসা।",
+    "fromZoom": 1.0,
+    "zoom": 1.04,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s07",
+    "start": 18.95,
+    "end": 22.26,
+    "bg": "telecom_office_desk",
+    "darkVignette": false,
+    "sfx": [
+      {
+        "file": "paper_flip.wav",
+        "at": 19.38,
+        "volume": 0.24
+      }
+    ],
+    "chars": [
+      {
+        "key": "jahid",
+        "x": 325,
+        "bottom": 765,
         "expr": "normal",
-        "pose": "stand"
+        "pose": "phone_ear",
+        "facing": "right"
       }
     ],
     "popups": [
       {
         "kind": "badge",
-        "text": "জাহিদ • ৩৪ বছর • উত্তরা, ঢাকা",
-        "start": 17.1,
-        "end": 19.7
+        "text": "পরের দাগ: “অফিসে কাজ।”",
+        "start": 20.3,
+        "end": 22.26
       }
     ],
-    "note": "আমি জাহিদ। বয়স চৌত্রিশ। ঢাকার উত্তরায় থাকি।",
+    "note": "পরের দাগের নিচে লেখা, অফিসে কাজ।",
     "fromZoom": 1.0,
     "zoom": 1.04,
     "fromFocusX": 360,
@@ -275,29 +344,38 @@ export const SHOTS_FULL: FullShot[] = [
   },
   {
     "id": "s08",
-    "start": 19.7,
-    "end": 22.99,
-    "bg": "telecom_office_desk",
+    "start": 22.26,
+    "end": 24.34,
+    "bg": "rainy_dhaka_traffic_street",
+    "darkVignette": true,
+    "sfx": [
+      {
+        "file": "bus_hum.wav",
+        "at": 22.4,
+        "volume": 0.22
+      }
+    ],
     "chars": [
       {
         "key": "jahid",
-        "x": 320,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand"
+        "x": 355,
+        "bottom": 780,
+        "expr": "upset",
+        "pose": "phone_ear",
+        "facing": "right"
       }
     ],
     "popups": [
       {
         "kind": "badge",
-        "text": "টেলিকম কোম্পানি",
-        "start": 20.6,
-        "end": 22.99
+        "text": "“জ্যাম।”",
+        "start": 23.2,
+        "end": 24.34
       }
     ],
-    "note": "একটা টেলিকম কোম্পানিতে চাকরি করি।",
+    "note": "তার পরেরটায়, জ্যাম।",
     "fromZoom": 1.0,
-    "zoom": 1.025,
+    "zoom": 1.04,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -305,29 +383,39 @@ export const SHOTS_FULL: FullShot[] = [
   },
   {
     "id": "s09",
-    "start": 22.99,
-    "end": 25.0,
-    "bg": "telecom_office_desk",
+    "start": 24.34,
+    "end": 26.1,
+    "bg": "uttara_flat_living",
+    "darkVignette": false,
     "chars": [
       {
         "key": "jahid",
-        "x": 320,
-        "bottom": 765,
-        "expr": "warm",
-        "pose": "stand"
+        "x": 255,
+        "bottom": 775,
+        "expr": "worried",
+        "pose": "phone_ear",
+        "facing": "right"
+      },
+      {
+        "key": "rumi",
+        "x": 475,
+        "bottom": 790, // FIX: Rumi grounded correctly
+        "expr": "upset",
+        "pose": "stand",
+        "facing": "left"
       }
     ],
     "popups": [
       {
-        "kind": "money",
-        "text": "বেতন: ৪৫,০০০ টাকা",
-        "start": 23.2,
-        "end": 25.0
+        "kind": "badge",
+        "text": "“রুমির শরীর খারাপ।”",
+        "start": 24.45,
+        "end": 26.1
       }
     ],
-    "note": "বেতন পঁয়তাল্লিশ হাজার টাকা।",
-    "fromZoom": 1.025,
-    "zoom": 1.05,
+    "note": "রুমির শরীর খারাপ।",
+    "fromZoom": 1.0,
+    "zoom": 1.04,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -335,27 +423,29 @@ export const SHOTS_FULL: FullShot[] = [
   },
   {
     "id": "s10",
-    "start": 25.0,
-    "end": 26.6,
-    "bg": "uttara_flat_living",
+    "start": 26.1,
+    "end": 27.65,
+    "bg": "telecom_office_desk",
+    "darkVignette": false,
     "chars": [
       {
         "key": "jahid",
-        "x": 260,
-        "bottom": 775,
-        "expr": "warm",
-        "pose": "stand"
-      },
-      {
-        "key": "rumi",
-        "x": 475,
-        "bottom": 790,
-        "expr": "warm",
+        "x": 325,
+        "bottom": 765,
+        "expr": "upset",
         "pose": "stand",
-        "facing": "left"
+        "facing": "right"
       }
     ],
-    "note": "বউ রুমি।",
+    "popups": [
+      {
+        "kind": "badge",
+        "text": "“বস ছুটি দেয় নাই।”",
+        "start": 26.2,
+        "end": 27.65
+      }
+    ],
+    "note": "বস ছুটি দেয় নাই।",
     "fromZoom": 1.0,
     "zoom": 1.04,
     "fromFocusX": 360,
@@ -365,37 +455,28 @@ export const SHOTS_FULL: FullShot[] = [
   },
   {
     "id": "s11",
-    "start": 26.6,
-    "end": 28.4,
-    "bg": "mymensingh_village_home_courtyard",
-    "sfx": [
-      {
-        "file": "morning_birds.wav",
-        "at": 26.75,
-        "volume": 0.22
-      }
+    "start": 27.65,
+    "end": 31.05,
+    "bg": "calendar_closeup_detail",
+    "darkVignette": true,
+    "calendarHeader": "পুরানা ক্যালেন্ডার — আব্বার নোট",
+    "calendarNoteLines": [
+      "অফিসে কাজ। — ঠিক আছে।",
+      "বৃষ্টি, রাস্তা খারাপ। — ঠিক আছে।"
     ],
-    "chars": [
-      {
-        "key": "abba",
-        "x": 360,
-        "bottom": 745,
-        "expr": "normal",
-        "pose": "stand",
-        "wearGlasses": true
-      }
-    ],
+    "calendarNoteColor": "#4a433d",
+    "chars": [],
     "popups": [
       {
-        "kind": "year",
-        "text": "আব্বার বয়স: ৭০ বছর",
-        "start": 26.85,
-        "end": 28.4
+        "kind": "items",
+        "text": "প্রতিটা দাগের নিচে আমার বলা কারণ",
+        "start": 27.85,
+        "end": 31.05
       }
     ],
-    "note": "আব্বার বয়স ছিল সত্তর।",
+    "note": "প্রতিটা দাগের নিচে আমার বলা একটা কইরা কারণ।",
     "fromZoom": 1.0,
-    "zoom": 1.018,
+    "zoom": 1.025,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -403,32 +484,27 @@ export const SHOTS_FULL: FullShot[] = [
   },
   {
     "id": "s12",
-    "start": 28.4,
-    "end": 31.4,
-    "bg": "mymensingh_village_home_courtyard",
+    "start": 31.05,
+    "end": 34.55,
+    "bg": "calendar_closeup_detail",
     "darkVignette": true,
-    "chars": [
-      {
-        "key": "abba",
-        "x": 360,
-        "bottom": 745,
-        "expr": "sad",
-        "pose": "stand",
-        "wearGlasses": true,
-        "shadowFace": true
-      }
+    "calendarHeader": "পুরানা ক্যালেন্ডার — আব্বার নোট",
+    "calendarNoteLines": [
+      "“ঠিক আছে।”"
     ],
+    "calendarNoteColor": "#6e2922",
+    "chars": [],
     "popups": [
       {
         "kind": "year",
-        "text": "১১ বছর আগে আম্মা মারা গেছেন",
-        "start": 29.0,
-        "end": 31.4
+        "text": "কারণের পরে একই শব্দ: “ঠিক আছে।”",
+        "start": 32.4,
+        "end": 34.55
       }
     ],
-    "note": "আম্মা মারা গেছেন এগারো বছর আগে।",
-    "fromZoom": 1.018,
-    "zoom": 1.035,
+    "note": "আর কারণের পরে একই দুইটা শব্দ। ঠিক আছে।",
+    "fromZoom": 1.025,
+    "zoom": 1.05,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,
@@ -436,420 +512,28 @@ export const SHOTS_FULL: FullShot[] = [
   },
   {
     "id": "s13",
-    "start": 31.4,
-    "end": 34.78,
-    "bg": "mymensingh_village_home_courtyard",
-    "chars": [
-      {
-        "key": "abba",
-        "x": 360,
-        "bottom": 745,
-        "expr": "upset",
-        "pose": "stand",
-        "wearGlasses": true
-      }
-    ],
-    "popups": [
-      {
-        "kind": "badge",
-        "text": "ময়মনসিংহ • গ্রামের বাড়ি",
-        "start": 31.7,
-        "end": 34.78
-      }
-    ],
-    "note": "তারপর থিকা ময়মনসিংহের গ্রামের বাড়িতে আব্বা একাই থাকতেন।",
-    "fromZoom": 1.035,
-    "zoom": 1.052,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s14",
-    "start": 34.78,
-    "end": 37.35,
-    "bg": "mymensingh_village_home_courtyard",
+    "start": 34.55,
+    "end": 37.99,
+    "bg": "uttara_flat_living",
+    "darkVignette": false,
     "sfx": [
       {
-        "file": "footsteps.wav",
-        "at": 35.1,
-        "volume": 0.24
-      }
-    ],
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 240,
-        "bottom": 765,
-        "expr": "warm",
-        "pose": "walk",
-        "walkFromX": 170,
-        "walkToX": 270
-      },
-      {
-        "key": "abba",
-        "x": 465,
-        "bottom": 750,
-        "expr": "happy",
-        "pose": "stand",
-        "facing": "left",
-        "wearGlasses": true,
-        "blush": true
-      }
-    ],
-    "popups": [
-      {
-        "kind": "year",
-        "text": "বছরে ২ বার • দুই ঈদে",
-        "start": 35.4,
-        "end": 37.35
-      }
-    ],
-    "note": "আমি বাড়ি যাইতাম বছরে দুইবার, দুই ঈদে।",
-    "fromZoom": 1.052,
-    "zoom": 1.07,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s15",
-    "start": 37.35,
-    "end": 39.95,
-    "bg": "highway_bus_interior",
-    "sfx": [
-      {
-        "file": "bus_hum.wav",
-        "at": 37.5,
-        "volume": 0.24
-      }
-    ],
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 160,
-        "bottom": 868,
-        "expr": "normal",
-        "pose": "sit_bus",
-        "scale": 1.08
-      }
-    ],
-    "popups": [
-      {
-        "kind": "clock",
-        "text": "বাসে ৪ ঘণ্টার রাস্তা",
-        "start": 37.9,
-        "end": 39.95
-      }
-    ],
-    "note": "বাসে চার ঘণ্টার রাস্তা।",
-    "fromZoom": 1.0,
-    "zoom": 1.04,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s16",
-    "start": 39.95,
-    "end": 43.25,
-    "bg": "telecom_office_desk",
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 325,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "phone_ear"
-      }
-    ],
-    "popups": [
-      {
-        "kind": "badge",
-        "text": "ফোন: মাসে ৩-৪ বার",
-        "start": 40.5,
-        "end": 43.25
-      }
-    ],
-    "note": "ফোন দিতাম, মাসে তিন-চারবার। আব্বা সবসময় কইতেন...",
-    "fromZoom": 1.0,
-    "zoom": 1.04,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s17",
-    "start": 43.25,
-    "end": 46.55,
-    "bg": "abbas_room_calendar_wall",
-    "chars": [
-      {
-        "key": "abba",
-        "x": 385,
-        "bottom": 780,
-        "expr": "warm",
-        "pose": "phone_ear",
-        "facing": "left",
-        "wearGlasses": true,
-        "talkRanges": [
-          [
-            43.95,
-            46.5
-          ]
-        ]
-      }
-    ],
-    "bubbles": [
-      {
-        "text": "ভালা আছি রে বাজান।\nতুই কাজ কর।",
-        "y": 155,
-        "speakerX": 385,
-        "start": 43.95,
-        "end": 46.5
-      }
-    ],
-    "note": "\"ভালা আছি রে বাজান। তুই কাজ কর।\"",
-    "fromZoom": 1.0,
-    "zoom": 1.04,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s18",
-    "start": 46.55,
-    "end": 48.05,
-    "bg": "telecom_office_desk",
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 325,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand"
-      }
-    ],
-    "note": "আমি কাজই করতাম।",
-    "fromZoom": 1.0,
-    "zoom": 1.04,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s19",
-    "start": 48.05,
-    "end": 51.4,
-    "bg": "abbas_room_calendar_wall",
-    "nightTint": true,
-    "darkVignette": true,
-    "sfx": [
-      {
-        "file": "night_crickets.wav",
-        "at": 48.2,
+        "file": "whoosh.wav",
+        "at": 34.65,
         "volume": 0.22
       }
     ],
     "chars": [
       {
-        "key": "abba",
-        "x": 165,
-        "bottom": 524,
-        "expr": "normal",
-        "pose": "bed_lie",
-        "eyesClosed": true
-      }
-    ],
-    "popups": [
-      {
-        "kind": "clock",
-        "text": "বৃহস্পতিবার রাত",
-        "start": 48.5,
-        "end": 51.4
-      }
-    ],
-    "note": "গত বৃহস্পতিবার রাতে আব্বা ঘুমের মধ্যে মারা গেছেন।",
-    "fromZoom": 1.0,
-    "zoom": 1.04,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s20",
-    "start": 51.4,
-    "end": 54.6,
-    "bg": "mymensingh_village_home_courtyard",
-    "dawnTint": true,
-    "darkVignette": true,
-    "sfx": [
-      {
-        "file": "footsteps.wav",
-        "at": 51.7,
-        "volume": 0.24
-      }
-    ],
-    "chars": [
-      {
-        "key": "kashem_chacha",
-        "x": 310,
-        "bottom": 745,
-        "expr": "worried",
-        "pose": "walk",
-        "walkFromX": 185,
-        "walkToX": 345
-      }
-    ],
-    "popups": [
-      {
-        "kind": "clock",
-        "text": "শুক্রবার ভোর • ফজর",
-        "start": 52.1,
-        "end": 54.6
-      }
-    ],
-    "note": "শুক্রবার ভোরে কাশেম চাচা ফজরের নামাজে যাওয়ার সময়...",
-    "fromZoom": 1.0,
-    "zoom": 1.025,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s21",
-    "start": 54.6,
-    "end": 57.5,
-    "bg": "mymensingh_village_home_courtyard",
-    "dawnTint": true,
-    "darkVignette": true,
-    "chars": [
-      {
-        "key": "kashem_chacha",
-        "x": 355,
-        "bottom": 745,
-        "expr": "worried",
-        "pose": "stand"
-      }
-    ],
-    "note": "ডাক দিয়া সাড়া পান নাই।",
-    "fromZoom": 1.025,
-    "zoom": 1.05,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s22",
-    "start": 57.5,
-    "end": 60.05,
-    "bg": "abbas_room_calendar_wall",
-    "dawnTint": true,
-    "darkVignette": true,
-    "chars": [
-      {
-        "key": "abba",
-        "x": 165,
-        "bottom": 524,
-        "expr": "normal",
-        "pose": "bed_lie",
-        "eyesClosed": true
-      },
-      {
-        "key": "kashem_chacha",
-        "x": 510,
-        "bottom": 760,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "left"
-      }
-    ],
-    "note": "ভিতরে গিয়া দেখেন, আব্বা চৌকিতে শোয়া।",
-    "fromZoom": 1.0,
-    "zoom": 1.025,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s23",
-    "start": 60.05,
-    "end": 62.4,
-    "bg": "abbas_room_calendar_wall",
-    "dawnTint": true,
-    "darkVignette": true,
-    "chars": [
-      {
-        "key": "abba",
-        "x": 165,
-        "bottom": 524,
-        "expr": "normal",
-        "pose": "bed_lie",
-        "eyesClosed": true
-      },
-      {
-        "key": "kashem_chacha",
-        "x": 510,
-        "bottom": 760,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left"
-      }
-    ],
-    "note": "শান্ত। যেন ঘুমাইতেছেন।",
-    "fromZoom": 1.025,
-    "zoom": 1.05,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s24",
-    "start": 62.4,
-    "end": 65.7,
-    "bg": "highway_bus_interior",
-    "sfx": [
-      {
-        "file": "phone_ring.wav",
-        "at": 62.55,
-        "volume": 0.36
-      },
-      {
-        "file": "bus_hum.wav",
-        "at": 62.5,
-        "volume": 0.2
-      }
-    ],
-    "chars": [
-      {
         "key": "jahid",
-        "x": 160,
-        "bottom": 868,
-        "expr": "worried",
-        "pose": "sit_bus_phone",
-        "scale": 1.08
+        "x": 345,
+        "bottom": 775,
+        "expr": "normal",
+        "pose": "phone_ear",
+        "facing": "right"
       }
     ],
-    "popups": [
-      {
-        "kind": "clock",
-        "text": "সকাল ৭:৩০ টা • বাসে",
-        "start": 62.7,
-        "end": 65.7
-      }
-    ],
-    "note": "সাড়ে সাতটায় আমার ফোন বাজল। আমি তখন বাসে।",
+    "note": "আমার মনে পড়ল। প্রতিবার ফোন রাখার আগে আমি কইতাম...",
     "fromZoom": 1.0,
     "zoom": 1.017,
     "fromFocusX": 360,
@@ -858,22 +542,37 @@ export const SHOTS_FULL: FullShot[] = [
     "focusY": 475
   },
   {
-    "id": "s25",
-    "start": 65.7,
-    "end": 67.8,
-    "bg": "highway_bus_interior",
+    "id": "s14",
+    "start": 37.99,
+    "end": 40.8,
+    "bg": "uttara_flat_living",
+    "darkVignette": false,
     "chars": [
       {
         "key": "jahid",
-        "x": 160,
-        "bottom": 868,
-        "expr": "sad",
-        "pose": "sit_bus_phone",
-        "shadowFace": true,
-        "scale": 1.08
+        "x": 345,
+        "bottom": 775,
+        "expr": "warm",
+        "pose": "phone_ear",
+        "facing": "right",
+        "talkRanges": [
+          [
+            38.65,
+            40.75
+          ]
+        ]
       }
     ],
-    "note": "নিজেই বাড়ি যাইতেছিলাম।",
+    "bubbles": [
+      {
+        "text": "আব্বা, এই শুক্রবার আসমু।",
+        "y": 155,
+        "speakerX": 345,
+        "start": 38.65,
+        "end": 40.75
+      }
+    ],
+    "note": "আব্বা, এই শুক্রবার আসমু।",
     "fromZoom": 1.017,
     "zoom": 1.033,
     "fromFocusX": 360,
@@ -882,23 +581,30 @@ export const SHOTS_FULL: FullShot[] = [
     "focusY": 475
   },
   {
-    "id": "s26",
-    "start": 67.8,
-    "end": 70.28,
-    "bg": "highway_bus_interior",
+    "id": "s15",
+    "start": 40.8,
+    "end": 42.8,
+    "bg": "uttara_flat_living",
     "darkVignette": true,
     "chars": [
       {
         "key": "jahid",
-        "x": 160,
-        "bottom": 868,
-        "expr": "sad",
-        "pose": "sit_bus",
-        "shadowFace": true,
-        "scale": 1.08
+        "x": 345,
+        "bottom": 775,
+        "expr": "normal",
+        "pose": "stand",
+        "facing": "right"
       }
     ],
-    "note": "কেন যে সেইদিনই যাইতেছিলাম, আমি জানি না।",
+    "popups": [
+      {
+        "kind": "badge",
+        "text": "কথার কথা • অভ্যাস",
+        "start": 40.9,
+        "end": 42.8
+      }
+    ],
+    "note": "কথার কথা। অভ্যাস।",
     "fromZoom": 1.033,
     "zoom": 1.05,
     "fromFocusX": 360,
@@ -907,87 +613,399 @@ export const SHOTS_FULL: FullShot[] = [
     "focusY": 475
   },
   {
-    "id": "s27",
-    "start": 70.28,
-    "end": 73.2,
-    "bg": "mymensingh_village_home_courtyard",
+    "id": "s16",
+    "start": 42.8,
+    "end": 46.25,
+    "bg": "abbas_room_calendar_wall",
+    "trunkOpen": false,
+    "darkVignette": false,
     "sfx": [
       {
-        "file": "crowd_murmur.wav",
-        "at": 70.6,
-        "volume": 0.26
-      },
-      {
-        "file": "footsteps.wav",
-        "at": 70.4,
-        "volume": 0.24
+        "file": "pen_write.wav",
+        "at": 44.3,
+        "volume": 0.3
       }
     ],
     "chars": [
       {
-        "key": "villager2",
-        "x": 165,
-        "bottom": 700,
-        "scale": 0.86,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "villager3",
-        "x": 245,
-        "bottom": 715,
-        "scale": 0.88,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "kashem_chacha",
+        "key": "abba",
         "x": 455,
-        "bottom": 720,
-        "scale": 0.9,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left"
-      },
-      {
-        "key": "villager1",
-        "x": 545,
-        "bottom": 715,
-        "scale": 0.88,
-        "expr": "worried",
-        "pose": "whisper",
-        "facing": "left"
-      },
-      {
-        "key": "villager4",
-        "x": 615,
-        "bottom": 730,
-        "scale": 0.84,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left"
-      },
-      {
-        "key": "jahid",
-        "x": 345,
-        "bottom": 775,
-        "expr": "sad",
-        "pose": "walk",
-        "walkFromX": 290,
-        "walkToX": 355
+        "bottom": 765,
+        "expr": "warm",
+        "pose": "point_wall",
+        "facing": "left",
+        "wearGlasses": true
       }
     ],
     "popups": [
       {
-        "kind": "clock",
-        "text": "সকাল ১০:০০ টা • উঠান",
-        "start": 70.5,
-        "end": 73.2
+        "kind": "items",
+        "text": "প্রতিবার তারিখে লাল গোল দাগ",
+        "start": 44.0,
+        "end": 46.25
       }
     ],
-    "note": "সকাল দশটায় পৌঁছাইলাম। উঠানে মানুষ।",
+    "note": "আর প্রতিবার আব্বা একটা তারিখে লাল গোল দাগ দিছেন।",
+    "fromZoom": 1.0,
+    "zoom": 1.025,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s17",
+    "start": 46.25,
+    "end": 48.5,
+    "bg": "abbas_room_calendar_wall",
+    "trunkOpen": false,
+    "darkVignette": true,
+    "chars": [
+      {
+        "key": "abba",
+        "x": 430,
+        "bottom": 765,
+        "expr": "sad",
+        "pose": "stand",
+        "facing": "left",
+        "wearGlasses": true
+      }
+    ],
+    "note": "আমারে কোনোদিন কন নাই।",
+    "fromZoom": 1.025,
+    "zoom": 1.05,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s18",
+    "start": 48.5,
+    "end": 51.95,
+    "bg": "calendar_closeup_detail",
+    "darkVignette": true,
+    "calendarHeader": "ডিসেম্বর — বছরের শেষ পাতা",
+    "calendarNoteLines": [
+      "পেন্সিলে লেখা হিসাব..."
+    ],
+    "calendarNoteColor": "#4a433d",
+    "sfx": [
+      {
+        "file": "paper_flip.wav",
+        "at": 48.65,
+        "volume": 0.28
+      }
+    ],
+    "chars": [],
+    "popups": [
+      {
+        "kind": "badge",
+        "text": "ডিসেম্বরের পাতায় পেন্সিলে হিসাব",
+        "start": 49.3,
+        "end": 51.95
+      }
+    ],
+    "note": "প্রতিটা ক্যালেন্ডারের ডিসেম্বরের পাতায় পেন্সিলে একটা হিসাব।",
+    "fromZoom": 1.0,
+    "zoom": 1.017,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s19",
+    "start": 51.95,
+    "end": 55.45,
+    "bg": "calendar_closeup_detail",
+    "darkVignette": true,
+    "calendarHeader": "ডিসেম্বর — বছরের শেষ পাতা",
+    "calendarNoteLines": [
+      "এই বছর ৩৬ বার কইছে।",
+      "২ বার আসছে, ঈদে।"
+    ],
+    "calendarNoteColor": "#59201b",
+    "chars": [],
+    "popups": [
+      {
+        "kind": "year",
+        "text": "৩৬ বার কইছে • ২ বার আসছে (ঈদে)",
+        "start": 52.9,
+        "end": 55.45
+      }
+    ],
+    "note": "এই বছর ৩৬ বার কইছে। দুইবার আসছে, ঈদে।",
+    "fromZoom": 1.017,
+    "zoom": 1.033,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s20",
+    "start": 55.45,
+    "end": 58.25,
+    "bg": "calendar_closeup_detail",
+    "darkVignette": true,
+    "calendarHeader": "ডিসেম্বর — বছরের শেষ পাতা",
+    "calendarNoteLines": [
+      "ব্যস্ত মানুষ।",
+      "ঠিক আছে।"
+    ],
+    "calendarNoteColor": "#59201b",
+    "chars": [],
+    "popups": [
+      {
+        "kind": "items",
+        "text": "“ব্যস্ত মানুষ। ঠিক আছে।”",
+        "start": 56.35,
+        "end": 58.25
+      }
+    ],
+    "note": "ব্যস্ত মানুষ। ঠিক আছে।",
+    "fromZoom": 1.033,
+    "zoom": 1.05,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s21",
+    "start": 58.25,
+    "end": 61.65,
+    "bg": "abbas_room_calendar_wall",
+    "trunkOpen": true,
+    "darkVignette": true,
+    "chars": [
+      {
+        "key": "jahid",
+        "x": 385,
+        "bottom": 765,
+        "expr": "sad",
+        "pose": "hold_calendar",
+        "facing": "left",
+        "wearGlasses": true,
+        "shadowFace": true,
+        "tears": true
+      }
+    ],
+    "popups": [
+      {
+        "kind": "year",
+        "text": "১১ বছরের ১১টা পাতায় একই হিসাব",
+        "start": 58.4,
+        "end": 61.65
+      }
+    ],
+    "note": "১১ বছরের ১১টা পাতায় একই হিসাব।",
+    "fromZoom": 1.0,
+    "zoom": 1.04,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s22",
+    "start": 61.65,
+    "end": 63.95,
+    "bg": "calendar_closeup_detail",
+    "darkVignette": true,
+    "calendarHeader": "১১ বছর × ৩৬ বার",
+    "calendarNoteLines": [
+      "একই সংখ্যা: ৩৬"
+    ],
+    "calendarNoteColor": "#a81c1c",
+    "chars": [],
+    "popups": [
+      {
+        "kind": "year",
+        "text": "একই সংখ্যা: ৩৬",
+        "start": 61.85,
+        "end": 63.95
+      }
+    ],
+    "note": "একই সংখ্যা। ৩৬।",
+    "fromZoom": 1.0,
+    "zoom": 1.04,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s23",
+    "start": 63.95,
+    "end": 66.62,
+    "bg": "abbas_room_calendar_wall",
+    "trunkOpen": true,
+    "darkVignette": true,
+    "chars": [
+      {
+        "key": "jahid",
+        "x": 385,
+        "bottom": 765,
+        "expr": "sad",
+        "pose": "sit_floor",
+        "facing": "left",
+        "shadowFace": true,
+        "tears": true
+      }
+    ],
+    "note": "আমি মাটিতে বইসা পড়লাম। (Note: If this renders as standing, please clear remotion cache)",
+    "fromZoom": 1.0,
+    "zoom": 1.017,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s24",
+    "start": 66.62,
+    "end": 69.75,
+    "bg": "abbas_room_calendar_wall",
+    "trunkOpen": true,
+    "darkVignette": true,
+    "chars": [
+      {
+        "key": "jahid",
+        "x": 355,
+        "bottom": 765,
+        "expr": "sad",
+        "pose": "sit_floor",
+        "facing": "right",
+        "shadowFace": true,
+        "tears": true
+      },
+      {
+        "key": "kashem_chacha",
+        "x": 535,
+        "bottom": 765,
+        "expr": "sad",
+        "pose": "stand",
+        "facing": "left",
+        "walkFromX": 720, // FIX: Make Kashem Chacha walk in from outside the frame
+        "walkToX": 535,
+        "talkRanges": [
+          [
+            68.46,
+            69.75
+          ]
+        ]
+      }
+    ],
+    "bubbles": [
+      {
+        "text": "বাবা, কাল সন্ধ্যায় তোমার আব্বা\nআমারে ডাকছিলেন।",
+        "y": 155,
+        "speakerX": 465,
+        "start": 68.46,
+        "end": 69.75
+      }
+    ],
+    "note": "কাশেম চাচা আস্তে কইলেন, বাবা কাল সন্ধ্যায়...",
+    "fromZoom": 1.017,
+    "zoom": 1.033,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s25",
+    "start": 69.75,
+    "end": 71.9,
+    "bg": "abbas_room_calendar_wall",
+    "trunkOpen": true,
+    "darkVignette": true,
+    "chars": [
+      {
+        "key": "jahid",
+        "x": 355,
+        "bottom": 765,
+        "expr": "sad",
+        "pose": "sit_floor",
+        "facing": "right",
+        "shadowFace": true,
+        "tears": true
+      },
+      {
+        "key": "kashem_chacha",
+        "x": 535,
+        "bottom": 765,
+        "expr": "sad",
+        "pose": "stand",
+        "facing": "left",
+        "talkRanges": [
+          [
+            69.75,
+            71.5
+          ]
+        ]
+      }
+    ],
+    "bubbles": [
+      {
+        "text": "বাবা, কাল সন্ধ্যায় তোমার আব্বা\nআমারে ডাকছিলেন।",
+        "y": 155,
+        "speakerX": 465,
+        "start": 69.75,
+        "end": 71.5
+      }
+    ],
+    "note": "...তোমার আব্বা আমারে ডাকছিলেন।",
+    "fromZoom": 1.033,
+    "zoom": 1.05,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s26",
+    "start": 71.9,
+    "end": 75.18,
+    "bg": "jahids_prepared_room_clean",
+    "darkVignette": false,
+    "sfx": [
+      {
+        "file": "whoosh.wav",
+        "at": 71.95,
+        "volume": 0.22
+      }
+    ],
+    "chars": [
+      {
+        "key": "abba",
+        "x": 455,
+        "bottom": 755,
+        "expr": "happy",
+        "pose": "stand",
+        "facing": "left",
+        "wearGlasses": true,
+        "cleanPanjabi": true,
+        "talkRanges": [
+          [
+            72.14,
+            75.1
+          ]
+        ]
+      }
+    ],
+    "bubbles": [
+      {
+        "text": "জাহিদ কাল আসব।\nঘরটা ঝাড়ু দিয়া রাখি।",
+        "y": 150,
+        "speakerX": 445,
+        "start": 72.14,
+        "end": 75.1
+      }
+    ],
+    "note": "কইলেন, জাহিদ কাল আসব। ঘরটা ঝাড়ু দিয়া রাখি।",
     "fromZoom": 1.0,
     "zoom": 1.018,
     "fromFocusX": 360,
@@ -996,65 +1014,31 @@ export const SHOTS_FULL: FullShot[] = [
     "focusY": 475
   },
   {
-    "id": "s28",
-    "start": 73.2,
-    "end": 75.4,
-    "bg": "mymensingh_village_home_courtyard",
+    "id": "s27",
+    "start": 75.18,
+    "end": 77.71,
+    "bg": "jahids_prepared_room_clean",
+    "darkVignette": false,
     "chars": [
       {
-        "key": "villager2",
-        "x": 165,
-        "bottom": 700,
-        "scale": 0.86,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "villager3",
-        "x": 245,
-        "bottom": 715,
-        "scale": 0.88,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "kashem_chacha",
-        "x": 455,
-        "bottom": 720,
-        "scale": 0.9,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left"
-      },
-      {
-        "key": "villager1",
-        "x": 545,
-        "bottom": 715,
-        "scale": 0.88,
-        "expr": "worried",
-        "pose": "whisper",
-        "facing": "left"
-      },
-      {
-        "key": "villager4",
-        "x": 615,
-        "bottom": 730,
-        "scale": 0.84,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left"
-      },
-      {
         "key": "jahid",
-        "x": 355,
-        "bottom": 775,
-        "expr": "upset",
-        "pose": "stand"
+        "x": 515,
+        "bottom": 760,
+        "expr": "sad",
+        "pose": "stand",
+        "facing": "left",
+        "tears": true
       }
     ],
-    "note": "কে যেন ফিসফিস কইরা কইল...",
+    "popups": [
+      {
+        "kind": "items",
+        "text": "ঘরের মেঝে ঝকঝক করতেছিল",
+        "start": 75.35,
+        "end": 77.71
+      }
+    ],
+    "note": "ঘরের মেঝে ঝকঝক করতেছিল।",
     "fromZoom": 1.018,
     "zoom": 1.035,
     "fromFocusX": 360,
@@ -1063,81 +1047,31 @@ export const SHOTS_FULL: FullShot[] = [
     "focusY": 475
   },
   {
-    "id": "s29",
-    "start": 75.4,
-    "end": 78.0,
-    "bg": "mymensingh_village_home_courtyard",
+    "id": "s28",
+    "start": 77.71,
+    "end": 80.04,
+    "bg": "jahids_prepared_room_clean",
+    "darkVignette": false,
     "chars": [
       {
-        "key": "villager2",
-        "x": 165,
-        "bottom": 700,
-        "scale": 0.86,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "villager3",
-        "x": 245,
-        "bottom": 715,
-        "scale": 0.88,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "kashem_chacha",
-        "x": 455,
-        "bottom": 720,
-        "scale": 0.9,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left"
-      },
-      {
-        "key": "villager1",
-        "x": 545,
-        "bottom": 715,
-        "scale": 0.88,
-        "expr": "upset",
-        "pose": "whisper",
-        "facing": "left",
-        "talkRanges": [
-          [
-            75.4,
-            77.95
-          ]
-        ]
-      },
-      {
-        "key": "villager4",
-        "x": 615,
-        "bottom": 730,
-        "scale": 0.84,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left"
-      },
-      {
         "key": "jahid",
-        "x": 355,
-        "bottom": 775,
-        "expr": "upset",
+        "x": 515,
+        "bottom": 760,
+        "expr": "sad",
         "pose": "stand",
-        "shadowFace": true
+        "facing": "left",
+        "tears": true
       }
     ],
-    "bubbles": [
+    "popups": [
       {
-        "text": "ঢাকার ছেলে তো\nবছরে দুইবার আসে।",
-        "y": 155,
-        "speakerX": 525,
-        "start": 75.4,
-        "end": 77.95
+        "kind": "items",
+        "text": "পুরানা বিছানায় নতুন চাদর",
+        "start": 77.9,
+        "end": 80.04
       }
     ],
-    "note": "\"ঢাকার ছেলে তো বছরে দুইবার আসে।\"",
+    "note": "আমার পুরানা বিছানায় নতুন চাদর।",
     "fromZoom": 1.035,
     "zoom": 1.052,
     "fromFocusX": 360,
@@ -1146,67 +1080,32 @@ export const SHOTS_FULL: FullShot[] = [
     "focusY": 475
   },
   {
-    "id": "s30",
-    "start": 78.0,
-    "end": 80.25,
-    "bg": "mymensingh_village_home_courtyard",
+    "id": "s29",
+    "start": 80.04,
+    "end": 83.5,
+    "bg": "jahids_prepared_room_clean",
     "darkVignette": true,
     "chars": [
       {
-        "key": "villager2",
-        "x": 165,
-        "bottom": 700,
-        "scale": 0.86,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "villager3",
-        "x": 245,
-        "bottom": 715,
-        "scale": 0.88,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "kashem_chacha",
-        "x": 455,
-        "bottom": 720,
-        "scale": 0.9,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left"
-      },
-      {
-        "key": "villager1",
-        "x": 545,
-        "bottom": 715,
-        "scale": 0.88,
-        "expr": "worried",
-        "pose": "whisper",
-        "facing": "left"
-      },
-      {
-        "key": "villager4",
-        "x": 615,
-        "bottom": 730,
-        "scale": 0.84,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left"
-      },
-      {
         "key": "jahid",
-        "x": 355,
-        "bottom": 775,
+        "x": 530,
+        "bottom": 755,
         "expr": "sad",
         "pose": "head_down",
-        "shadowFace": true
+        "facing": "left",
+        "shadowFace": true,
+        "tears": true
       }
     ],
-    "note": "আমি মাথা নামাইয়া রইলাম।",
+    "popups": [
+      {
+        "kind": "items",
+        "text": "মাদুরে ২টা থালা • পাশে ২টা গ্লাস",
+        "start": 80.3,
+        "end": 83.5
+      }
+    ],
+    "note": "মাদুরে দুইটা থালা উল্টাইয়া রাখা। পাশে দুইটা গ্লাস।",
     "fromZoom": 1.052,
     "zoom": 1.07,
     "fromFocusX": 360,
@@ -1215,582 +1114,32 @@ export const SHOTS_FULL: FullShot[] = [
     "focusY": 475
   },
   {
-    "id": "s31",
-    "start": 80.25,
-    "end": 83.6,
-    "bg": "abbas_room_calendar_wall",
-    "darkVignette": true,
-    "sfx": [
-      {
-        "file": "footsteps.wav",
-        "at": 80.4,
-        "volume": 0.24
-      }
-    ],
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 475,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "walk",
-        "walkFromX": 545,
-        "walkToX": 465,
-        "facing": "left"
-      }
-    ],
-    "popups": [
-      {
-        "kind": "items",
-        "text": "চৌকি • বালিশের পাশে চশমা",
-        "start": 81.1,
-        "end": 83.6
-      }
-    ],
-    "note": "ঘরে ঢুকলাম। আব্বার চৌকি। চশমাটা বালিশের পাশে।",
-    "fromZoom": 1.0,
-    "zoom": 1.017,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s32",
-    "start": 83.6,
-    "end": 86.4,
-    "bg": "abbas_room_calendar_wall",
-    "darkVignette": true,
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 465,
-        "bottom": 765,
-        "expr": "upset",
-        "pose": "stand",
-        "facing": "left"
-      }
-    ],
-    "note": "আর দেয়ালে সেই ক্যালেন্ডার।",
-    "fromZoom": 1.017,
-    "zoom": 1.033,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s33",
-    "start": 86.4,
-    "end": 89.8,
-    "bg": "abbas_room_calendar_wall",
-    "darkVignette": true,
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 445,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left",
-        "shadowFace": true
-      }
-    ],
-    "note": "আমি কোনোদিন ভালো কইরা দেখি নাই। আইজ দেখলাম।",
-    "fromZoom": 1.033,
-    "zoom": 1.05,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s34",
-    "start": 89.8,
-    "end": 93.25,
-    "bg": "calendar_closeup_detail",
-    "darkVignette": true,
-    "sfx": [
-      {
-        "file": "paper_flip.wav",
-        "at": 89.85,
-        "volume": 0.26
-      }
-    ],
-    "chars": [],
-    "popups": [
-      {
-        "kind": "items",
-        "text": "প্রতি মাসে তিনটি লাল গোল দাগ",
-        "start": 90.2,
-        "end": 93.25
-      }
-    ],
-    "note": "প্রতি মাসের পাতায় তিনটা কইরা লাল গোল দাগ।",
-    "fromZoom": 1.0,
-    "zoom": 1.04,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s35",
-    "start": 93.25,
-    "end": 96.4,
+    "id": "s30",
+    "start": 83.5,
+    "end": 85.96,
     "bg": "abbas_room_calendar_wall",
     "trunkOpen": true,
+    "nightTint": true,
     "darkVignette": true,
-    "sfx": [
-      {
-        "file": "trunk_creak.wav",
-        "at": 95.3,
-        "volume": 0.34
-      }
-    ],
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 470,
-        "bottom": 765,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "left"
-      }
-    ],
-    "popups": [
-      {
-        "kind": "items",
-        "text": "চৌকির নিচে টিনের ট্রাঙ্ক",
-        "start": 93.6,
-        "end": 96.4
-      }
-    ],
-    "note": "চৌকির নিচে একটা টিনের ট্রাঙ্ক। খুইলা দেখি...",
-    "fromZoom": 1.0,
-    "zoom": 1.01,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s36",
-    "start": 96.4,
-    "end": 99.4,
-    "bg": "abbas_room_calendar_wall",
-    "trunkOpen": true,
-    "darkVignette": true,
-    "sfx": [
-      {
-        "file": "paper_flip.wav",
-        "at": 96.8,
-        "volume": 0.28
-      }
-    ],
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 470,
-        "bottom": 765,
-        "expr": "worried",
-        "pose": "hold_calendar",
-        "facing": "left"
-      }
-    ],
-    "popups": [
-      {
-        "kind": "items",
-        "text": "ভাঁজ করা পুরানা ক্যালেন্ডার",
-        "start": 96.9,
-        "end": 99.4
-      }
-    ],
-    "note": "ভাঁজ করা পুরানা ক্যালেন্ডার।",
-    "fromZoom": 1.01,
-    "zoom": 1.02,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s37",
-    "start": 99.4,
-    "end": 102.9,
-    "bg": "abbas_room_calendar_wall",
-    "trunkOpen": true,
-    "darkVignette": true,
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 470,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "hold_calendar",
-        "facing": "left",
-        "shadowFace": true
-      }
-    ],
-    "popups": [
-      {
-        "kind": "year",
-        "text": "১১টা + ১টা = ১২টা ক্যালেন্ডার",
-        "start": 99.8,
-        "end": 102.9
-      }
-    ],
-    "note": "গুইনা দেখলাম, এগারোটা। দেয়ালেরটা নিয়া বারোটা।",
-    "fromZoom": 1.02,
-    "zoom": 1.03,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s38",
-    "start": 102.9,
-    "end": 106.4,
-    "bg": "abbas_room_calendar_wall",
-    "trunkOpen": true,
-    "darkVignette": true,
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 470,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "hold_calendar",
-        "facing": "left",
-        "shadowFace": true,
-        "tears": true
-      }
-    ],
-    "popups": [
-      {
-        "kind": "items",
-        "text": "সবগুলায় প্রতি মাসে তিনটি লাল দাগ",
-        "start": 103.3,
-        "end": 106.4
-      }
-    ],
-    "note": "সবগুলায় একই। প্রতি মাসে তিনটা লাল দাগ।",
-    "fromZoom": 1.03,
-    "zoom": 1.04,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s39",
-    "start": 106.4,
-    "end": 109.6,
-    "bg": "abbas_room_calendar_wall",
-    "trunkOpen": true,
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 355,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "hold_calendar"
-      },
-      {
-        "key": "kashem_chacha",
-        "x": 535,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "walk",
-        "facing": "left",
-        "walkFromX": 720,
-        "walkToX": 535,
-        "talkRanges": [
-          [
-            108.77,
-            109.6
-          ]
-        ]
-      }
-    ],
-    "bubbles": [
-      {
-        "text": "ওই দাগের দিনগুলায় তোমার আব্বা\nকাউরে কিছু কইত না, বাবা।",
-        "y": 155,
-        "speakerX": 465,
-        "start": 108.77,
-        "end": 109.6
-      }
-    ],
-    "note": "কাশেম চাচা দরজায় দাঁড়াইয়া কইলেন...",
-    "fromZoom": 1.04,
-    "zoom": 1.05,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s40",
-    "start": 109.6,
-    "end": 113.0,
-    "bg": "abbas_room_calendar_wall",
-    "trunkOpen": true,
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 355,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "hold_calendar"
-      },
-      {
-        "key": "kashem_chacha",
-        "x": 535,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left",
-        "talkRanges": [
-          [
-            109.6,
-            113.0
-          ]
-        ]
-      }
-    ],
-    "bubbles": [
-      {
-        "text": "ওই দাগের দিনগুলায় তোমার আব্বা\nকাউরে কিছু কইত না, বাবা।",
-        "y": 155,
-        "speakerX": 465,
-        "start": 109.6,
-        "end": 113.0
-      }
-    ],
-    "note": "\"ওই দাগের দিনগুলায় তোমার আব্বা কাউরে কিছু কইত না, বাবা।\"",
-    "fromZoom": 1.05,
-    "zoom": 1.06,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s41",
-    "start": 113.0,
-    "end": 115.1,
-    "bg": "abbas_room_calendar_wall",
-    "sfx": [
-      {
-        "file": "whoosh.wav",
-        "at": 113.05,
-        "volume": 0.22
-      }
-    ],
     "chars": [
       {
         "key": "abba",
-        "x": 360,
-        "bottom": 780,
-        "expr": "warm",
-        "pose": "stand",
-        "wearGlasses": true,
-        "cleanPanjabi": true
-      }
-    ],
-    "popups": [
-      {
-        "kind": "badge",
-        "text": "সকাল • ধোয়া পাঞ্জাবি",
-        "start": 113.25,
-        "end": 115.1
-      }
-    ],
-    "note": "সকালে ধোয়া পাঞ্জাবি পরত।",
-    "fromZoom": 1.06,
-    "zoom": 1.07,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s42",
-    "start": 115.1,
-    "end": 117.6,
-    "bg": "village_bus_stand_afternoon",
-    "sfx": [
-      {
-        "file": "morning_birds.wav",
-        "at": 115.2,
-        "volume": 0.2
-      }
-    ],
-    "chars": [
-      {
-        "key": "abba",
-        "x": 228,
-        "bottom": 556,
-        "scale": 0.78,
+        "x": 165,
+        "bottom": 524,
         "expr": "normal",
-        "pose": "sit_bench",
-        "wearGlasses": true,
-        "cleanPanjabi": true
+        "pose": "bed_lie",
+        "eyesClosed": true
       }
     ],
     "popups": [
       {
         "kind": "clock",
-        "text": "বিকাল • বাসস্ট্যান্ডে অপেক্ষা",
-        "start": 115.4,
-        "end": 117.6
+        "text": "আব্বা এক রাত আগে চইলা গেলেন",
+        "start": 83.85,
+        "end": 85.96
       }
     ],
-    "note": "বিকালে বাসস্ট্যান্ডে গিয়া বইসা থাকত।",
-    "fromZoom": 1.0,
-    "zoom": 1.025,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s43",
-    "start": 117.6,
-    "end": 120.0,
-    "bg": "village_bus_stand_afternoon",
-    "darkVignette": true,
-    "sfx": [
-      {
-        "file": "footsteps.wav",
-        "at": 118.0,
-        "volume": 0.24
-      }
-    ],
-    "chars": [
-      {
-        "key": "abba",
-        "x": 265,
-        "bottom": 788,
-        "expr": "sad",
-        "pose": "walk",
-        "walkFromX": 225,
-        "walkToX": 355,
-        "wearGlasses": true,
-        "cleanPanjabi": true,
-        "shadowFace": true
-      }
-    ],
-    "popups": [
-      {
-        "kind": "clock",
-        "text": "সন্ধ্যা • খালি হাতে ফেরা",
-        "start": 117.9,
-        "end": 120.0
-      }
-    ],
-    "note": "সন্ধ্যায় কিছু না কইয়া ফিরত।",
-    "fromZoom": 1.025,
-    "zoom": 1.05,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s44",
-    "start": 120.0,
-    "end": 122.4,
-    "bg": "abbas_room_calendar_wall",
-    "trunkOpen": true,
-    "darkVignette": true,
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 355,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "hold_calendar",
-        "shadowFace": true,
-        "tears": true
-      },
-      {
-        "key": "kashem_chacha",
-        "x": 535,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left"
-      }
-    ],
-    "note": "আমার গলা শুকাইয়া গেল।",
-    "fromZoom": 1.0,
-    "zoom": 1.025,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s45",
-    "start": 122.4,
-    "end": 125.85,
-    "bg": "abbas_room_calendar_wall",
-    "trunkOpen": true,
-    "darkVignette": true,
-    "chars": [
-      {
-        "key": "jahid",
-        "x": 385,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "hold_calendar",
-        "facing": "left",
-        "shadowFace": true,
-        "tears": true
-      },
-      {
-        "key": "kashem_chacha",
-        "x": 545,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left"
-      }
-    ],
-    "note": "আমি দেয়ালের ক্যালেন্ডারটার দিকে ফিরলাম। এই মাসের পাতা।",
-    "fromZoom": 1.025,
-    "zoom": 1.05,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475
-  },
-  {
-    "id": "s46",
-    "start": 125.85,
-    "end": 128.45,
-    "bg": "calendar_closeup_detail",
-    "darkVignette": true,
-    "sfx": [
-      {
-        "file": "paper_flip.wav",
-        "at": 126.05,
-        "volume": 0.25
-      }
-    ],
-    "chars": [],
-    "popups": [
-      {
-        "kind": "badge",
-        "text": "আইজের তারিখে লাল গোল দাগ",
-        "start": 126.15,
-        "end": 128.45
-      }
-    ],
-    "note": "আইজের তারিখে গোল দাগ।",
+    "note": "আব্বা এক রাত আগে চইলা গেলেন।",
     "fromZoom": 1.0,
     "zoom": 1.014,
     "fromFocusX": 360,
@@ -1799,14 +1148,33 @@ export const SHOTS_FULL: FullShot[] = [
     "focusY": 475
   },
   {
-    "id": "s47",
-    "start": 128.45,
-    "end": 131.5,
-    "bg": "calendar_closeup_detail",
-    "calendarNoteVisible": true,
+    "id": "s31",
+    "start": 85.96,
+    "end": 88.12,
+    "bg": "abbas_room_calendar_wall",
+    "trunkOpen": true,
     "darkVignette": true,
-    "chars": [],
-    "note": "দাগের নিচে আব্বার কাঁপা হাতের লেখা।",
+    "chars": [
+      {
+        "key": "jahid",
+        "x": 385,
+        "bottom": 765,
+        "expr": "sad",
+        "pose": "head_down",
+        "facing": "left",
+        "shadowFace": true,
+        "tears": true
+      }
+    ],
+    "popups": [
+      {
+        "kind": "clock",
+        "text": "আমি আইলাম এক রাত দেরিতে",
+        "start": 86.2,
+        "end": 88.12
+      }
+    ],
+    "note": "আমি আইলাম এক রাত দেরিতে।",
     "fromZoom": 1.014,
     "zoom": 1.028,
     "fromFocusX": 360,
@@ -1815,14 +1183,25 @@ export const SHOTS_FULL: FullShot[] = [
     "focusY": 475
   },
   {
-    "id": "s48",
-    "start": 131.5,
-    "end": 133.9,
-    "bg": "calendar_closeup_detail",
-    "calendarNoteVisible": true,
+    "id": "s32",
+    "start": 88.12,
+    "end": 90.35,
+    "bg": "abbas_room_calendar_wall",
+    "trunkOpen": true,
     "darkVignette": true,
-    "chars": [],
-    "note": "একটাই লাইন। \"জাহিদ আইজ আসব...\"",
+    "chars": [
+      {
+        "key": "jahid",
+        "x": 385,
+        "bottom": 765,
+        "expr": "sad",
+        "pose": "stand",
+        "facing": "left",
+        "shadowFace": true,
+        "tears": true
+      }
+    ],
+    "note": "এইবার সত্যিই আসছিলাম।",
     "fromZoom": 1.028,
     "zoom": 1.042,
     "fromFocusX": 360,
@@ -1831,14 +1210,25 @@ export const SHOTS_FULL: FullShot[] = [
     "focusY": 475
   },
   {
-    "id": "s49",
-    "start": 133.9,
-    "end": 136.12,
-    "bg": "calendar_closeup_detail",
-    "calendarNoteVisible": true,
+    "id": "s33",
+    "start": 90.35,
+    "end": 92.65,
+    "bg": "abbas_room_calendar_wall",
+    "trunkOpen": true,
     "darkVignette": true,
-    "chars": [],
-    "note": "\"...এইবার ঠিক আসব।\"",
+    "chars": [
+      {
+        "key": "jahid",
+        "x": 385,
+        "bottom": 765,
+        "expr": "sad",
+        "pose": "sit_floor",
+        "facing": "left",
+        "shadowFace": true,
+        "tears": true
+      }
+    ],
+    "note": "আর এই প্রথম আব্বা দেখতে পাইলেন না।",
     "fromZoom": 1.042,
     "zoom": 1.056,
     "fromFocusX": 360,
@@ -1847,21 +1237,300 @@ export const SHOTS_FULL: FullShot[] = [
     "focusY": 475
   },
   {
-    "id": "s50",
-    "start": 136.12,
-    "end": 139.12,
-    "bg": "calendar_closeup_detail",
-    "calendarNoteVisible": true,
+    "id": "s34",
+    "start": 92.65,
+    "end": 95.7,
+    "bg": "abbas_room_calendar_wall",
+    "trunkOpen": true,
     "darkVignette": true,
-    "chars": [],
-    "ctaLines": [
-      "আব্বা প্রতিটা লাল দাগের নিচে",
-      "কী লেখছিলেন,",
-      "পার্ট ২ এ জানবেন।"
+    "sfx": [
+      {
+        "file": "footsteps.wav",
+        "at": 92.8,
+        "volume": 0.24
+      }
     ],
-    "note": "CTA (৩ সেকেন্ড): আব্বা প্রতিটা লাল দাগের নিচে কী লেখছিলেন, পার্ট ২ এ জানবেন।",
+    "chars": [
+      {
+        "key": "jahid",
+        "x": 455,
+        "bottom": 765,
+        "expr": "sad",
+        "pose": "point_wall",
+        "facing": "left",
+        "shadowFace": true
+      }
+    ],
+    "popups": [
+      {
+        "kind": "items",
+        "text": "১২ নাম্বার ক্যালেন্ডারটা নামাইলাম",
+        "start": 94.7,
+        "end": 95.7
+      }
+    ],
+    "note": "দাফনের পর আমি আব্বার ঘর থিকা ১২ নাম্বার ক্যালেন্ডারটা...",
     "fromZoom": 1.056,
     "zoom": 1.07,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s35",
+    "start": 95.7,
+    "end": 98.25,
+    "bg": "calendar_closeup_detail",
+    "darkVignette": true,
+    "calendarHeader": "১২ নাম্বার ক্যালেন্ডার — শেষ দাগ",
+    "sfx": [
+      {
+        "file": "paper_flip.wav",
+        "at": 95.9,
+        "volume": 0.26
+      }
+    ],
+    "chars": [],
+    "note": "...নামাইলাম। শেষ দাগের নিচে...",
+    "fromZoom": 1.0,
+    "zoom": 1.025,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s36",
+    "start": 98.25,
+    "end": 101.05,
+    "bg": "calendar_closeup_detail",
+    "darkVignette": true,
+    "calendarHeader": "১২ নাম্বার ক্যালেন্ডার — শেষ দাগ",
+    "calendarNoteLines": [
+      "“আইছি, আব্বা।”"
+    ],
+    "calendarNoteColor": "#1e3a5f",
+    "sfx": [
+      {
+        "file": "pen_write.wav",
+        "at": 98.6,
+        "volume": 0.34
+      }
+    ],
+    "chars": [],
+    "popups": [
+      {
+        "kind": "year",
+        "text": "আমার কলমে লিখলাম: “আইছি, আব্বা।”",
+        "start": 99.0,
+        "end": 101.05
+      }
+    ],
+    "note": "আমার কলমে লিখলাম, আইছি আব্বা।",
+    "fromZoom": 1.025,
+    "zoom": 1.05,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s37",
+    "start": 101.05,
+    "end": 103.55,
+    "bg": "village_friday_path_mosque",
+    "darkVignette": false,
+    "sfx": [
+      {
+        "file": "morning_birds.wav",
+        "at": 101.2,
+        "volume": 0.22
+      },
+      {
+        "file": "footsteps.wav",
+        "at": 101.4,
+        "volume": 0.22
+      }
+    ],
+    "chars": [
+      {
+        "key": "jahid",
+        "x": 360,
+        "bottom": 770,
+        "expr": "sad",
+        "pose": "walk",
+        "walkFromX": 295,
+        "walkToX": 380,
+        "facing": "right"
+      }
+    ],
+    "popups": [
+      {
+        "kind": "badge",
+        "text": "এখন প্রতি শুক্রবার আসি",
+        "start": 101.35,
+        "end": 103.55
+      }
+    ],
+    "note": "এখন প্রতি শুক্রবার আসি।",
+    "fromZoom": 1.0,
+    "zoom": 1.025,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s38",
+    "start": 103.55,
+    "end": 105.85,
+    "bg": "village_friday_path_mosque",
+    "darkVignette": true,
+    "chars": [
+      {
+        "key": "jahid",
+        "x": 380,
+        "bottom": 770,
+        "expr": "sad",
+        "pose": "stand",
+        "facing": "right",
+        "shadowFace": true,
+        "tears": true
+      }
+    ],
+    "popups": [
+      {
+        "kind": "items",
+        "text": "দাগ দেওয়ার মানুষটা আর নাই",
+        "start": 103.65,
+        "end": 105.85
+      }
+    ],
+    "note": "দাগ দেওয়ার মানুষটা আর নাই।",
+    "fromZoom": 1.025,
+    "zoom": 1.05,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s39",
+    "start": 105.85,
+    "end": 109.1,
+    "bg": "mymensingh_village_home_courtyard",
+    "darkVignette": false,
+    "chars": [
+      {
+        "key": "abba",
+        "x": 360,
+        "bottom": 745,
+        "expr": "warm",
+        "pose": "stand",
+        "wearGlasses": true
+      }
+    ],
+    "popups": [
+      {
+        "kind": "badge",
+        "text": "সময় থাকতে তাদের সময় দিন",
+        "start": 107.15,
+        "end": 109.1
+      }
+    ],
+    "note": "আপনার সেই মানুষটা আছে তো? সময় থাকতে তাদের সময় দিন।",
+    "fromZoom": 1.0,
+    "zoom": 1.025,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s40",
+    "start": 109.1,
+    "end": 112.05,
+    "bg": "mymensingh_village_home_courtyard",
+    "darkVignette": true,
+    "chars": [
+      {
+        "key": "abba",
+        "x": 360,
+        "bottom": 745,
+        "expr": "sad",
+        "pose": "stand",
+        "wearGlasses": true,
+        "shadowFace": true
+      }
+    ],
+    "note": "একদিন হঠাৎ করে চলে যাবে...",
+    "fromZoom": 1.025,
+    "zoom": 1.05,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s41",
+    "start": 112.05,
+    "end": 114.78,
+    "bg": "abbas_room_calendar_wall",
+    "trunkOpen": false,
+    "darkVignette": true,
+    "chars": [
+      {
+        "key": "jahid",
+        "x": 455,
+        "bottom": 765,
+        "expr": "sad",
+        "pose": "head_down",
+        "facing": "left",
+        "shadowFace": true,
+        "tears": true
+      }
+    ],
+    "popups": [
+      {
+        "kind": "items",
+        "text": "তখন আর আফসোস ছাড়া কিছুই করার থাকবে না",
+        "start": 112.35,
+        "end": 114.78
+      }
+    ],
+    "note": "...কিন্তু তখন আর আফসোস ছাড়া কিছুই করতে পারবেন না।",
+    "fromZoom": 1.0,
+    "zoom": 1.04,
+    "fromFocusX": 360,
+    "focusX": 360,
+    "fromFocusY": 475,
+    "focusY": 475
+  },
+  {
+    "id": "s42",
+    "start": 114.78,
+    "end": 118.0,
+    "bg": "village_friday_path_mosque",
+    "darkVignette": true,
+    "chars": [
+      {
+        "key": "abba",
+        "x": 360,
+        "bottom": 760,
+        "expr": "warm",
+        "pose": "stand",
+        "wearGlasses": true
+      }
+    ],
+    "ctaLines": [
+      "আপনার বাবা কি",
+      "আপনার জন্য অপেক্ষা করে?",
+      "কমেন্টে জানাবেন"
+    ],
+    "note": "শেষ প্রশ্ন (CTA): আপনার বাবা কি আপনার জন্য অপেক্ষা করে?",
+    "fromZoom": 1.0,
+    "zoom": 1.04,
     "fromFocusX": 360,
     "focusX": 360,
     "fromFocusY": 475,

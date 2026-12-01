@@ -335,10 +335,10 @@ jobs:
           ls -la "$ZIP_NAME"
 
       # ==========================================
-      # ধাপ ৪.৫: ৩টি মূল ফাইল (Backgrounds / fullData / Characters) এক ZIP-এ
+      # ধাপ ৪.৫: ৫টি মূল ফাইল (Backgrounds / fullData / Characters / Overlays / FullVideo) এক ZIP-এ
       # — স্টিলের ZIP-এর পাশাপাশি রিলিজে আপলোড হবে, আলাদা করে ডাউনলোড করা যাবে
       # ==========================================
-      - name: Step 4.5 - Package 3 Main Files into ZIP
+      - name: Step 4.5 - Package 5 Main Files into ZIP
         if: always()
         working-directory: ${{ steps.find_project.outputs.project_dir }}
         env:
@@ -346,7 +346,7 @@ jobs:
         run: |
           mkdir -p out
           FILES=""
-          for f in src/Backgrounds.tsx src/fullData.ts src/Characters.tsx; do
+          for f in src/Backgrounds.tsx src/fullData.ts src/Characters.tsx src/Overlays.tsx src/FullVideo.tsx; do
             if [ -f "$f" ]; then
               FILES="$FILES $f"
             else
@@ -354,7 +354,7 @@ jobs:
             fi
           done
           if [ -z "$FILES" ]; then
-            echo "মূল ৩ ফাইলের একটাও পাওয়া যায়নি — ZIP বানানো হচ্ছে না।"
+            echo "মূল ৫ ফাইলের একটাও পাওয়া যায়নি — ZIP বানানো হচ্ছে না।"
             exit 0
           fi
           ZIP_BASE="${ZIP_BASE:-project}"
@@ -375,7 +375,7 @@ jobs:
           name: "Remotion Run #${{ github.run_number }}"
           body: |
             সোর্স ZIP থেকে স্টিল / ভিডিও রেন্ডার করা হয়েছে।
-            ৩টি মূল ফাইল (Backgrounds / fullData / Characters) আলাদা ZIP-এ আছে।
+            ৫টি মূল ফাইল (Backgrounds / fullData / Characters / Overlays / FullVideo) আলাদা ZIP-এ আছে।
             project/ ফোল্ডারে গিটহাবেই এডিট করা যাবে (github.dev) — এডিট শেষে Actions থেকে Run workflow চাপতে হবে।
             Mode: ${{ github.event.inputs.mode || 'stills' }} (stills = ছবি, video = ফুল ভিডিও, draft = ড্রাফ্ট ভিডিও)
             Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

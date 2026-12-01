@@ -141,7 +141,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "আর কয়দিন আছিস রে?",
         "y": 155,
-        "speakerX": 465,
+        "speakerX": 630,
         "start": 3.8,
         "end": 5.25
       }
@@ -149,7 +149,7 @@ export const SHOTS_FULL: FullShot[] = [
     "fromZoom": 1.08,
     "zoom": 1.2,
     "fromFocusX": 565,
-    "focusX": 615,
+    "focusX": 605,
     "fromFocusY": 495,
     "focusY": 525,
     "note": "আব্বার প্রশ্ন: আর কয়দিন আছিস রে?"
@@ -191,7 +191,7 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "fromZoom": 1.2,
     "zoom": 1.18,
-    "fromFocusX": 615,
+    "fromFocusX": 605,
     "focusX": 465,
     "fromFocusY": 525,
     "focusY": 520,
@@ -294,17 +294,17 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 455,
+        "x": 435,
         "bottom": 765,
         "expr": "warm",
         "pose": "walk",
-        "walkFromX": 365,
-        "walkToX": 465,
+        "walkFromX": 345,
+        "walkToX": 435,
         "facing": "right"
       },
       {
         "key": "abba",
-        "x": 655,
+        "x": 625,
         "bottom": 765,
         "expr": "warm",
         "pose": "stand",
@@ -313,8 +313,18 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "shiuli",
-        "x": 745,
+        "x": 715,
         "bottom": 760,
+        "expr": "warm",
+        "pose": "stand",
+        "facing": "left",
+        "lookX": -3.5
+      },
+      {
+        "key": "guest3",
+        "x": 785,
+        "bottom": 752,
+        "scale": 0.92,
         "expr": "warm",
         "pose": "stand",
         "facing": "left",
@@ -346,7 +356,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 465,
+        "x": 435,
         "bottom": 765,
         "expr": "warm",
         "pose": "stand",
@@ -355,7 +365,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 655,
+        "x": 625,
         "bottom": 765,
         "expr": "warm",
         "pose": "stand",
@@ -364,8 +374,18 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "shiuli",
-        "x": 745,
+        "x": 715,
         "bottom": 760,
+        "expr": "warm",
+        "pose": "stand",
+        "facing": "left",
+        "lookX": -3.0
+      },
+      {
+        "key": "guest3",
+        "x": 785,
+        "bottom": 752,
+        "scale": 0.92,
         "expr": "warm",
         "pose": "stand",
         "facing": "left",
@@ -383,7 +403,7 @@ export const SHOTS_FULL: FullShot[] = [
     "fromZoom": 1.06,
     "zoom": 1.18,
     "fromFocusX": 560,
-    "focusX": 645,
+    "focusX": 625,
     "fromFocusY": 480,
     "focusY": 515,
     "note": "বাড়িতে আব্বা, বয়স ৭১"
@@ -397,7 +417,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 465,
+        "x": 435,
         "bottom": 765,
         "expr": "warm",
         "pose": "stand",
@@ -406,7 +426,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 655,
+        "x": 625,
         "bottom": 765,
         "expr": "warm",
         "pose": "stand",
@@ -415,8 +435,18 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "shiuli",
-        "x": 745,
+        "x": 715,
         "bottom": 760,
+        "expr": "warm",
+        "pose": "stand",
+        "facing": "left",
+        "lookX": -3.0
+      },
+      {
+        "key": "guest3",
+        "x": 785,
+        "bottom": 752,
+        "scale": 0.92,
         "expr": "warm",
         "pose": "stand",
         "facing": "left",
@@ -433,8 +463,8 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "fromZoom": 1.18,
     "zoom": 1.16,
-    "fromFocusX": 645,
-    "focusX": 715,
+    "fromFocusX": 625,
+    "focusX": 695,
     "fromFocusY": 515,
     "focusY": 510,
     "note": "বউ শিউলি ও ছেলে ফারদিন"
@@ -448,7 +478,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 465,
+        "x": 435,
         "bottom": 765,
         "expr": "sad",
         "pose": "stand",
@@ -456,7 +486,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 655,
+        "x": 625,
         "bottom": 765,
         "expr": "sad",
         "pose": "head_down",
@@ -464,9 +494,18 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "shiuli",
-        "x": 745,
+        "x": 715,
         "bottom": 760,
         "expr": "upset",
+        "pose": "stand",
+        "facing": "left"
+      },
+      {
+        "key": "guest3",
+        "x": 785,
+        "bottom": 752,
+        "scale": 0.92,
+        "expr": "sad",
         "pose": "stand",
         "facing": "left"
       }
@@ -481,7 +520,7 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "fromZoom": 1.16,
     "zoom": 1.04,
-    "fromFocusX": 715,
+    "fromFocusX": 695,
     "focusX": 585,
     "fromFocusY": 510,
     "focusY": 485,
@@ -572,7 +611,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "আর কয়দিন আছিস রে?",
         "y": 155,
-        "speakerX": 465,
+        "speakerX": 630,
         "start": 29.15,
         "end": 30.6
       }
@@ -580,7 +619,7 @@ export const SHOTS_FULL: FullShot[] = [
     "fromZoom": 1.12,
     "zoom": 1.22,
     "fromFocusX": 555,
-    "focusX": 620,
+    "focusX": 605,
     "fromFocusY": 500,
     "focusY": 525,
     "note": "প্রথম দিন আব্বার প্রশ্ন"
@@ -621,7 +660,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "ষাট দিন, আব্বা।",
         "y": 155,
-        "speakerX": 255,
+        "speakerX": 450,
         "start": 31.85,
         "end": 33.25
       }
@@ -636,7 +675,7 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "fromZoom": 1.22,
     "zoom": 1.2,
-    "fromFocusX": 620,
+    "fromFocusX": 605,
     "focusX": 475,
     "fromFocusY": 525,
     "focusY": 520,
@@ -678,7 +717,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "আর কয়দিন?",
         "y": 155,
-        "speakerX": 465,
+        "speakerX": 630,
         "start": 35.8,
         "end": 36.85
       }
@@ -686,7 +725,7 @@ export const SHOTS_FULL: FullShot[] = [
     "fromZoom": 1.2,
     "zoom": 1.22,
     "fromFocusX": 475,
-    "focusX": 615,
+    "focusX": 605,
     "fromFocusY": 520,
     "focusY": 525,
     "note": "পরদিন আবার একই প্রশ্ন"
@@ -733,7 +772,7 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "fromZoom": 1.22,
     "zoom": 1.18,
-    "fromFocusX": 615,
+    "fromFocusX": 605,
     "focusX": 475,
     "fromFocusY": 525,
     "focusY": 520,
@@ -819,6 +858,15 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "chars": [
       {
+        "key": "mizan",
+        "x": 420,
+        "bottom": 765,
+        "expr": "worried",
+        "pose": "stand",
+        "facing": "right",
+        "lookX": 3.5
+      },
+      {
         "key": "abba",
         "x": 620,
         "bottom": 765,
@@ -831,8 +879,8 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "fromZoom": 1.0,
     "zoom": 1.08,
-    "fromFocusX": 560,
-    "focusX": 620,
+    "fromFocusX": 540,
+    "focusX": 600,
     "fromFocusY": 475,
     "focusY": 485,
     "note": "আব্বা বাইরে বের হয়ে যেতেন"
@@ -881,8 +929,8 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "fromZoom": 1.08,
     "zoom": 1.18,
-    "fromFocusX": 620,
-    "focusX": 580,
+    "fromFocusX": 600,
+    "focusX": 540,
     "fromFocusY": 485,
     "focusY": 510,
     "note": "দুপুরে ক্লান্ত, ধুলা ও সিমেন্ট মাখা হাতে ফেরা"
@@ -898,23 +946,24 @@ export const SHOTS_FULL: FullShot[] = [
         "key": "mizan",
         "x": 420,
         "bottom": 765,
-        "expr": "normal",
+        "expr": "worried",
         "pose": "stand",
-        "facing": "left"
+        "facing": "right",
+        "lookX": 3.0
       },
       {
         "key": "abba",
         "x": 605,
         "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
+        "expr": "sad",
+        "pose": "head_down",
         "facing": "left"
       }
     ],
     "fromZoom": 1.18,
     "zoom": 1.06,
-    "fromFocusX": 580,
-    "focusX": 485,
+    "fromFocusX": 540,
+    "focusX": 510,
     "fromFocusY": 510,
     "focusY": 490,
     "note": "মিজান কখনো জিজ্ঞেস করেনি"
@@ -963,7 +1012,7 @@ export const SHOTS_FULL: FullShot[] = [
     "fromZoom": 1.0,
     "zoom": 1.14,
     "fromFocusX": 360,
-    "focusX": 325,
+    "focusX": 350,
     "fromFocusY": 475,
     "focusY": 500,
     "note": "ঘরের ভেতর শিউলির কাছে মিজানের ক্ষোভ"
@@ -995,8 +1044,8 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "fromZoom": 1.14,
     "zoom": 1.22,
-    "fromFocusX": 325,
-    "focusX": 430,
+    "fromFocusX": 350,
+    "focusX": 410,
     "fromFocusY": 500,
     "focusY": 515,
     "note": "শিউলি চুপচাপ মুখ ঘুরিয়ে নিল"
@@ -1018,7 +1067,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "guest1",
-        "x": 205,
+        "x": 235,
         "bottom": 754,
         "scale": 0.93,
         "expr": "normal",
@@ -1028,7 +1077,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nurul_chacha",
-        "x": 315,
+        "x": 335,
         "bottom": 762,
         "expr": "normal",
         "pose": "stand",
@@ -1037,7 +1086,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "mizan",
-        "x": 455,
+        "x": 445,
         "bottom": 768,
         "expr": "normal",
         "pose": "stand",
@@ -1046,7 +1095,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest2",
-        "x": 585,
+        "x": 555,
         "bottom": 756,
         "scale": 0.94,
         "expr": "normal",
@@ -1056,22 +1105,13 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest3",
-        "x": 655,
+        "x": 625,
         "bottom": 752,
         "scale": 0.92,
         "expr": "normal",
         "pose": "stand",
         "facing": "left",
         "lookX": -3.0
-      },
-      {
-        "key": "abba",
-        "x": 860,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
       }
     ],
     "popups": [
@@ -1083,9 +1123,9 @@ export const SHOTS_FULL: FullShot[] = [
       }
     ],
     "fromZoom": 1.0,
-    "zoom": 1.06,
-    "fromFocusX": 470,
-    "focusX": 470,
+    "zoom": 1.08,
+    "fromFocusX": 450,
+    "focusX": 450,
     "fromFocusY": 475,
     "focusY": 485,
     "note": "৪৫ দিনের মাথায় বিকেলে উঠানে ৫-৬ জন মানুষের আড্ডা"
@@ -1100,7 +1140,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "guest1",
-        "x": 205,
+        "x": 235,
         "bottom": 754,
         "scale": 0.93,
         "expr": "normal",
@@ -1110,7 +1150,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nurul_chacha",
-        "x": 315,
+        "x": 335,
         "bottom": 762,
         "expr": "warm",
         "pose": "stand",
@@ -1119,7 +1159,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "mizan",
-        "x": 455,
+        "x": 445,
         "bottom": 768,
         "expr": "warm",
         "pose": "stand",
@@ -1128,7 +1168,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest2",
-        "x": 585,
+        "x": 555,
         "bottom": 756,
         "scale": 0.94,
         "expr": "normal",
@@ -1138,28 +1178,19 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest3",
-        "x": 655,
+        "x": 625,
         "bottom": 752,
         "scale": 0.92,
         "expr": "normal",
         "pose": "stand",
         "facing": "left",
         "lookX": -3.0
-      },
-      {
-        "key": "abba",
-        "x": 860,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
       }
     ],
-    "fromZoom": 1.06,
+    "fromZoom": 1.08,
     "zoom": 1.14,
-    "fromFocusX": 470,
-    "focusX": 430,
+    "fromFocusX": 450,
+    "focusX": 440,
     "fromFocusY": 485,
     "focusY": 505,
     "note": "নুরুল চাচাসহ প্রতিবেশীদের সাথে মিজানের কথা"
@@ -1181,7 +1212,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "guest1",
-        "x": 205,
+        "x": 235,
         "bottom": 754,
         "scale": 0.93,
         "expr": "normal",
@@ -1191,7 +1222,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nurul_chacha",
-        "x": 315,
+        "x": 335,
         "bottom": 762,
         "expr": "normal",
         "pose": "stand",
@@ -1200,7 +1231,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "mizan",
-        "x": 455,
+        "x": 445,
         "bottom": 768,
         "expr": "normal",
         "pose": "stand",
@@ -1209,7 +1240,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest2",
-        "x": 585,
+        "x": 555,
         "bottom": 756,
         "scale": 0.94,
         "expr": "normal",
@@ -1219,7 +1250,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest3",
-        "x": 655,
+        "x": 625,
         "bottom": 752,
         "scale": 0.92,
         "expr": "normal",
@@ -1229,20 +1260,20 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 735,
+        "x": 715,
         "bottom": 765,
         "expr": "normal",
         "pose": "walk",
         "facing": "left",
         "lookX": -3.5,
-        "walkFromX": 860,
-        "walkToX": 745
+        "walkFromX": 830,
+        "walkToX": 715
       }
     ],
     "fromZoom": 1.14,
-    "zoom": 1.18,
-    "fromFocusX": 430,
-    "focusX": 620,
+    "zoom": 1.15,
+    "fromFocusX": 440,
+    "focusX": 510,
     "fromFocusY": 505,
     "focusY": 515,
     "note": "আব্বা সবার সামনে এসে দাঁড়ালেন"
@@ -1257,7 +1288,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "guest1",
-        "x": 205,
+        "x": 235,
         "bottom": 754,
         "scale": 0.93,
         "expr": "normal",
@@ -1267,7 +1298,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nurul_chacha",
-        "x": 315,
+        "x": 335,
         "bottom": 762,
         "expr": "normal",
         "pose": "stand",
@@ -1276,7 +1307,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "mizan",
-        "x": 455,
+        "x": 445,
         "bottom": 768,
         "expr": "upset",
         "pose": "stand",
@@ -1285,7 +1316,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest2",
-        "x": 585,
+        "x": 555,
         "bottom": 756,
         "scale": 0.94,
         "expr": "normal",
@@ -1295,7 +1326,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest3",
-        "x": 655,
+        "x": 625,
         "bottom": 752,
         "scale": 0.92,
         "expr": "normal",
@@ -1305,7 +1336,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 745,
+        "x": 715,
         "bottom": 765,
         "expr": "normal",
         "pose": "stand",
@@ -1323,17 +1354,17 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "আর কয়দিন আছিস রে?",
         "y": 152,
-        "speakerX": 495,
+        "speakerX": 715,
         "start": 72.05,
         "end": 73.52
       }
     ],
-    "fromZoom": 1.18,
-    "zoom": 1.24,
-    "fromFocusX": 620,
-    "focusX": 685,
+    "fromZoom": 1.15,
+    "zoom": 1.16,
+    "fromFocusX": 510,
+    "focusX": 540,
     "fromFocusY": 515,
-    "focusY": 525,
+    "focusY": 520,
     "note": "সবার সামনে আব্বার প্রশ্ন"
   },
   {
@@ -1346,7 +1377,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "guest1",
-        "x": 205,
+        "x": 235,
         "bottom": 754,
         "scale": 0.93,
         "expr": "normal",
@@ -1356,7 +1387,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nurul_chacha",
-        "x": 315,
+        "x": 335,
         "bottom": 762,
         "expr": "worried",
         "pose": "stand",
@@ -1365,7 +1396,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "mizan",
-        "x": 455,
+        "x": 445,
         "bottom": 768,
         "expr": "angry",
         "pose": "stand",
@@ -1374,7 +1405,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest2",
-        "x": 585,
+        "x": 555,
         "bottom": 756,
         "scale": 0.94,
         "expr": "normal",
@@ -1384,7 +1415,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest3",
-        "x": 655,
+        "x": 625,
         "bottom": 752,
         "scale": 0.92,
         "expr": "normal",
@@ -1394,7 +1425,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 745,
+        "x": 715,
         "bottom": 765,
         "expr": "worried",
         "pose": "stand",
@@ -1402,12 +1433,12 @@ export const SHOTS_FULL: FullShot[] = [
         "lookX": -3.5
       }
     ],
-    "fromZoom": 1.24,
-    "zoom": 1.24,
-    "fromFocusX": 685,
-    "focusX": 465,
-    "fromFocusY": 525,
-    "focusY": 525,
+    "fromZoom": 1.16,
+    "zoom": 1.18,
+    "fromFocusX": 540,
+    "focusX": 480,
+    "fromFocusY": 520,
+    "focusY": 520,
     "note": "মিজানের মাথায় রক্ত উঠে গেল"
   },
   {
@@ -1420,7 +1451,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "guest1",
-        "x": 205,
+        "x": 235,
         "bottom": 754,
         "scale": 0.93,
         "expr": "normal",
@@ -1430,7 +1461,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nurul_chacha",
-        "x": 315,
+        "x": 335,
         "bottom": 762,
         "expr": "worried",
         "pose": "stand",
@@ -1439,7 +1470,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "mizan",
-        "x": 455,
+        "x": 445,
         "bottom": 768,
         "expr": "angry",
         "pose": "stand",
@@ -1454,7 +1485,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest2",
-        "x": 585,
+        "x": 555,
         "bottom": 756,
         "scale": 0.94,
         "expr": "normal",
@@ -1464,7 +1495,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest3",
-        "x": 655,
+        "x": 625,
         "bottom": 752,
         "scale": 0.92,
         "expr": "normal",
@@ -1474,7 +1505,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 745,
+        "x": 715,
         "bottom": 765,
         "expr": "sad",
         "pose": "stand",
@@ -1486,17 +1517,17 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "আব্বা, রোজ রোজ একই কথা!",
         "y": 148,
-        "speakerX": 355,
+        "speakerX": 445,
         "start": 77.15,
         "end": 79.28
       }
     ],
-    "fromZoom": 1.24,
-    "zoom": 1.24,
-    "fromFocusX": 465,
-    "focusX": 485,
-    "fromFocusY": 525,
-    "focusY": 525,
+    "fromZoom": 1.18,
+    "zoom": 1.18,
+    "fromFocusX": 480,
+    "focusX": 490,
+    "fromFocusY": 520,
+    "focusY": 520,
     "note": "মিজানের চিৎকার ১"
   },
   {
@@ -1509,7 +1540,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "guest1",
-        "x": 205,
+        "x": 235,
         "bottom": 754,
         "scale": 0.93,
         "expr": "normal",
@@ -1519,7 +1550,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nurul_chacha",
-        "x": 315,
+        "x": 335,
         "bottom": 762,
         "expr": "worried",
         "pose": "stand",
@@ -1528,7 +1559,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "mizan",
-        "x": 455,
+        "x": 445,
         "bottom": 768,
         "expr": "angry",
         "pose": "stand",
@@ -1543,7 +1574,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest2",
-        "x": 585,
+        "x": 555,
         "bottom": 756,
         "scale": 0.94,
         "expr": "normal",
@@ -1553,7 +1584,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest3",
-        "x": 655,
+        "x": 625,
         "bottom": 752,
         "scale": 0.92,
         "expr": "normal",
@@ -1563,7 +1594,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 745,
+        "x": 715,
         "bottom": 765,
         "expr": "sad",
         "pose": "stand",
@@ -1579,11 +1610,11 @@ export const SHOTS_FULL: FullShot[] = [
         "end": 82.6
       }
     ],
-    "fromZoom": 1.24,
-    "zoom": 1.18,
-    "fromFocusX": 485,
-    "focusX": 545,
-    "fromFocusY": 525,
+    "fromZoom": 1.18,
+    "zoom": 1.16,
+    "fromFocusX": 490,
+    "focusX": 500,
+    "fromFocusY": 520,
     "focusY": 515,
     "note": "মিজানের চিৎকার ২: ফিরতি টিকিট তো কাটাই আছে!"
   },
@@ -1597,7 +1628,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "guest1",
-        "x": 205,
+        "x": 235,
         "bottom": 754,
         "scale": 0.93,
         "expr": "normal",
@@ -1607,7 +1638,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nurul_chacha",
-        "x": 315,
+        "x": 335,
         "bottom": 762,
         "expr": "upset",
         "pose": "stand",
@@ -1616,7 +1647,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "mizan",
-        "x": 455,
+        "x": 445,
         "bottom": 768,
         "expr": "angry",
         "pose": "stand",
@@ -1631,7 +1662,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest2",
-        "x": 585,
+        "x": 555,
         "bottom": 756,
         "scale": 0.94,
         "expr": "normal",
@@ -1641,7 +1672,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest3",
-        "x": 655,
+        "x": 625,
         "bottom": 752,
         "scale": 0.92,
         "expr": "normal",
@@ -1651,7 +1682,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 745,
+        "x": 715,
         "bottom": 765,
         "expr": "sad",
         "pose": "head_down",
@@ -1663,15 +1694,15 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "আইজই চইলা যাই!\nমানুষ কী কইব?",
         "y": 145,
-        "speakerX": 335,
+        "speakerX": 445,
         "start": 82.7,
         "end": 85.4
       }
     ],
-    "fromZoom": 1.18,
-    "zoom": 1.22,
-    "fromFocusX": 545,
-    "focusX": 515,
+    "fromZoom": 1.16,
+    "zoom": 1.18,
+    "fromFocusX": 500,
+    "focusX": 490,
     "fromFocusY": 515,
     "focusY": 520,
     "note": "মিজানের চিৎকার ৩"
@@ -1686,7 +1717,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "guest1",
-        "x": 205,
+        "x": 235,
         "bottom": 754,
         "scale": 0.93,
         "expr": "normal",
@@ -1696,7 +1727,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nurul_chacha",
-        "x": 315,
+        "x": 335,
         "bottom": 762,
         "expr": "upset",
         "pose": "stand",
@@ -1705,7 +1736,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "mizan",
-        "x": 455,
+        "x": 445,
         "bottom": 768,
         "expr": "angry",
         "pose": "stand",
@@ -1720,7 +1751,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest2",
-        "x": 585,
+        "x": 555,
         "bottom": 756,
         "scale": 0.94,
         "expr": "normal",
@@ -1730,7 +1761,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest3",
-        "x": 655,
+        "x": 625,
         "bottom": 752,
         "scale": 0.92,
         "expr": "normal",
@@ -1740,7 +1771,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 745,
+        "x": 715,
         "bottom": 765,
         "expr": "sad",
         "pose": "head_down",
@@ -1748,10 +1779,10 @@ export const SHOTS_FULL: FullShot[] = [
         "lookX": -3.5
       }
     ],
-    "fromZoom": 1.22,
-    "zoom": 1.2,
-    "fromFocusX": 515,
-    "focusX": 625,
+    "fromZoom": 1.18,
+    "zoom": 1.18,
+    "fromFocusX": 490,
+    "focusX": 550,
     "fromFocusY": 520,
     "focusY": 520,
     "note": "আব্বা মাথা নিচু করে নীরবে শুনছেন"
@@ -1766,7 +1797,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "guest1",
-        "x": 205,
+        "x": 235,
         "bottom": 754,
         "scale": 0.93,
         "expr": "normal",
@@ -1776,7 +1807,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nurul_chacha",
-        "x": 315,
+        "x": 335,
         "bottom": 762,
         "expr": "worried",
         "pose": "stand",
@@ -1791,7 +1822,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "mizan",
-        "x": 455,
+        "x": 445,
         "bottom": 768,
         "expr": "upset",
         "pose": "stand",
@@ -1800,7 +1831,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest2",
-        "x": 585,
+        "x": 555,
         "bottom": 756,
         "scale": 0.94,
         "expr": "normal",
@@ -1810,7 +1841,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest3",
-        "x": 655,
+        "x": 625,
         "bottom": 752,
         "scale": 0.92,
         "expr": "normal",
@@ -1820,7 +1851,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 745,
+        "x": 715,
         "bottom": 765,
         "expr": "sad",
         "pose": "head_down",
@@ -1832,15 +1863,15 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "মিজান, বাপরে এইভাবে কইতে নাই।",
         "y": 152,
-        "speakerX": 265,
+        "speakerX": 335,
         "start": 89.25,
         "end": 92.2
       }
     ],
-    "fromZoom": 1.2,
-    "zoom": 1.22,
-    "fromFocusX": 625,
-    "focusX": 385,
+    "fromZoom": 1.18,
+    "zoom": 1.16,
+    "fromFocusX": 550,
+    "focusX": 420,
     "fromFocusY": 520,
     "focusY": 520,
     "note": "নুরুল চাচার শাসন"
@@ -1855,7 +1886,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "guest1",
-        "x": 205,
+        "x": 235,
         "bottom": 754,
         "scale": 0.93,
         "expr": "normal",
@@ -1865,7 +1896,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nurul_chacha",
-        "x": 315,
+        "x": 335,
         "bottom": 762,
         "expr": "normal",
         "pose": "stand",
@@ -1874,7 +1905,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "mizan",
-        "x": 455,
+        "x": 445,
         "bottom": 768,
         "expr": "upset",
         "pose": "stand",
@@ -1883,7 +1914,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest2",
-        "x": 585,
+        "x": 555,
         "bottom": 756,
         "scale": 0.94,
         "expr": "normal",
@@ -1893,7 +1924,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest3",
-        "x": 655,
+        "x": 625,
         "bottom": 752,
         "scale": 0.92,
         "expr": "normal",
@@ -1903,7 +1934,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 745,
+        "x": 715,
         "bottom": 765,
         "expr": "sad",
         "pose": "head_down",
@@ -1911,10 +1942,10 @@ export const SHOTS_FULL: FullShot[] = [
         "lookX": -3.5
       }
     ],
-    "fromZoom": 1.22,
-    "zoom": 1.24,
-    "fromFocusX": 385,
-    "focusX": 710,
+    "fromZoom": 1.16,
+    "zoom": 1.18,
+    "fromFocusX": 420,
+    "focusX": 600,
     "fromFocusY": 520,
     "focusY": 525,
     "note": "আব্বা একটা কথাও বললেন না"
@@ -1959,7 +1990,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "guest1",
-        "x": 205,
+        "x": 235,
         "bottom": 754,
         "scale": 0.93,
         "expr": "normal",
@@ -1969,7 +2000,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nurul_chacha",
-        "x": 315,
+        "x": 335,
         "bottom": 762,
         "expr": "normal",
         "pose": "stand",
@@ -1978,7 +2009,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "mizan",
-        "x": 455,
+        "x": 445,
         "bottom": 768,
         "expr": "upset",
         "pose": "stand",
@@ -1987,7 +2018,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest2",
-        "x": 585,
+        "x": 555,
         "bottom": 756,
         "scale": 0.94,
         "expr": "normal",
@@ -1997,7 +2028,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "guest3",
-        "x": 655,
+        "x": 625,
         "bottom": 752,
         "scale": 0.92,
         "expr": "normal",
@@ -2007,22 +2038,22 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 735,
+        "x": 715,
         "bottom": 765,
         "expr": "sad",
         "pose": "walk",
         "facing": "right",
         "lookX": -3.5,
-        "walkFromX": 745,
-        "walkToX": 895
+        "walkFromX": 715,
+        "walkToX": 860
       }
     ],
-    "fromZoom": 1.1,
-    "zoom": 1.0,
-    "fromFocusX": 640,
-    "focusX": 560,
-    "fromFocusY": 500,
-    "focusY": 475,
+    "fromZoom": 1.18,
+    "zoom": 1.04,
+    "fromFocusX": 600,
+    "focusX": 530,
+    "fromFocusY": 525,
+    "focusY": 485,
     "note": "আব্বা নীরবে ঘুরে ঘরের দিকে চলে গেলেন"
   },
   {
@@ -2159,18 +2190,18 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 115,
+        "x": 165,
         "bottom": 775,
         "expr": "worried",
         "pose": "walk",
-        "walkFromX": 45,
-        "walkToX": 125,
+        "walkFromX": 95,
+        "walkToX": 165,
         "facing": "right",
         "lookX": 3.5
       },
       {
         "key": "abba",
-        "x": 360,
+        "x": 375,
         "bottom": 745,
         "scale": 0.94,
         "expr": "upset",
@@ -2179,7 +2210,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "hasan",
-        "x": 510,
+        "x": 515,
         "bottom": 750,
         "scale": 0.94,
         "expr": "normal",
@@ -2205,7 +2236,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 125,
+        "x": 165,
         "bottom": 775,
         "expr": "surprised",
         "pose": "stand",
@@ -2214,7 +2245,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 360,
+        "x": 375,
         "bottom": 745,
         "scale": 0.94,
         "expr": "upset",
@@ -2223,7 +2254,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "hasan",
-        "x": 510,
+        "x": 515,
         "bottom": 750,
         "scale": 0.94,
         "expr": "normal",
@@ -2257,7 +2288,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 125,
+        "x": 165,
         "bottom": 775,
         "expr": "surprised",
         "pose": "stand",
@@ -2266,7 +2297,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 360,
+        "x": 375,
         "bottom": 745,
         "scale": 0.94,
         "expr": "upset",
@@ -2275,7 +2306,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "hasan",
-        "x": 510,
+        "x": 515,
         "bottom": 750,
         "scale": 0.94,
         "expr": "normal",
@@ -2287,7 +2318,7 @@ export const SHOTS_FULL: FullShot[] = [
     "fromZoom": 1.12,
     "zoom": 1.22,
     "fromFocusX": 385,
-    "focusX": 370,
+    "focusX": 375,
     "fromFocusY": 485,
     "focusY": 500,
     "note": "বাঁশের ভারার ভেতরে আব্বা!"
@@ -2301,7 +2332,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 125,
+        "x": 165,
         "bottom": 775,
         "expr": "sad",
         "pose": "stand",
@@ -2310,7 +2341,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 360,
+        "x": 375,
         "bottom": 745,
         "scale": 0.94,
         "expr": "upset",
@@ -2319,7 +2350,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "hasan",
-        "x": 510,
+        "x": 515,
         "bottom": 750,
         "scale": 0.94,
         "expr": "worried",
@@ -2338,8 +2369,8 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "fromZoom": 1.22,
     "zoom": 1.24,
-    "fromFocusX": 370,
-    "focusX": 360,
+    "fromFocusX": 375,
+    "focusX": 365,
     "fromFocusY": 500,
     "focusY": 495,
     "note": "৭১ বছর বয়সে আব্বার মাথায় বালুর বালতি!"
@@ -2353,7 +2384,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 125,
+        "x": 165,
         "bottom": 775,
         "expr": "sad",
         "pose": "stand",
@@ -2362,7 +2393,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 360,
+        "x": 375,
         "bottom": 745,
         "scale": 0.94,
         "expr": "normal",
@@ -2372,7 +2403,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "hasan",
-        "x": 510,
+        "x": 515,
         "bottom": 750,
         "scale": 0.94,
         "expr": "worried",
@@ -2391,15 +2422,15 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "চাচা, চৌদ্দ দিনে ছাদ, দরজা\nসব হইব না।",
         "y": 145,
-        "speakerX": 475,
+        "speakerX": 515,
         "start": 121.5,
         "end": 123.29
       }
     ],
     "fromZoom": 1.24,
     "zoom": 1.2,
-    "fromFocusX": 360,
-    "focusX": 460,
+    "fromFocusX": 365,
+    "focusX": 465,
     "fromFocusY": 495,
     "focusY": 510,
     "note": "রাজমিস্ত্রি হাসানের কথা ১"
@@ -2413,7 +2444,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 125,
+        "x": 165,
         "bottom": 775,
         "expr": "sad",
         "pose": "stand",
@@ -2422,7 +2453,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 360,
+        "x": 375,
         "bottom": 745,
         "scale": 0.94,
         "expr": "normal",
@@ -2432,7 +2463,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "hasan",
-        "x": 510,
+        "x": 515,
         "bottom": 750,
         "scale": 0.94,
         "expr": "worried",
@@ -2451,7 +2482,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "চাচা, চৌদ্দ দিনে ছাদ, দরজা\nসব হইব না।",
         "y": 145,
-        "speakerX": 475,
+        "speakerX": 515,
         "start": 123.29,
         "end": 125.55
       }
@@ -2466,8 +2497,8 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "fromZoom": 1.2,
     "zoom": 1.2,
-    "fromFocusX": 460,
-    "focusX": 470,
+    "fromFocusX": 465,
+    "focusX": 475,
     "fromFocusY": 510,
     "focusY": 510,
     "note": "রাজমিস্ত্রি হাসানের কথা ২"
@@ -2481,7 +2512,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 125,
+        "x": 165,
         "bottom": 775,
         "expr": "sad",
         "pose": "stand",
@@ -2490,7 +2521,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 360,
+        "x": 375,
         "bottom": 745,
         "scale": 0.94,
         "expr": "worried",
@@ -2506,7 +2537,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "hasan",
-        "x": 510,
+        "x": 515,
         "bottom": 750,
         "scale": 0.94,
         "expr": "normal",
@@ -2519,15 +2550,15 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "হইতেই হইব রে।",
         "y": 152,
-        "speakerX": 360,
+        "speakerX": 375,
         "start": 127.5,
         "end": 129.05
       }
     ],
     "fromZoom": 1.2,
     "zoom": 1.22,
-    "fromFocusX": 470,
-    "focusX": 370,
+    "fromFocusX": 475,
+    "focusX": 375,
     "fromFocusY": 510,
     "focusY": 515,
     "note": "আব্বা ঘাম মুছে বললেন: হইতেই হইব রে"
@@ -2541,7 +2572,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 125,
+        "x": 165,
         "bottom": 775,
         "expr": "sad",
         "pose": "stand",
@@ -2551,7 +2582,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 360,
+        "x": 375,
         "bottom": 745,
         "scale": 0.94,
         "expr": "sad",
@@ -2567,7 +2598,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "hasan",
-        "x": 510,
+        "x": 515,
         "bottom": 750,
         "scale": 0.94,
         "expr": "sad",
@@ -2580,15 +2611,15 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "ও তো চৌদ্দ দিন পরে চইলা যাইব।",
         "y": 152,
-        "speakerX": 360,
+        "speakerX": 375,
         "start": 129.1,
         "end": 131.2
       }
     ],
     "fromZoom": 1.22,
     "zoom": 1.2,
-    "fromFocusX": 370,
-    "focusX": 355,
+    "fromFocusX": 375,
+    "focusX": 365,
     "fromFocusY": 515,
     "focusY": 515,
     "note": "ও তো চৌদ্দ দিন পরে চইলা যাইব!"
@@ -2602,7 +2633,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 155,
+        "x": 165,
         "bottom": 775,
         "expr": "sad",
         "pose": "stand",
@@ -2613,7 +2644,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 360,
+        "x": 375,
         "bottom": 745,
         "scale": 0.94,
         "expr": "sad",
@@ -2623,7 +2654,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "hasan",
-        "x": 510,
+        "x": 515,
         "bottom": 750,
         "scale": 0.94,
         "expr": "normal",
@@ -2634,8 +2665,8 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "fromZoom": 1.2,
     "zoom": 1.22,
-    "fromFocusX": 355,
-    "focusX": 295,
+    "fromFocusX": 365,
+    "focusX": 305,
     "fromFocusY": 515,
     "focusY": 525,
     "note": "গেটের পাশে পাথর হয়ে দাঁড়িয়ে কাঁদছে মিজান"
@@ -2649,7 +2680,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 155,
+        "x": 165,
         "bottom": 775,
         "expr": "sad",
         "pose": "stand",
@@ -2659,7 +2690,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 360,
+        "x": 375,
         "bottom": 745,
         "scale": 0.94,
         "expr": "normal",
@@ -2669,7 +2700,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "hasan",
-        "x": 510,
+        "x": 515,
         "bottom": 750,
         "scale": 0.94,
         "expr": "normal",
@@ -2688,15 +2719,15 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "চাচা, সাইনবোর্ডওয়ালা কাল আসব।",
         "y": 152,
-        "speakerX": 475,
+        "speakerX": 515,
         "start": 135.25,
         "end": 137.55
       }
     ],
     "fromZoom": 1.22,
     "zoom": 1.18,
-    "fromFocusX": 295,
-    "focusX": 445,
+    "fromFocusX": 305,
+    "focusX": 455,
     "fromFocusY": 525,
     "focusY": 510,
     "note": "হাসানের প্রশ্ন: সাইনবোর্ডওয়ালা কাল আসবে"
@@ -2710,7 +2741,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 155,
+        "x": 165,
         "bottom": 775,
         "expr": "sad",
         "pose": "stand",
@@ -2720,7 +2751,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 360,
+        "x": 375,
         "bottom": 745,
         "scale": 0.94,
         "expr": "normal",
@@ -2730,7 +2761,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "hasan",
-        "x": 510,
+        "x": 515,
         "bottom": 750,
         "scale": 0.94,
         "expr": "normal",
@@ -2749,15 +2780,15 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "দোকানের নাম কী লিখব?",
         "y": 152,
-        "speakerX": 475,
+        "speakerX": 515,
         "start": 137.62,
         "end": 139.35
       }
     ],
     "fromZoom": 1.18,
     "zoom": 1.2,
-    "fromFocusX": 445,
-    "focusX": 420,
+    "fromFocusX": 455,
+    "focusX": 435,
     "fromFocusY": 510,
     "focusY": 510,
     "note": "দোকানের নাম কী লিখব?"
@@ -2771,7 +2802,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "mizan",
-        "x": 155,
+        "x": 165,
         "bottom": 775,
         "expr": "sad",
         "pose": "stand",
@@ -2781,7 +2812,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "abba",
-        "x": 360,
+        "x": 375,
         "bottom": 745,
         "scale": 0.94,
         "expr": "warm",
@@ -2791,7 +2822,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "hasan",
-        "x": 510,
+        "x": 515,
         "bottom": 750,
         "scale": 0.94,
         "expr": "normal",
@@ -2802,8 +2833,8 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "fromZoom": 1.2,
     "zoom": 1.24,
-    "fromFocusX": 420,
-    "focusX": 365,
+    "fromFocusX": 435,
+    "focusX": 380,
     "fromFocusY": 510,
     "focusY": 515,
     "note": "আব্বা এক মুহূর্ত চুপ থাকলেন"
@@ -2864,7 +2895,8 @@ export const SHOTS_FULL: FullShot[] = [
         "scale": 0.94,
         "expr": "warm",
         "pose": "stand",
-        "facing": "right"
+        "facing": "left",
+        "lookX": -3.5
       },
       {
         "key": "hasan",
@@ -2888,7 +2920,7 @@ export const SHOTS_FULL: FullShot[] = [
     "fromZoom": 1.04,
     "zoom": 1.18,
     "fromFocusX": 340,
-    "focusX": 295,
+    "focusX": 310,
     "fromFocusY": 495,
     "focusY": 520,
     "note": "ক্লাইম্যাক্স সমাপ্তি: আমি জীবনে কোনোদিন দোকান চাই নাই, আমার নামে কেন?"

@@ -175,8 +175,8 @@ export const Character: React.FC<CharacterProps> = ({
     headRot = (char.tilt ?? 0);
   } else if (pose === 'wipe_eyes') {
     headRot = (char.tilt ?? 0) + 2;
-    rShoulder = 95 + Math.sin(frame * 0.22) * 5;
-    rElbow = 72 + Math.cos(frame * 0.22) * 4;
+    rShoulder = 104 + Math.sin(frame * 0.22) * 4;
+    rElbow = 98 + Math.cos(frame * 0.22) * 4;
     lShoulder = -8;
   } else if (pose === 'give_object') {
     const reach = Math.min(1, shotProgress * 1.6);
@@ -201,11 +201,11 @@ export const Character: React.FC<CharacterProps> = ({
     rElbow = -48;
     headRot = (char.tilt ?? 0);
   } else if (pose === 'carry_bucket') {
-    // Both arms raised firmly to balance bucket on head
-    rShoulder = 148;
-    rElbow = 32;
-    lShoulder = -148;
-    lElbow = -32;
+    // Arms angled to align wrists directly with the bucket sides
+    rShoulder = 154;
+    rElbow = 20;
+    lShoulder = -154;
+    lElbow = -20;
     headRot = 0;
   } else if (pose === 'hold_tea') {
     rShoulder = -36;
@@ -443,25 +443,32 @@ export const Character: React.FC<CharacterProps> = ({
         </g>
       )}
 
-      {/* Sand Bucket Resting Firmly on 71-Year-Old Abba's Head with Gamcha Pad and Hand Grips */}
+      {/* Sand Bucket Resting Firmly on Abba's Head — aligned seamlessly with raised wrists */}
       {pose === 'carry_bucket' && (
-        <g transform="translate(200, 68)">
-          {/* Folded Gamcha Cushion / Biře on head under the bucket */}
+        <g transform="translate(200, 74)">
           <ellipse cx="0" cy="24" rx="34" ry="8" fill="#a83b2e" stroke="#3d2418" strokeWidth="2.4" />
           <ellipse cx="0" cy="22" rx="28" ry="6" fill="#f2e8d5" opacity="0.65" />
-          {/* Sand Fill in Bucket */}
           <ellipse cx="0" cy="-26" rx="46" ry="14" fill="#d9be8c" stroke="#5c482c" strokeWidth="2.8" />
-          {/* Iron Bucket Body */}
           <polygon points="-44,-24 44,-24 34,24 -34,24" fill="#6b7780" stroke="#2b3136" strokeWidth="3.4" strokeLinejoin="round" />
           <line x1="-42" y1="-12" x2="42" y2="-12" stroke="#4c565e" strokeWidth="3" />
           <path d="M -38 -18 Q 0 10 38 -18" fill="none" stroke="#3a4247" strokeWidth="3.2" />
-          {/* Both hands holding the bucket sides firmly */}
-          <circle cx="-38" cy="2" r="7.5" fill="#D8AD82" stroke="#3A2416" strokeWidth="2.6" />
-          <circle cx="38" cy="2" r="7.5" fill="#D8AD82" stroke="#3A2416" strokeWidth="2.6" />
+          <circle cx="-36" cy="8" r="7.5" fill="#D8AD82" stroke="#3A2416" strokeWidth="2.6" />
+          <circle cx="36" cy="8" r="7.5" fill="#D8AD82" stroke="#3A2416" strokeWidth="2.6" />
         </g>
       )}
 
-      {/* Morning Tea Cup Prop — Correctly anchored inside Mizan's right hand */}
+      {/* Sand Bucket Set Down on the Ground beside Abba's Feet for Continuity */}
+      {char.bucketAtFeet && pose !== 'carry_bucket' && (
+        <g transform={`translate(${rec.cx + 58}, ${effectiveGroundY - 22})`}>
+          <ellipse cx="0" cy="22" rx="38" ry="7.5" fill="#3a2f24" opacity="0.28" />
+          <ellipse cx="0" cy="-24" rx="42" ry="12" fill="#d9be8c" stroke="#5c482c" strokeWidth="2.6" />
+          <polygon points="-40,-22 40,-22 30,22 -30,22" fill="#6b7780" stroke="#2b3136" strokeWidth="3.2" strokeLinejoin="round" />
+          <line x1="-38" y1="-10" x2="38" y2="-10" stroke="#4c565e" strokeWidth="2.8" />
+          <path d="M -34 -16 Q 0 10 34 -16" fill="none" stroke="#3a4247" strokeWidth="3" />
+        </g>
+      )}
+
+      {/* Morning Tea Cup Prop */}
       {pose === 'hold_tea' && (
         <g transform="translate(214, 272)">
           <rect x="-10" y="-12" width="20" height="22" rx="3" fill="#faf3e3" stroke="#3d2515" strokeWidth="2.4" />

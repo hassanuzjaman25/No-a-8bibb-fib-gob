@@ -24,10 +24,10 @@ export const FullVideo: React.FC = () => {
   const framesRemaining = Math.max(0, shotDurFrames - localFrame);
   const shotProgress = Math.min(1, localFrame / shotDurFrames);
 
-  const bgChangedIn = Boolean(prevShot && prevShot.bg !== shot.bg);
-  const bgChangedOut = Boolean(nextShot && nextShot.bg !== shot.bg);
-  const fadeInAlpha = bgChangedIn ? Math.max(0, 1 - localFrame / 8) * 0.72 : 0;
-  const fadeOutAlpha = bgChangedOut && framesRemaining <= 5 ? ((5 - framesRemaining) / 5) * 0.72 : 0;
+  const transitionIn = Boolean((prevShot && prevShot.bg !== shot.bg) || shot.timeJump);
+  const transitionOut = Boolean((nextShot && nextShot.bg !== shot.bg) || nextShot?.timeJump);
+  const fadeInAlpha = transitionIn ? Math.max(0, 1 - localFrame / 9) * 0.78 : 0;
+  const fadeOutAlpha = transitionOut && framesRemaining <= 6 ? ((6 - framesRemaining) / 6) * 0.78 : 0;
   const transitionDim = Math.max(fadeInAlpha, fadeOutAlpha);
 
   const ease =
@@ -57,6 +57,9 @@ export const FullVideo: React.FC = () => {
 
   const activeBubble = shot.bubbles?.find((b) => sec >= b.start && sec < b.end);
   const bubbleLocalFrame = activeBubble ? Math.max(0, frame - Math.round(activeBubble.start * fps)) : 0;
+  const bubbleScreenSpeakerX = activeBubble
+    ? 360 + (activeBubble.speakerX - curFocusX) * curZoom
+    : 360;
 
   const activePopup = shot.popups?.find((p) => sec >= p.start && sec < p.end);
   const popupLocalFrame = activePopup ? Math.max(0, frame - Math.round(activePopup.start * fps)) : 0;
@@ -143,7 +146,7 @@ export const FullVideo: React.FC = () => {
           <SpeechBubble
             text={activeBubble.text}
             y={activeBubble.y}
-            speakerX={activeBubble.speakerX}
+            speakerX={bubbleScreenSpeakerX}
             localFrame={bubbleLocalFrame}
           />
         )}

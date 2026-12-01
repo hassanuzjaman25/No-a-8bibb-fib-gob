@@ -313,7 +313,7 @@ const BG_SVGS: Record<string, string> = {
   <rect y="585" width="720" height="315" fill="url(#bg_fsc_ground)"/>
   <line x1="0" y1="585" x2="720" y2="585" stroke="#4f3d28" stroke-width="3"/>
 
-  <!-- Sand Mound shifted safely left so it NEVER overlaps Mizan standing at x=125/155 -->
+  <!-- Sand Mound shifted safely left so it NEVER overlaps Mizan standing at x=165 -->
   <path d="M -30 650 Q 25 576 84 650 Z" fill="#d9be8c" stroke="#5c482c" stroke-width="2.8"/>
   <!-- Shovel shifted safely to left edge -->
   <line x1="38" y1="566" x2="16" y2="628" stroke="#593c22" stroke-width="6" stroke-linecap="round"/>
@@ -444,9 +444,9 @@ export const Background: React.FC<BgProps> = ({ type, frame, shotProgress, after
             y="182"
             textAnchor="middle"
             fill="#faf0d6"
-            fontSize="74"
+            fontSize="72"
             fontWeight="800"
-            fontFamily="'Li Kaium Simanto Unicode', sans-serif"
+            fontFamily="'Noto Sans Bengali', 'Hind Siliguri', 'Nirmala UI', 'SolaimanLipi', sans-serif"
             opacity={interpolate(shotProgress, [0, 0.25], [0.65, 1.0], { extrapolateRight: 'clamp' })}
           >
             মিজান স্টোর
@@ -458,7 +458,7 @@ export const Background: React.FC<BgProps> = ({ type, frame, shotProgress, after
             fill="#e6c882"
             fontSize="24"
             fontWeight="700"
-            fontFamily="'Li Kaium Simanto Unicode', sans-serif"
+            fontFamily="'Li Kaium Simanto Unicode', 'Noto Sans Bengali', sans-serif"
           >
             প্রোঃ মোঃ মিজানুর রহমান
           </text>

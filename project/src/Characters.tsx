@@ -145,7 +145,6 @@ export const Character: React.FC<CharacterProps> = ({
   const legR = isWalking ? walkSwing * 20 : 0;
   const legL = isWalking ? -walkSwing * 20 : 0;
 
-  // v6.55 Upright Natural Head & Torso Posture (no constant leaning/tilting!)
   let headRot =
     char.eyesClosed || isLying
       ? 0
@@ -180,13 +179,11 @@ export const Character: React.FC<CharacterProps> = ({
     rElbow = 72 + Math.cos(frame * 0.22) * 4;
     lShoulder = -8;
   } else if (pose === 'give_object') {
-    // Realistic handoff: arm raises and extends smoothly toward receiver!
     const reach = Math.min(1, shotProgress * 1.6);
     rShoulder = -52 * reach;
     rElbow = -26 * reach;
     headRot = (char.tilt ?? 0);
   } else if (pose === 'receive_object') {
-    // Realistic handoff: arm reaches forward to receive object smoothly!
     const reach = Math.min(1, Math.max(0, (shotProgress - 0.18) * 1.6));
     lShoulder = 48 * reach;
     lElbow = 24 * reach;
@@ -204,10 +201,11 @@ export const Character: React.FC<CharacterProps> = ({
     rElbow = -48;
     headRot = (char.tilt ?? 0);
   } else if (pose === 'carry_bucket') {
-    rShoulder = 132;
-    rElbow = 38;
-    lShoulder = -132;
-    lElbow = -38;
+    // Both arms raised firmly to balance bucket on head
+    rShoulder = 148;
+    rElbow = 32;
+    lShoulder = -148;
+    lElbow = -32;
     headRot = 0;
   } else if (pose === 'hold_tea') {
     rShoulder = -36;
@@ -242,7 +240,6 @@ export const Character: React.FC<CharacterProps> = ({
     s = setGroupDisplay(s, 'standing-legs', !isSitting && !isLying);
     s = setGroupDisplay(s, 'seated-legs', isSitting && !isFloorSit && !isLying);
     if (isFloorSit) {
-      // Remove standing lower-garment box inside outfit-garment so the wide dome lap sits seamlessly under the shirt/panjabi
       s = s.replace(/<path d="M 183 298 L 237 298[^"]*"[^>]*><\/path>/, '');
       s = s.replace(/<path d="M 172 312 L 228 312[^"]*"[^>]*\/>/, '');
       s = s.replace(/<path d="M 182 310 L 238 310[^"]*"[^>]*\/>/, '');
@@ -294,7 +291,6 @@ export const Character: React.FC<CharacterProps> = ({
       }
     }
 
-    // Use dedicated foreground smartphone prop rendered in hand beside ear (never obscured by hand/hair)
     s = setGroupDisplay(s, 'phone-prop', false);
     s = setGroupDisplay(s, 'phone-waves', false);
 
@@ -329,7 +325,6 @@ export const Character: React.FC<CharacterProps> = ({
     s = setGroupDisplay(s, 'sad-water-right', showTears);
     s = setGroupDisplay(s, 'tears-group', showTears);
     if (showTears) {
-      // Smooth continuous dripping tears down the cheeks (left & right staggered naturally!)
       const dropCycle = 34;
       const pL = ((frame + hashSeed * 3) % dropCycle) / dropCycle;
       const pR = ((frame + hashSeed * 3 + 17) % dropCycle) / dropCycle;
@@ -395,13 +390,9 @@ export const Character: React.FC<CharacterProps> = ({
   const flipX = facing === 'left' ? -1 : 1;
 
   if (isLying) {
-    // Dedicated gravity-accurate lying pose: Baba's peaceful head rests deeply INTO the pillow (y=516),
-    // with a soft cotton chador draped flat along the mattress (y=510..548) and relaxed foot contour.
     return (
       <g>
-        {/* Soft pillow indentation shadow under head */}
         <ellipse cx="116" cy="522" rx="34" ry="10" fill="#8c7758" opacity="0.45" />
-        {/* Baba's peaceful sleeping head nestled into the pillow */}
         <g
           transform={`translate(116, 516) rotate(-84) scale(${(baseScale * 0.66).toFixed(4)}, ${(
             baseScale * 0.66
@@ -409,9 +400,7 @@ export const Character: React.FC<CharacterProps> = ({
         >
           <g dangerouslySetInnerHTML={{ __html: animatedInner }} />
         </g>
-        {/* Panjabi collar tucked neatly beneath chador */}
         <rect x="148" y="512" width="22" height="28" rx="7" fill="#e8e2d0" stroke="#3A261B" strokeWidth="2.2" />
-        {/* Draped cream cotton chador lying flat & grounded on the mattress */}
         <path
           d="M 162 512 C 218 498, 298 504, 366 512 C 392 515, 412 522, 418 538 L 418 548 L 158 548 Z"
           fill="#f2ead9"
@@ -419,7 +408,6 @@ export const Character: React.FC<CharacterProps> = ({
           strokeWidth="2.8"
           strokeLinejoin="round"
         />
-        {/* Natural soft cloth folds along mattress */}
         <path d="M 182 526 Q 278 518 398 532" fill="none" stroke="#c9b89c" strokeWidth="2.2" strokeLinecap="round" />
         <path d="M 208 538 Q 302 532 390 540" fill="none" stroke="#c9b89c" strokeWidth="1.8" strokeLinecap="round" />
       </g>
@@ -445,37 +433,44 @@ export const Character: React.FC<CharacterProps> = ({
 
       <g dangerouslySetInnerHTML={{ __html: animatedInner }} />
 
-      {/* Foreground Smartphone Prop held cleanly beside ear in right hand */}
+      {/* Foreground Smartphone Prop */}
       {isPhone && (
         <g transform={libName === 'baba' ? 'translate(139, 162) rotate(-14)' : 'translate(141, 162) rotate(-14)'}>
           <rect x="-10" y="-19" width="20" height="38" rx="4.5" fill="#1e252d" stroke="#12161a" strokeWidth="2.8" />
           <rect x="-7" y="-14" width="14" height="26" rx="2" fill="#89c4eb" />
           <line x1="-4" y1="-10" x2="3" y2="-10" stroke="#ffffff" strokeWidth="2" opacity="0.8" strokeLinecap="round" />
-          {/* Hand fingers gripping the side of the phone */}
           <circle cx="7" cy="4" r="7.5" fill={libName === 'baba' ? '#D8AD82' : '#EED2B5'} stroke="#3A2416" strokeWidth="2.6" />
         </g>
       )}
 
-      {/* Sand Bucket Balanced on 71-Year-Old Abba's Head (মাথায় বালুর বালতি) */}
+      {/* Sand Bucket Resting Firmly on 71-Year-Old Abba's Head with Gamcha Pad and Hand Grips */}
       {pose === 'carry_bucket' && (
-        <g transform="translate(200, 48)">
+        <g transform="translate(200, 68)">
+          {/* Folded Gamcha Cushion / Biře on head under the bucket */}
+          <ellipse cx="0" cy="24" rx="34" ry="8" fill="#a83b2e" stroke="#3d2418" strokeWidth="2.4" />
+          <ellipse cx="0" cy="22" rx="28" ry="6" fill="#f2e8d5" opacity="0.65" />
+          {/* Sand Fill in Bucket */}
           <ellipse cx="0" cy="-26" rx="46" ry="14" fill="#d9be8c" stroke="#5c482c" strokeWidth="2.8" />
+          {/* Iron Bucket Body */}
           <polygon points="-44,-24 44,-24 34,24 -34,24" fill="#6b7780" stroke="#2b3136" strokeWidth="3.4" strokeLinejoin="round" />
           <line x1="-42" y1="-12" x2="42" y2="-12" stroke="#4c565e" strokeWidth="3" />
           <path d="M -38 -18 Q 0 10 38 -18" fill="none" stroke="#3a4247" strokeWidth="3.2" />
+          {/* Both hands holding the bucket sides firmly */}
+          <circle cx="-38" cy="2" r="7.5" fill="#D8AD82" stroke="#3A2416" strokeWidth="2.6" />
+          <circle cx="38" cy="2" r="7.5" fill="#D8AD82" stroke="#3A2416" strokeWidth="2.6" />
         </g>
       )}
 
-      {/* Morning Tea Cup Prop */}
+      {/* Morning Tea Cup Prop — Correctly anchored inside Mizan's right hand */}
       {pose === 'hold_tea' && (
-        <g transform="translate(154, 276)">
+        <g transform="translate(214, 272)">
           <rect x="-10" y="-12" width="20" height="22" rx="3" fill="#faf3e3" stroke="#3d2515" strokeWidth="2.4" />
           <path d="M 10 -8 Q 18 -8 18 0 Q 18 6 10 6" fill="none" stroke="#3d2515" strokeWidth="2.2" />
           <path d="M -4 -18 Q -6 -24 -2 -28 M 4 -18 Q 2 -24 6 -28" fill="none" stroke="#ffffff" strokeWidth="2" opacity="0.65" strokeLinecap="round" />
         </g>
       )}
 
-      {/* Folded Vintage Calendar Prop held cleanly at chest height between Jahid's two bent hands */}
+      {/* Folded Vintage Calendar Prop */}
       {pose === 'hold_calendar' && (
         <g transform="translate(210, 268)">
           <rect x="-30" y="-24" width="60" height="48" rx="4" fill="#faf3e0" stroke="#4a3623" strokeWidth="2.8" />
@@ -484,7 +479,6 @@ export const Character: React.FC<CharacterProps> = ({
           <line x1="-22" y1="12" x2="22" y2="12" stroke="#b8a586" strokeWidth="1.6" />
           <circle cx="-11" cy="2" r="5.5" fill="none" stroke="#c92a2a" strokeWidth="2.6" />
           <circle cx="11" cy="11" r="5.5" fill="none" stroke="#c92a2a" strokeWidth="2.6" />
-          {/* Left & Right gripping hands wrapping calendar edges */}
           <circle cx="-28" cy="4" r="7.8" fill="#EED2B5" stroke="#3A2416" strokeWidth="2.8" />
           <circle cx="28" cy="4" r="7.8" fill="#EED2B5" stroke="#3A2416" strokeWidth="2.8" />
         </g>

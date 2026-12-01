@@ -35,6 +35,7 @@ export interface CharPlacement {
   wearGlasses?: boolean;
   wearTupi?: boolean;
   cleanPanjabi?: boolean;
+  bucketAtFeet?: boolean;
   talking?: boolean;
   talkRanges?: [number, number][];
   facing?: 'left' | 'right';
@@ -54,6 +55,7 @@ export interface FullShot {
   sfx?: SfxCue[];
   afternoonTint?: boolean;
   darkVignette?: boolean;
+  timeJump?: boolean;
   fromZoom?: number;
   zoom?: number;
   fromFocusX?: number;
@@ -70,39 +72,12 @@ export const SHOTS_FULL: FullShot[] = [
     "end": 3.76,
     "bg": "firti_courtyard_panoramic",
     "darkVignette": false,
-    "sfx": [
-      {
-        "file": "morning_birds.wav",
-        "at": 0.15,
-        "volume": 0.08
-      }
-    ],
+    "sfx": [{ "file": "morning_birds.wav", "at": 0.15, "volume": 0.08 }],
     "chars": [
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "hold_tea",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "abba",
-        "x": 635,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      }
+      { "key": "mizan", "x": 445, "bottom": 765, "expr": "normal", "pose": "hold_tea", "facing": "right", "lookX": 3.0 },
+      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 }
     ],
-    "fromZoom": 1.0,
-    "zoom": 1.08,
-    "fromFocusX": 540,
-    "focusX": 565,
-    "fromFocusY": 475,
-    "focusY": 495,
+    "fromZoom": 1.0, "zoom": 1.08, "fromFocusX": 540, "focusX": 565, "fromFocusY": 475, "focusY": 495,
     "note": "প্রতিদিন সকালে উঠানে আব্বার একটাই প্রশ্ন"
   },
   {
@@ -112,46 +87,11 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 765,
-        "expr": "worried",
-        "pose": "hold_tea",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 635,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5,
-        "talkRanges": [
-          [
-            3.76,
-            5.2
-          ]
-        ]
-      }
+      { "key": "mizan", "x": 445, "bottom": 765, "expr": "worried", "pose": "hold_tea", "facing": "right", "lookX": 3.5 },
+      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[3.76, 5.2]] }
     ],
-    "bubbles": [
-      {
-        "text": "আর কয়দিন আছিস রে?",
-        "y": 155,
-        "speakerX": 630,
-        "start": 3.8,
-        "end": 5.25
-      }
-    ],
-    "fromZoom": 1.08,
-    "zoom": 1.2,
-    "fromFocusX": 565,
-    "focusX": 605,
-    "fromFocusY": 495,
-    "focusY": 525,
+    "bubbles": [{ "text": "আর কয়দিন আছিস রে?", "y": 155, "speakerX": 635, "start": 3.8, "end": 5.25 }],
+    "fromZoom": 1.08, "zoom": 1.2, "fromFocusX": 565, "focusX": 605, "fromFocusY": 495, "focusY": 525,
     "note": "আব্বার প্রশ্ন: আর কয়দিন আছিস রে?"
   },
   {
@@ -161,40 +101,11 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "darkVignette": true,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 765,
-        "expr": "upset",
-        "pose": "stand",
-        "facing": "right",
-        "shadowFace": true,
-        "lookX": 3.0
-      },
-      {
-        "key": "abba",
-        "x": 635,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      }
+      { "key": "mizan", "x": 445, "bottom": 765, "expr": "upset", "pose": "hold_tea", "facing": "right", "shadowFace": true, "lookX": 3.0 },
+      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 }
     ],
-    "popups": [
-      {
-        "kind": "items",
-        "text": "মনে হইত, আব্বা তাড়াইতে চায়",
-        "start": 6.45,
-        "end": 8.28
-      }
-    ],
-    "fromZoom": 1.2,
-    "zoom": 1.18,
-    "fromFocusX": 605,
-    "focusX": 465,
-    "fromFocusY": 525,
-    "focusY": 520,
+    "popups": [{ "kind": "items", "text": "মনে হইত, আব্বা তাড়াইতে চায়", "start": 6.45, "end": 8.28 }],
+    "fromZoom": 1.2, "zoom": 1.18, "fromFocusX": 605, "focusX": 465, "fromFocusY": 525, "focusY": 520,
     "note": "মিজানের ভুল ধারণা: আব্বা তাড়াইতে চায়"
   },
   {
@@ -204,37 +115,11 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "abba",
-        "x": 635,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left"
-      }
+      { "key": "mizan", "x": 445, "bottom": 765, "expr": "normal", "pose": "hold_tea", "facing": "right" },
+      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left" }
     ],
-    "popups": [
-      {
-        "kind": "badge",
-        "text": "মিজান • বয়স ৩৮ বছর",
-        "start": 8.65,
-        "end": 10.9
-      }
-    ],
-    "fromZoom": 1.18,
-    "zoom": 1.04,
-    "fromFocusX": 465,
-    "focusX": 540,
-    "fromFocusY": 520,
-    "focusY": 485,
+    "popups": [{ "kind": "badge", "text": "মিজান • বয়স ৩৮ বছর", "start": 8.65, "end": 10.9 }],
+    "fromZoom": 1.18, "zoom": 1.04, "fromFocusX": 465, "focusX": 540, "fromFocusY": 520, "focusY": 485,
     "note": "পরিচয়: মিজান, বয়স ৩৮"
   },
   {
@@ -243,39 +128,12 @@ export const SHOTS_FULL: FullShot[] = [
     "end": 14.72,
     "bg": "firti_saudi_airport_flashback",
     "darkVignette": false,
-    "sfx": [
-      {
-        "file": "whoosh.wav",
-        "at": 11.0,
-        "volume": 0.11
-      }
-    ],
+    "sfx": [{ "file": "whoosh.wav", "at": 11.0, "volume": 0.11 }],
     "chars": [
-      {
-        "key": "mizan",
-        "x": 370,
-        "bottom": 765,
-        "expr": "worried",
-        "pose": "walk",
-        "walkFromX": 290,
-        "walkToX": 395,
-        "facing": "right"
-      }
+      { "key": "mizan", "x": 370, "bottom": 765, "expr": "worried", "pose": "walk", "walkFromX": 290, "walkToX": 395, "facing": "right" }
     ],
-    "popups": [
-      {
-        "kind": "money",
-        "text": "৬ লাখ টাকা ঋণ • ৩ বছর সৌদি",
-        "start": 11.2,
-        "end": 14.65
-      }
-    ],
-    "fromZoom": 1.0,
-    "zoom": 1.08,
-    "fromFocusX": 360,
-    "focusX": 375,
-    "fromFocusY": 475,
-    "focusY": 475,
+    "popups": [{ "kind": "money", "text": "৬ লাখ টাকা ঋণ • ৩ বছর সৌদি", "start": 11.2, "end": 14.65 }],
+    "fromZoom": 1.0, "zoom": 1.08, "fromFocusX": 360, "focusX": 375, "fromFocusY": 475, "focusY": 475,
     "note": "সৌদি প্রবাস ফ্ল্যাশব্যাক: ৬ লাখ টাকা ঋণ"
   },
   {
@@ -284,67 +142,15 @@ export const SHOTS_FULL: FullShot[] = [
     "end": 17.12,
     "bg": "firti_courtyard_panoramic",
     "darkVignette": false,
-    "sfx": [
-      {
-        "file": "footsteps.wav",
-        "at": 14.85,
-        "volume": 0.12
-      }
-    ],
+    "sfx": [{ "file": "footsteps.wav", "at": 14.85, "volume": 0.12 }],
     "chars": [
-      {
-        "key": "mizan",
-        "x": 435,
-        "bottom": 765,
-        "expr": "warm",
-        "pose": "walk",
-        "walkFromX": 345,
-        "walkToX": 435,
-        "facing": "right"
-      },
-      {
-        "key": "abba",
-        "x": 625,
-        "bottom": 765,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      },
-      {
-        "key": "shiuli",
-        "x": 715,
-        "bottom": 760,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      },
-      {
-        "key": "guest3",
-        "x": 785,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 435, "bottom": 765, "expr": "warm", "pose": "walk", "walkFromX": 345, "walkToX": 435, "facing": "right" },
+      { "key": "abba", "x": 625, "bottom": 765, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.5 },
+      { "key": "shiuli", "x": 715, "bottom": 760, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.5 },
+      { "key": "guest3", "x": 785, "bottom": 762, "scale": 0.72, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "popups": [
-      {
-        "kind": "year",
-        "text": "২ মাসের ছুটিতে বাড়ি আসা",
-        "start": 15.05,
-        "end": 17.05
-      }
-    ],
-    "fromZoom": 1.0,
-    "zoom": 1.06,
-    "fromFocusX": 560,
-    "focusX": 560,
-    "fromFocusY": 475,
-    "focusY": 480,
+    "popups": [{ "kind": "year", "text": "২ মাসের ছুটিতে বাড়ি আসা", "start": 15.05, "end": 17.05 }],
+    "fromZoom": 1.0, "zoom": 1.06, "fromFocusX": 560, "focusX": 560, "fromFocusY": 475, "focusY": 480,
     "note": "দুই মাসের ছুটিতে বাড়ি ফেরা"
   },
   {
@@ -354,58 +160,13 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 435,
-        "bottom": 765,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "abba",
-        "x": 625,
-        "bottom": 765,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "shiuli",
-        "x": 715,
-        "bottom": 760,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 785,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      }
+      { "key": "mizan", "x": 435, "bottom": 765, "expr": "warm", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "abba", "x": 625, "bottom": 765, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "shiuli", "x": 715, "bottom": 760, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 785, "bottom": 762, "scale": 0.72, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.0 }
     ],
-    "popups": [
-      {
-        "kind": "badge",
-        "text": "আব্বা • বয়স ৭১ বছর",
-        "start": 17.55,
-        "end": 19.55
-      }
-    ],
-    "fromZoom": 1.06,
-    "zoom": 1.18,
-    "fromFocusX": 560,
-    "focusX": 625,
-    "fromFocusY": 480,
-    "focusY": 515,
+    "popups": [{ "kind": "badge", "text": "আব্বা • বয়স ৭১ বছর", "start": 17.55, "end": 19.55 }],
+    "fromZoom": 1.06, "zoom": 1.18, "fromFocusX": 560, "focusX": 625, "fromFocusY": 480, "focusY": 515,
     "note": "বাড়িতে আব্বা, বয়স ৭১"
   },
   {
@@ -415,58 +176,13 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 435,
-        "bottom": 765,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "abba",
-        "x": 625,
-        "bottom": 765,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "shiuli",
-        "x": 715,
-        "bottom": 760,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 785,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      }
+      { "key": "mizan", "x": 435, "bottom": 765, "expr": "warm", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "abba", "x": 625, "bottom": 765, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "shiuli", "x": 715, "bottom": 760, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 785, "bottom": 762, "scale": 0.72, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.0 }
     ],
-    "popups": [
-      {
-        "kind": "badge",
-        "text": "বউ শিউলি • ছেলে ফারদিন (৭)",
-        "start": 19.85,
-        "end": 22.95
-      }
-    ],
-    "fromZoom": 1.18,
-    "zoom": 1.16,
-    "fromFocusX": 625,
-    "focusX": 695,
-    "fromFocusY": 515,
-    "focusY": 510,
+    "popups": [{ "kind": "badge", "text": "বউ শিউলি • ছেলে ফারদিন (৭)", "start": 19.85, "end": 22.95 }],
+    "fromZoom": 1.18, "zoom": 1.16, "fromFocusX": 625, "focusX": 695, "fromFocusY": 515, "focusY": 510,
     "note": "বউ শিউলি ও ছেলে ফারদিন"
   },
   {
@@ -476,54 +192,13 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "darkVignette": true,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 435,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "abba",
-        "x": 625,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "head_down",
-        "facing": "left"
-      },
-      {
-        "key": "shiuli",
-        "x": 715,
-        "bottom": 760,
-        "expr": "upset",
-        "pose": "stand",
-        "facing": "left"
-      },
-      {
-        "key": "guest3",
-        "x": 785,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left"
-      }
+      { "key": "mizan", "x": 435, "bottom": 765, "expr": "sad", "pose": "stand", "facing": "right" },
+      { "key": "abba", "x": 625, "bottom": 765, "expr": "sad", "pose": "head_down", "facing": "left" },
+      { "key": "shiuli", "x": 715, "bottom": 760, "expr": "upset", "pose": "stand", "facing": "left" },
+      { "key": "guest3", "x": 785, "bottom": 762, "scale": 0.72, "expr": "sad", "pose": "stand", "facing": "left" }
     ],
-    "popups": [
-      {
-        "kind": "clock",
-        "text": "আম্মা মারা গেছেন ৮ বছর আগে",
-        "start": 23.25,
-        "end": 24.98
-      }
-    ],
-    "fromZoom": 1.16,
-    "zoom": 1.04,
-    "fromFocusX": 695,
-    "focusX": 585,
-    "fromFocusY": 510,
-    "focusY": 485,
+    "popups": [{ "kind": "clock", "text": "আম্মা মারা গেছেন ৮ বছর আগে", "start": 23.25, "end": 24.98 }],
+    "fromZoom": 1.16, "zoom": 1.04, "fromFocusX": 695, "focusX": 585, "fromFocusY": 510, "focusY": 485,
     "note": "আম্মা মারা গেছেন আট বছর আগে"
   },
   {
@@ -532,47 +207,14 @@ export const SHOTS_FULL: FullShot[] = [
     "end": 28.37,
     "bg": "firti_courtyard_panoramic",
     "darkVignette": false,
-    "sfx": [
-      {
-        "file": "morning_birds.wav",
-        "at": 25.1,
-        "volume": 0.08
-      }
-    ],
+    "timeJump": true,
+    "sfx": [{ "file": "morning_birds.wav", "at": 25.1, "volume": 0.08 }],
     "chars": [
-      {
-        "key": "mizan",
-        "x": 450,
-        "bottom": 765,
-        "expr": "warm",
-        "pose": "hold_tea",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 635,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 450, "bottom": 765, "expr": "warm", "pose": "hold_tea", "facing": "right", "lookX": 3.5 },
+      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "popups": [
-      {
-        "kind": "badge",
-        "text": "প্রথম দিন সকাল",
-        "start": 25.25,
-        "end": 27.6
-      }
-    ],
-    "fromZoom": 1.04,
-    "zoom": 1.12,
-    "fromFocusX": 585,
-    "focusX": 555,
-    "fromFocusY": 485,
-    "focusY": 500,
+    "popups": [{ "kind": "badge", "text": "প্রথম দিন সকাল", "start": 25.25, "end": 27.6 }],
+    "fromZoom": 1.04, "zoom": 1.12, "fromFocusX": 555, "focusX": 555, "fromFocusY": 485, "focusY": 500,
     "note": "প্রথম দিন সকালে চা খেতে খেতে"
   },
   {
@@ -582,46 +224,11 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 450,
-        "bottom": 765,
-        "expr": "warm",
-        "pose": "hold_tea",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 635,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5,
-        "talkRanges": [
-          [
-            29.25,
-            30.61
-          ]
-        ]
-      }
+      { "key": "mizan", "x": 450, "bottom": 765, "expr": "warm", "pose": "hold_tea", "facing": "right", "lookX": 3.5 },
+      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[29.25, 30.61]] }
     ],
-    "bubbles": [
-      {
-        "text": "আর কয়দিন আছিস রে?",
-        "y": 155,
-        "speakerX": 630,
-        "start": 29.15,
-        "end": 30.6
-      }
-    ],
-    "fromZoom": 1.12,
-    "zoom": 1.22,
-    "fromFocusX": 555,
-    "focusX": 605,
-    "fromFocusY": 500,
-    "focusY": 525,
+    "bubbles": [{ "text": "আর কয়দিন আছিস রে?", "y": 155, "speakerX": 635, "start": 29.15, "end": 30.6 }],
+    "fromZoom": 1.12, "zoom": 1.22, "fromFocusX": 555, "focusX": 605, "fromFocusY": 500, "focusY": 525,
     "note": "প্রথম দিন আব্বার প্রশ্ন"
   },
   {
@@ -631,54 +238,12 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 450,
-        "bottom": 765,
-        "expr": "happy",
-        "pose": "hold_tea",
-        "facing": "right",
-        "lookX": 3.5,
-        "talkRanges": [
-          [
-            31.95,
-            33.09
-          ]
-        ]
-      },
-      {
-        "key": "abba",
-        "x": 635,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 450, "bottom": 765, "expr": "happy", "pose": "hold_tea", "facing": "right", "lookX": 3.5, "talkRanges": [[31.95, 33.09]] },
+      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "bubbles": [
-      {
-        "text": "ষাট দিন, আব্বা।",
-        "y": 155,
-        "speakerX": 450,
-        "start": 31.85,
-        "end": 33.25
-      }
-    ],
-    "popups": [
-      {
-        "kind": "year",
-        "text": "৬০ দিন",
-        "start": 31.95,
-        "end": 34.3
-      }
-    ],
-    "fromZoom": 1.22,
-    "zoom": 1.2,
-    "fromFocusX": 605,
-    "focusX": 475,
-    "fromFocusY": 525,
-    "focusY": 520,
+    "bubbles": [{ "text": "ষাট দিন, আব্বা।", "y": 155, "speakerX": 450, "start": 31.85, "end": 33.25 }],
+    "popups": [{ "kind": "year", "text": "৬০ দিন", "start": 31.95, "end": 34.3 }],
+    "fromZoom": 1.22, "zoom": 1.2, "fromFocusX": 605, "focusX": 475, "fromFocusY": 525, "focusY": 520,
     "note": "মিজানের উত্তর: ষাট দিন আব্বা"
   },
   {
@@ -687,47 +252,13 @@ export const SHOTS_FULL: FullShot[] = [
     "end": 36.85,
     "bg": "firti_courtyard_panoramic",
     "darkVignette": false,
+    "timeJump": true,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 450,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 635,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5,
-        "talkRanges": [
-          [
-            35.85,
-            36.75
-          ]
-        ]
-      }
+      { "key": "mizan", "x": 450, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[35.85, 36.75]] }
     ],
-    "bubbles": [
-      {
-        "text": "আর কয়দিন?",
-        "y": 155,
-        "speakerX": 630,
-        "start": 35.8,
-        "end": 36.85
-      }
-    ],
-    "fromZoom": 1.2,
-    "zoom": 1.22,
-    "fromFocusX": 475,
-    "focusX": 605,
-    "fromFocusY": 520,
-    "focusY": 525,
+    "bubbles": [{ "text": "আর কয়দিন?", "y": 155, "speakerX": 635, "start": 35.8, "end": 36.85 }],
+    "fromZoom": 1.16, "zoom": 1.22, "fromFocusX": 545, "focusX": 605, "fromFocusY": 510, "focusY": 525,
     "note": "পরদিন আবার একই প্রশ্ন"
   },
   {
@@ -737,45 +268,11 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 450,
-        "bottom": 765,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5,
-        "talkRanges": [
-          [
-            38.05,
-            38.95
-          ]
-        ]
-      },
-      {
-        "key": "abba",
-        "x": 635,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 450, "bottom": 765, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[38.05, 38.95]] },
+      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "popups": [
-      {
-        "kind": "year",
-        "text": "৫৯ দিন",
-        "start": 38.0,
-        "end": 39.45
-      }
-    ],
-    "fromZoom": 1.22,
-    "zoom": 1.18,
-    "fromFocusX": 605,
-    "focusX": 475,
-    "fromFocusY": 525,
-    "focusY": 520,
+    "popups": [{ "kind": "year", "text": "৫৯ দিন", "start": 38.0, "end": 39.45 }],
+    "fromZoom": 1.22, "zoom": 1.18, "fromFocusX": 605, "focusX": 475, "fromFocusY": 525, "focusY": 520,
     "note": "মিজানের উত্তর: উনষাট"
   },
   {
@@ -785,39 +282,11 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "darkVignette": true,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 450,
-        "bottom": 765,
-        "expr": "upset",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "abba",
-        "x": 635,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      }
+      { "key": "mizan", "x": 450, "bottom": 765, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 }
     ],
-    "popups": [
-      {
-        "kind": "clock",
-        "text": "প্রতিদিন একই প্রশ্ন...",
-        "start": 40.2,
-        "end": 42.4
-      }
-    ],
-    "fromZoom": 1.18,
-    "zoom": 1.04,
-    "fromFocusX": 475,
-    "focusX": 545,
-    "fromFocusY": 520,
-    "focusY": 485,
+    "popups": [{ "kind": "clock", "text": "প্রতিদিন একই প্রশ্ন...", "start": 40.2, "end": 42.4 }],
+    "fromZoom": 1.18, "zoom": 1.04, "fromFocusX": 475, "focusX": 545, "fromFocusY": 520, "focusY": 485,
     "note": "প্রতিদিন একই প্রশ্ন"
   },
   {
@@ -827,20 +296,8 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_gamcha_knot_closeup",
     "darkVignette": true,
     "chars": [],
-    "popups": [
-      {
-        "kind": "items",
-        "text": "গামছার খুঁটে বাঁধা কী যেন...",
-        "start": 44.1,
-        "end": 46.72
-      }
-    ],
-    "fromZoom": 1.0,
-    "zoom": 1.12,
-    "fromFocusX": 360,
-    "focusX": 365,
-    "fromFocusY": 460,
-    "focusY": 495,
+    "popups": [{ "kind": "items", "text": "গামছার খুঁটে বাঁধা কী যেন...", "start": 44.1, "end": 46.72 }],
+    "fromZoom": 1.0, "zoom": 1.12, "fromFocusX": 360, "focusX": 365, "fromFocusY": 460, "focusY": 495,
     "note": "ক্লোজ-আপ ইনসার্ট: আব্বার গামছার খুঁটে বাঁধা গিঁট"
   },
   {
@@ -849,41 +306,13 @@ export const SHOTS_FULL: FullShot[] = [
     "end": 49.66,
     "bg": "firti_courtyard_panoramic",
     "darkVignette": false,
-    "sfx": [
-      {
-        "file": "footsteps.wav",
-        "at": 47.0,
-        "volume": 0.13
-      }
-    ],
+    "sfx": [{ "file": "footsteps.wav", "at": 47.0, "volume": 0.13 }],
     "chars": [
-      {
-        "key": "mizan",
-        "x": 420,
-        "bottom": 765,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 620,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "walk",
-        "walkFromX": 540,
-        "walkToX": 745,
-        "facing": "right"
-      }
+      { "key": "mizan", "x": 420, "bottom": 765, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "walk", "walkFromX": 635, "walkToX": 980, "facing": "right" }
     ],
-    "fromZoom": 1.0,
-    "zoom": 1.08,
-    "fromFocusX": 540,
-    "focusX": 600,
-    "fromFocusY": 475,
-    "focusY": 485,
-    "note": "আব্বা বাইরে বের হয়ে যেতেন"
+    "fromZoom": 1.0, "zoom": 1.08, "fromFocusX": 540, "focusX": 580, "fromFocusY": 475, "focusY": 485,
+    "note": "আব্বা পুরোপুরি ফ্রেমের বাইরে বের হয়ে যেতেন"
   },
   {
     "id": "s18",
@@ -891,49 +320,15 @@ export const SHOTS_FULL: FullShot[] = [
     "end": 52.75,
     "bg": "firti_courtyard_panoramic",
     "darkVignette": true,
-    "sfx": [
-      {
-        "file": "footsteps.wav",
-        "at": 49.85,
-        "volume": 0.11
-      }
-    ],
+    "timeJump": true,
+    "sfx": [{ "file": "footsteps.wav", "at": 49.85, "volume": 0.11 }],
     "chars": [
-      {
-        "key": "mizan",
-        "x": 420,
-        "bottom": 765,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 635,
-        "bottom": 765,
-        "expr": "upset",
-        "pose": "walk",
-        "walkFromX": 745,
-        "walkToX": 605,
-        "facing": "left"
-      }
+      { "key": "mizan", "x": 420, "bottom": 765, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "abba", "x": 605, "bottom": 765, "expr": "upset", "pose": "walk", "walkFromX": 960, "walkToX": 605, "facing": "left" }
     ],
-    "popups": [
-      {
-        "kind": "items",
-        "text": "গায়ে ধুলা • হাতে সিমেন্টের দাগ",
-        "start": 50.0,
-        "end": 52.7
-      }
-    ],
-    "fromZoom": 1.08,
-    "zoom": 1.18,
-    "fromFocusX": 600,
-    "focusX": 540,
-    "fromFocusY": 485,
-    "focusY": 510,
-    "note": "দুপুরে ক্লান্ত, ধুলা ও সিমেন্ট মাখা হাতে ফেরা"
+    "popups": [{ "kind": "items", "text": "গায়ে ধুলা • হাতে সিমেন্টের দাগ", "start": 50.0, "end": 52.7 }],
+    "fromZoom": 1.08, "zoom": 1.18, "fromFocusX": 580, "focusX": 540, "fromFocusY": 485, "focusY": 510,
+    "note": "দুপুরে ফ্রেমের বাইরে থেকে ক্লান্ত, ধুলা ও সিমেন্ট মাখা হাতে ফেরা"
   },
   {
     "id": "s19",
@@ -942,30 +337,10 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "darkVignette": true,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 420,
-        "bottom": 765,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "abba",
-        "x": 605,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "head_down",
-        "facing": "left"
-      }
+      { "key": "mizan", "x": 420, "bottom": 765, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "abba", "x": 605, "bottom": 765, "expr": "sad", "pose": "head_down", "facing": "left" }
     ],
-    "fromZoom": 1.18,
-    "zoom": 1.06,
-    "fromFocusX": 540,
-    "focusX": 510,
-    "fromFocusY": 510,
-    "focusY": 490,
+    "fromZoom": 1.18, "zoom": 1.06, "fromFocusX": 540, "focusX": 510, "fromFocusY": 510, "focusY": 490,
     "note": "মিজান কখনো জিজ্ঞেস করেনি"
   },
   {
@@ -975,46 +350,11 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_bedroom_interior",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 270,
-        "bottom": 768,
-        "expr": "upset",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5,
-        "talkRanges": [
-          [
-            56.65,
-            59.35
-          ]
-        ]
-      },
-      {
-        "key": "shiuli",
-        "x": 465,
-        "bottom": 768,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 270, "bottom": 768, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[56.65, 59.35]] },
+      { "key": "shiuli", "x": 465, "bottom": 768, "expr": "sad", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "bubbles": [
-      {
-        "text": "আব্বা আমারে ভারী ভাবে।\nরোজ দিন গোনে।",
-        "y": 148,
-        "speakerX": 275,
-        "start": 56.65,
-        "end": 59.35
-      }
-    ],
-    "fromZoom": 1.0,
-    "zoom": 1.14,
-    "fromFocusX": 360,
-    "focusX": 350,
-    "fromFocusY": 475,
-    "focusY": 500,
+    "bubbles": [{ "text": "আব্বা আমারে ভারী ভাবে।\nরোজ দিন গোনে।", "y": 248, "speakerX": 270, "start": 56.65, "end": 59.35 }],
+    "fromZoom": 1.0, "zoom": 1.14, "fromFocusX": 360, "focusX": 350, "fromFocusY": 475, "focusY": 500,
     "note": "ঘরের ভেতর শিউলির কাছে মিজানের ক্ষোভ"
   },
   {
@@ -1024,30 +364,10 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_bedroom_interior",
     "darkVignette": true,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 270,
-        "bottom": 768,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "shiuli",
-        "x": 465,
-        "bottom": 768,
-        "expr": "sad",
-        "pose": "head_down",
-        "facing": "right"
-      }
+      { "key": "mizan", "x": 270, "bottom": 768, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "shiuli", "x": 465, "bottom": 768, "expr": "sad", "pose": "head_down", "facing": "right" }
     ],
-    "fromZoom": 1.14,
-    "zoom": 1.22,
-    "fromFocusX": 350,
-    "focusX": 410,
-    "fromFocusY": 500,
-    "focusY": 515,
+    "fromZoom": 1.14, "zoom": 1.22, "fromFocusX": 350, "focusX": 410, "fromFocusY": 500, "focusY": 515,
     "note": "শিউলি চুপচাপ মুখ ঘুরিয়ে নিল"
   },
   {
@@ -1057,77 +377,16 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "afternoonTint": true,
     "darkVignette": false,
-    "sfx": [
-      {
-        "file": "crowd_murmur.wav",
-        "at": 62.4,
-        "volume": 0.08
-      }
-    ],
+    "sfx": [{ "file": "crowd_murmur.wav", "at": 62.4, "volume": 0.08 }],
     "chars": [
-      {
-        "key": "guest1",
-        "x": 235,
-        "bottom": 754,
-        "scale": 0.93,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "nurul_chacha",
-        "x": 335,
-        "bottom": 762,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 768,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "guest2",
-        "x": 555,
-        "bottom": 756,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 625,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      }
+      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "mizan", "x": 445, "bottom": 768, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 }
     ],
-    "popups": [
-      {
-        "kind": "year",
-        "text": "৪৫ দিনের মাথায় • বিকাল",
-        "start": 62.4,
-        "end": 65.35
-      }
-    ],
-    "fromZoom": 1.0,
-    "zoom": 1.08,
-    "fromFocusX": 450,
-    "focusX": 450,
-    "fromFocusY": 475,
-    "focusY": 485,
+    "popups": [{ "kind": "year", "text": "৪৫ দিনের মাথায় • বিকাল", "start": 62.4, "end": 65.35 }],
+    "fromZoom": 1.0, "zoom": 1.08, "fromFocusX": 450, "focusX": 450, "fromFocusY": 475, "focusY": 485,
     "note": "৪৫ দিনের মাথায় বিকেলে উঠানে ৫-৬ জন মানুষের আড্ডা"
   },
   {
@@ -1138,61 +397,13 @@ export const SHOTS_FULL: FullShot[] = [
     "afternoonTint": true,
     "darkVignette": false,
     "chars": [
-      {
-        "key": "guest1",
-        "x": 235,
-        "bottom": 754,
-        "scale": 0.93,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "nurul_chacha",
-        "x": 335,
-        "bottom": 762,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 768,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "guest2",
-        "x": 555,
-        "bottom": 756,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 625,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      }
+      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "warm", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "mizan", "x": 445, "bottom": 768, "expr": "warm", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 }
     ],
-    "fromZoom": 1.08,
-    "zoom": 1.14,
-    "fromFocusX": 450,
-    "focusX": 440,
-    "fromFocusY": 485,
-    "focusY": 505,
+    "fromZoom": 1.08, "zoom": 1.12, "fromFocusX": 450, "focusX": 455, "fromFocusY": 485, "focusY": 500,
     "note": "নুরুল চাচাসহ প্রতিবেশীদের সাথে মিজানের কথা"
   },
   {
@@ -1202,80 +413,16 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "afternoonTint": true,
     "darkVignette": false,
-    "sfx": [
-      {
-        "file": "footsteps.wav",
-        "at": 68.9,
-        "volume": 0.12
-      }
-    ],
+    "sfx": [{ "file": "footsteps.wav", "at": 68.9, "volume": 0.12 }],
     "chars": [
-      {
-        "key": "guest1",
-        "x": 235,
-        "bottom": 754,
-        "scale": 0.93,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "nurul_chacha",
-        "x": 335,
-        "bottom": 762,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 768,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "guest2",
-        "x": 555,
-        "bottom": 756,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 625,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "abba",
-        "x": 715,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "walk",
-        "facing": "left",
-        "lookX": -3.5,
-        "walkFromX": 830,
-        "walkToX": 715
-      }
+      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "mizan", "x": 445, "bottom": 768, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "abba", "x": 715, "bottom": 765, "expr": "normal", "pose": "walk", "facing": "left", "lookX": -3.5, "walkFromX": 860, "walkToX": 715 }
     ],
-    "fromZoom": 1.14,
-    "zoom": 1.15,
-    "fromFocusX": 440,
-    "focusX": 510,
-    "fromFocusY": 505,
-    "focusY": 515,
+    "fromZoom": 1.12, "zoom": 1.1, "fromFocusX": 455, "focusX": 490, "fromFocusY": 500, "focusY": 505,
     "note": "আব্বা সবার সামনে এসে দাঁড়ালেন"
   },
   {
@@ -1286,85 +433,15 @@ export const SHOTS_FULL: FullShot[] = [
     "afternoonTint": true,
     "darkVignette": false,
     "chars": [
-      {
-        "key": "guest1",
-        "x": 235,
-        "bottom": 754,
-        "scale": 0.93,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "nurul_chacha",
-        "x": 335,
-        "bottom": 762,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 768,
-        "expr": "upset",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "guest2",
-        "x": 555,
-        "bottom": 756,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 625,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "abba",
-        "x": 715,
-        "bottom": 765,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5,
-        "talkRanges": [
-          [
-            72.1,
-            73.5
-          ]
-        ]
-      }
+      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "mizan", "x": 445, "bottom": 768, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "abba", "x": 715, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[72.1, 73.5]] }
     ],
-    "bubbles": [
-      {
-        "text": "আর কয়দিন আছিস রে?",
-        "y": 152,
-        "speakerX": 715,
-        "start": 72.05,
-        "end": 73.52
-      }
-    ],
-    "fromZoom": 1.15,
-    "zoom": 1.16,
-    "fromFocusX": 510,
-    "focusX": 540,
-    "fromFocusY": 515,
-    "focusY": 520,
+    "bubbles": [{ "text": "আর কয়দিন আছিস রে?", "y": 152, "speakerX": 715, "start": 72.05, "end": 73.52 }],
+    "fromZoom": 1.1, "zoom": 1.1, "fromFocusX": 490, "focusX": 500, "fromFocusY": 505, "focusY": 510,
     "note": "সবার সামনে আব্বার প্রশ্ন"
   },
   {
@@ -1375,70 +452,14 @@ export const SHOTS_FULL: FullShot[] = [
     "afternoonTint": true,
     "darkVignette": true,
     "chars": [
-      {
-        "key": "guest1",
-        "x": 235,
-        "bottom": 754,
-        "scale": 0.93,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "nurul_chacha",
-        "x": 335,
-        "bottom": 762,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 768,
-        "expr": "angry",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "guest2",
-        "x": 555,
-        "bottom": 756,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 625,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "abba",
-        "x": 715,
-        "bottom": 765,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "mizan", "x": 445, "bottom": 768, "expr": "angry", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "abba", "x": 715, "bottom": 765, "expr": "worried", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "fromZoom": 1.16,
-    "zoom": 1.18,
-    "fromFocusX": 540,
-    "focusX": 480,
-    "fromFocusY": 520,
-    "focusY": 520,
+    "fromZoom": 1.1, "zoom": 1.12, "fromFocusX": 500, "focusX": 480, "fromFocusY": 510, "focusY": 510,
     "note": "মিজানের মাথায় রক্ত উঠে গেল"
   },
   {
@@ -1449,85 +470,15 @@ export const SHOTS_FULL: FullShot[] = [
     "afternoonTint": true,
     "darkVignette": true,
     "chars": [
-      {
-        "key": "guest1",
-        "x": 235,
-        "bottom": 754,
-        "scale": 0.93,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "nurul_chacha",
-        "x": 335,
-        "bottom": 762,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 768,
-        "expr": "angry",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5,
-        "talkRanges": [
-          [
-            77.1,
-            79.3
-          ]
-        ]
-      },
-      {
-        "key": "guest2",
-        "x": 555,
-        "bottom": 756,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 625,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "abba",
-        "x": 715,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "mizan", "x": 445, "bottom": 768, "expr": "angry", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[77.1, 79.3]] },
+      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "bubbles": [
-      {
-        "text": "আব্বা, রোজ রোজ একই কথা!",
-        "y": 148,
-        "speakerX": 445,
-        "start": 77.15,
-        "end": 79.28
-      }
-    ],
-    "fromZoom": 1.18,
-    "zoom": 1.18,
-    "fromFocusX": 480,
-    "focusX": 490,
-    "fromFocusY": 520,
-    "focusY": 520,
+    "bubbles": [{ "text": "আব্বা, রোজ রোজ একই কথা!", "y": 148, "speakerX": 445, "start": 77.15, "end": 79.28 }],
+    "fromZoom": 1.12, "zoom": 1.12, "fromFocusX": 480, "focusX": 485, "fromFocusY": 510, "focusY": 510,
     "note": "মিজানের চিৎকার ১"
   },
   {
@@ -1538,84 +489,15 @@ export const SHOTS_FULL: FullShot[] = [
     "afternoonTint": true,
     "darkVignette": true,
     "chars": [
-      {
-        "key": "guest1",
-        "x": 235,
-        "bottom": 754,
-        "scale": 0.93,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "nurul_chacha",
-        "x": 335,
-        "bottom": 762,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 768,
-        "expr": "angry",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5,
-        "talkRanges": [
-          [
-            79.3,
-            82.6
-          ]
-        ]
-      },
-      {
-        "key": "guest2",
-        "x": 555,
-        "bottom": 756,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 625,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "abba",
-        "x": 715,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "mizan", "x": 445, "bottom": 768, "expr": "angry", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[79.3, 82.6]] },
+      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "popups": [
-      {
-        "kind": "items",
-        "text": "ফিরতি টিকিট তো কাটাই আছে!",
-        "start": 79.65,
-        "end": 82.6
-      }
-    ],
-    "fromZoom": 1.18,
-    "zoom": 1.16,
-    "fromFocusX": 490,
-    "focusX": 500,
-    "fromFocusY": 520,
-    "focusY": 515,
+    "popups": [{ "kind": "items", "text": "ফিরতি টিকিট তো কাটাই আছে!", "start": 79.65, "end": 82.6 }],
+    "fromZoom": 1.12, "zoom": 1.1, "fromFocusX": 485, "focusX": 490, "fromFocusY": 510, "focusY": 508,
     "note": "মিজানের চিৎকার ২: ফিরতি টিকিট তো কাটাই আছে!"
   },
   {
@@ -1626,85 +508,15 @@ export const SHOTS_FULL: FullShot[] = [
     "afternoonTint": true,
     "darkVignette": true,
     "chars": [
-      {
-        "key": "guest1",
-        "x": 235,
-        "bottom": 754,
-        "scale": 0.93,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "nurul_chacha",
-        "x": 335,
-        "bottom": 762,
-        "expr": "upset",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 768,
-        "expr": "angry",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5,
-        "talkRanges": [
-          [
-            82.65,
-            85.45
-          ]
-        ]
-      },
-      {
-        "key": "guest2",
-        "x": 555,
-        "bottom": 756,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 625,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "abba",
-        "x": 715,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "head_down",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "mizan", "x": 445, "bottom": 768, "expr": "angry", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[82.65, 85.45]] },
+      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "head_down", "facing": "left", "lookX": -3.5 }
     ],
-    "bubbles": [
-      {
-        "text": "আইজই চইলা যাই!\nমানুষ কী কইব?",
-        "y": 145,
-        "speakerX": 445,
-        "start": 82.7,
-        "end": 85.4
-      }
-    ],
-    "fromZoom": 1.16,
-    "zoom": 1.18,
-    "fromFocusX": 500,
-    "focusX": 490,
-    "fromFocusY": 515,
-    "focusY": 520,
+    "bubbles": [{ "text": "আইজই চইলা যাই!\nমানুষ কী কইব?", "y": 145, "speakerX": 445, "start": 82.7, "end": 85.4 }],
+    "fromZoom": 1.1, "zoom": 1.12, "fromFocusX": 490, "focusX": 485, "fromFocusY": 508, "focusY": 510,
     "note": "মিজানের চিৎকার ৩"
   },
   {
@@ -1715,76 +527,14 @@ export const SHOTS_FULL: FullShot[] = [
     "afternoonTint": true,
     "darkVignette": true,
     "chars": [
-      {
-        "key": "guest1",
-        "x": 235,
-        "bottom": 754,
-        "scale": 0.93,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "nurul_chacha",
-        "x": 335,
-        "bottom": 762,
-        "expr": "upset",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 768,
-        "expr": "angry",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5,
-        "talkRanges": [
-          [
-            85.45,
-            87.9
-          ]
-        ]
-      },
-      {
-        "key": "guest2",
-        "x": 555,
-        "bottom": 756,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 625,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "abba",
-        "x": 715,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "head_down",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "mizan", "x": 445, "bottom": 768, "expr": "angry", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[85.45, 87.9]] },
+      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "head_down", "facing": "left", "lookX": -3.5 }
     ],
-    "fromZoom": 1.18,
-    "zoom": 1.18,
-    "fromFocusX": 490,
-    "focusX": 550,
-    "fromFocusY": 520,
-    "focusY": 520,
+    "fromZoom": 1.12, "zoom": 1.12, "fromFocusX": 485, "focusX": 500, "fromFocusY": 510, "focusY": 510,
     "note": "আব্বা মাথা নিচু করে নীরবে শুনছেন"
   },
   {
@@ -1795,85 +545,15 @@ export const SHOTS_FULL: FullShot[] = [
     "afternoonTint": true,
     "darkVignette": true,
     "chars": [
-      {
-        "key": "guest1",
-        "x": 235,
-        "bottom": 754,
-        "scale": 0.93,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "nurul_chacha",
-        "x": 335,
-        "bottom": 762,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5,
-        "talkRanges": [
-          [
-            89.25,
-            92.2
-          ]
-        ]
-      },
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 768,
-        "expr": "upset",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": -3.5
-      },
-      {
-        "key": "guest2",
-        "x": 555,
-        "bottom": 756,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 625,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "abba",
-        "x": 715,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "head_down",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[89.25, 92.2]] },
+      { "key": "mizan", "x": 445, "bottom": 768, "expr": "upset", "pose": "stand", "facing": "right", "lookX": -3.5 },
+      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "head_down", "facing": "left", "lookX": -3.5 }
     ],
-    "bubbles": [
-      {
-        "text": "মিজান, বাপরে এইভাবে কইতে নাই।",
-        "y": 152,
-        "speakerX": 335,
-        "start": 89.25,
-        "end": 92.2
-      }
-    ],
-    "fromZoom": 1.18,
-    "zoom": 1.16,
-    "fromFocusX": 550,
-    "focusX": 420,
-    "fromFocusY": 520,
-    "focusY": 520,
+    "bubbles": [{ "text": "মিজান, বাপরে এইভাবে কইতে নাই।", "y": 152, "speakerX": 335, "start": 89.25, "end": 92.2 }],
+    "fromZoom": 1.12, "zoom": 1.1, "fromFocusX": 500, "focusX": 465, "fromFocusY": 510, "focusY": 508,
     "note": "নুরুল চাচার শাসন"
   },
   {
@@ -1884,70 +564,14 @@ export const SHOTS_FULL: FullShot[] = [
     "afternoonTint": true,
     "darkVignette": true,
     "chars": [
-      {
-        "key": "guest1",
-        "x": 235,
-        "bottom": 754,
-        "scale": 0.93,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "nurul_chacha",
-        "x": 335,
-        "bottom": 762,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 768,
-        "expr": "upset",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "guest2",
-        "x": 555,
-        "bottom": 756,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 625,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "abba",
-        "x": 715,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "head_down",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "mizan", "x": 445, "bottom": 768, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "head_down", "facing": "left", "lookX": -3.5 }
     ],
-    "fromZoom": 1.16,
-    "zoom": 1.18,
-    "fromFocusX": 420,
-    "focusX": 600,
-    "fromFocusY": 520,
-    "focusY": 525,
+    "fromZoom": 1.1, "zoom": 1.12, "fromFocusX": 465, "focusX": 505, "fromFocusY": 508, "focusY": 512,
     "note": "আব্বা একটা কথাও বললেন না"
   },
   {
@@ -1957,20 +581,8 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_gamcha_knot_closeup",
     "darkVignette": true,
     "chars": [],
-    "popups": [
-      {
-        "kind": "items",
-        "text": "গামছার খুঁটটা মুঠায় চাইপা ধরলেন",
-        "start": 94.45,
-        "end": 96.55
-      }
-    ],
-    "fromZoom": 1.04,
-    "zoom": 1.18,
-    "fromFocusX": 360,
-    "focusX": 365,
-    "fromFocusY": 480,
-    "focusY": 515,
+    "popups": [{ "kind": "items", "text": "গামছার খুঁটটা মুঠায় চাইপা ধরলেন", "start": 94.45, "end": 96.55 }],
+    "fromZoom": 1.04, "zoom": 1.18, "fromFocusX": 360, "focusX": 365, "fromFocusY": 480, "focusY": 515,
     "note": "গামছার খুঁট মুঠায় চেপে ধরার ক্লোজ-আপ"
   },
   {
@@ -1980,81 +592,17 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_courtyard_panoramic",
     "afternoonTint": true,
     "darkVignette": true,
-    "sfx": [
-      {
-        "file": "footsteps.wav",
-        "at": 96.8,
-        "volume": 0.11
-      }
-    ],
+    "sfx": [{ "file": "footsteps.wav", "at": 96.8, "volume": 0.11 }],
     "chars": [
-      {
-        "key": "guest1",
-        "x": 235,
-        "bottom": 754,
-        "scale": 0.93,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.0
-      },
-      {
-        "key": "nurul_chacha",
-        "x": 335,
-        "bottom": 762,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "mizan",
-        "x": 445,
-        "bottom": 768,
-        "expr": "upset",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "guest2",
-        "x": 555,
-        "bottom": 756,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "guest3",
-        "x": 625,
-        "bottom": 752,
-        "scale": 0.92,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.0
-      },
-      {
-        "key": "abba",
-        "x": 715,
-        "bottom": 765,
-        "expr": "sad",
-        "pose": "walk",
-        "facing": "right",
-        "lookX": -3.5,
-        "walkFromX": 715,
-        "walkToX": 860
-      }
+      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
+      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "mizan", "x": 445, "bottom": 768, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
+      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "walk", "facing": "right", "walkFromX": 715, "walkToX": 940 }
     ],
-    "fromZoom": 1.18,
-    "zoom": 1.04,
-    "fromFocusX": 600,
-    "focusX": 530,
-    "fromFocusY": 525,
-    "focusY": 485,
-    "note": "আব্বা নীরবে ঘুরে ঘরের দিকে চলে গেলেন"
+    "fromZoom": 1.12, "zoom": 1.04, "fromFocusX": 505, "focusX": 490, "fromFocusY": 512, "focusY": 485,
+    "note": "আব্বা নীরবে ঘুরে পুরোপুরি ফ্রেমের বাইরে চলে গেলেন"
   },
   {
     "id": "s35",
@@ -2062,37 +610,12 @@ export const SHOTS_FULL: FullShot[] = [
     "end": 102.15,
     "bg": "firti_bedroom_interior",
     "darkVignette": true,
-    "sfx": [
-      {
-        "file": "clock_tick.wav",
-        "at": 99.45,
-        "volume": 0.1
-      }
-    ],
+    "sfx": [{ "file": "clock_tick.wav", "at": 99.45, "volume": 0.1 }],
     "chars": [
-      {
-        "key": "mizan",
-        "x": 455,
-        "bottom": 768,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "left"
-      }
+      { "key": "mizan", "x": 455, "bottom": 768, "expr": "worried", "pose": "stand", "facing": "left" }
     ],
-    "popups": [
-      {
-        "kind": "clock",
-        "text": "পরদিন ভোর ৫:০০টা",
-        "start": 99.8,
-        "end": 102.1
-      }
-    ],
-    "fromZoom": 1.0,
-    "zoom": 1.08,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 445,
-    "focusY": 430,
+    "popups": [{ "kind": "clock", "text": "পরদিন ভোর ৫:০০টা", "start": 99.8, "end": 102.1 }],
+    "fromZoom": 1.0, "zoom": 1.08, "fromFocusX": 360, "focusX": 360, "fromFocusY": 445, "focusY": 430,
     "note": "ভোর ৫টায় মিজানের ঘুম ভাঙল"
   },
   {
@@ -2102,30 +625,10 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_bedroom_interior",
     "darkVignette": true,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 455,
-        "bottom": 768,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 455, "bottom": 768, "expr": "worried", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "popups": [
-      {
-        "kind": "items",
-        "text": "আব্বার বিছানা খালি",
-        "start": 102.3,
-        "end": 104.7
-      }
-    ],
-    "fromZoom": 1.08,
-    "zoom": 1.18,
-    "fromFocusX": 360,
-    "focusX": 290,
-    "fromFocusY": 430,
-    "focusY": 520,
+    "popups": [{ "kind": "items", "text": "আব্বার বিছানা খালি", "start": 102.3, "end": 104.7 }],
+    "fromZoom": 1.08, "zoom": 1.18, "fromFocusX": 360, "focusX": 290, "fromFocusY": 430, "focusY": 520,
     "note": "আব্বার খালি বিছানা"
   },
   {
@@ -2134,39 +637,12 @@ export const SHOTS_FULL: FullShot[] = [
     "end": 107.1,
     "bg": "firti_bedroom_interior",
     "darkVignette": true,
-    "sfx": [
-      {
-        "file": "whoosh.wav",
-        "at": 105.4,
-        "volume": 0.11
-      }
-    ],
+    "sfx": [{ "file": "whoosh.wav", "at": 105.4, "volume": 0.11 }],
     "chars": [
-      {
-        "key": "mizan",
-        "x": 475,
-        "bottom": 768,
-        "expr": "surprised",
-        "pose": "walk",
-        "walkFromX": 455,
-        "walkToX": 525,
-        "facing": "right"
-      }
+      { "key": "mizan", "x": 475, "bottom": 768, "expr": "surprised", "pose": "walk", "walkFromX": 455, "walkToX": 525, "facing": "right" }
     ],
-    "popups": [
-      {
-        "kind": "badge",
-        "text": "বালতি আর বেলচার শব্দ...",
-        "start": 105.2,
-        "end": 107.05
-      }
-    ],
-    "fromZoom": 1.18,
-    "zoom": 1.08,
-    "fromFocusX": 290,
-    "focusX": 420,
-    "fromFocusY": 520,
-    "focusY": 495,
+    "popups": [{ "kind": "badge", "text": "বালতি আর বেলচার শব্দ...", "start": 105.2, "end": 107.05 }],
+    "fromZoom": 1.18, "zoom": 1.08, "fromFocusX": 290, "focusX": 420, "fromFocusY": 520, "focusY": 495,
     "note": "বালতি আর বেলচার শব্দ শুনে দরজার দিকে এগোনো"
   },
   {
@@ -2176,55 +652,15 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_shop_construction_dawn",
     "darkVignette": false,
     "sfx": [
-      {
-        "file": "morning_birds.wav",
-        "at": 107.2,
-        "volume": 0.08
-      },
-      {
-        "file": "footsteps.wav",
-        "at": 107.6,
-        "volume": 0.12
-      }
+      { "file": "morning_birds.wav", "at": 107.2, "volume": 0.08 },
+      { "file": "footsteps.wav", "at": 107.6, "volume": 0.12 }
     ],
     "chars": [
-      {
-        "key": "mizan",
-        "x": 165,
-        "bottom": 775,
-        "expr": "worried",
-        "pose": "walk",
-        "walkFromX": 95,
-        "walkToX": 165,
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 375,
-        "bottom": 745,
-        "scale": 0.94,
-        "expr": "upset",
-        "pose": "carry_bucket",
-        "facing": "right"
-      },
-      {
-        "key": "hasan",
-        "x": 515,
-        "bottom": 750,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 165, "bottom": 775, "expr": "worried", "pose": "walk", "walkFromX": 95, "walkToX": 165, "facing": "right", "lookX": 3.5 },
+      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "upset", "pose": "carry_bucket", "facing": "right" },
+      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "fromZoom": 1.0,
-    "zoom": 1.05,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 475,
-    "focusY": 475,
+    "fromZoom": 1.0, "zoom": 1.05, "fromFocusX": 360, "focusX": 360, "fromFocusY": 475, "focusY": 475,
     "note": "ভোরের আলোয় রাস্তার ধারে অর্ধেক গাঁথা ইটের ঘর ও বাঁশের ভারা"
   },
   {
@@ -2234,49 +670,12 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_shop_construction_dawn",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 165,
-        "bottom": 775,
-        "expr": "surprised",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 375,
-        "bottom": 745,
-        "scale": 0.94,
-        "expr": "upset",
-        "pose": "carry_bucket",
-        "facing": "right"
-      },
-      {
-        "key": "hasan",
-        "x": 515,
-        "bottom": 750,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 165, "bottom": 775, "expr": "surprised", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "upset", "pose": "carry_bucket", "facing": "right" },
+      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "popups": [
-      {
-        "kind": "items",
-        "text": "অর্ধেক গাঁথা ইটের ঘর • বাঁশের ভারা",
-        "start": 111.9,
-        "end": 113.88
-      }
-    ],
-    "fromZoom": 1.05,
-    "zoom": 1.12,
-    "fromFocusX": 360,
-    "focusX": 385,
-    "fromFocusY": 475,
-    "focusY": 485,
+    "popups": [{ "kind": "items", "text": "অর্ধেক গাঁথা ইটের ঘর • বাঁশের ভারা", "start": 111.9, "end": 113.88 }],
+    "fromZoom": 1.05, "zoom": 1.1, "fromFocusX": 360, "focusX": 375, "fromFocusY": 475, "focusY": 485,
     "note": "অর্ধেক গাঁথা ইটের ঘর দেখে স্তব্ধ মিজান"
   },
   {
@@ -2286,41 +685,11 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_shop_construction_dawn",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 165,
-        "bottom": 775,
-        "expr": "surprised",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 375,
-        "bottom": 745,
-        "scale": 0.94,
-        "expr": "upset",
-        "pose": "carry_bucket",
-        "facing": "right"
-      },
-      {
-        "key": "hasan",
-        "x": 515,
-        "bottom": 750,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 165, "bottom": 775, "expr": "surprised", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "upset", "pose": "carry_bucket", "facing": "right" },
+      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "fromZoom": 1.12,
-    "zoom": 1.22,
-    "fromFocusX": 385,
-    "focusX": 375,
-    "fromFocusY": 485,
-    "focusY": 500,
+    "fromZoom": 1.1, "zoom": 1.12, "fromFocusX": 375, "focusX": 370, "fromFocusY": 485, "focusY": 495,
     "note": "বাঁশের ভারার ভেতরে আব্বা!"
   },
   {
@@ -2330,49 +699,12 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_shop_construction_dawn",
     "darkVignette": true,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 165,
-        "bottom": 775,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 375,
-        "bottom": 745,
-        "scale": 0.94,
-        "expr": "upset",
-        "pose": "carry_bucket",
-        "facing": "right"
-      },
-      {
-        "key": "hasan",
-        "x": 515,
-        "bottom": 750,
-        "scale": 0.94,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "upset", "pose": "carry_bucket", "facing": "right" },
+      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "worried", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "popups": [
-      {
-        "kind": "year",
-        "text": "৭১ বছর বয়সে মাথায় বালুর বালতি!",
-        "start": 117.1,
-        "end": 119.95
-      }
-    ],
-    "fromZoom": 1.22,
-    "zoom": 1.24,
-    "fromFocusX": 375,
-    "focusX": 365,
-    "fromFocusY": 500,
-    "focusY": 495,
+    "popups": [{ "kind": "year", "text": "৭১ বছর বয়সে মাথায় বালুর বালতি!", "start": 117.1, "end": 119.95 }],
+    "fromZoom": 1.12, "zoom": 1.12, "fromFocusX": 370, "focusX": 365, "fromFocusY": 495, "focusY": 495,
     "note": "৭১ বছর বয়সে আব্বার মাথায় বালুর বালতি!"
   },
   {
@@ -2382,57 +714,12 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_shop_construction_dawn",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 165,
-        "bottom": 775,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 375,
-        "bottom": 745,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "hasan",
-        "x": 515,
-        "bottom": 750,
-        "scale": 0.94,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5,
-        "talkRanges": [
-          [
-            121.5,
-            123.29
-          ]
-        ]
-      }
+      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "normal", "pose": "carry_bucket", "facing": "right", "lookX": 3.5 },
+      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "worried", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[121.5, 123.29]] }
     ],
-    "bubbles": [
-      {
-        "text": "চাচা, চৌদ্দ দিনে ছাদ, দরজা\nসব হইব না।",
-        "y": 145,
-        "speakerX": 515,
-        "start": 121.5,
-        "end": 123.29
-      }
-    ],
-    "fromZoom": 1.24,
-    "zoom": 1.2,
-    "fromFocusX": 365,
-    "focusX": 465,
-    "fromFocusY": 495,
-    "focusY": 510,
+    "bubbles": [{ "text": "চাচা, চৌদ্দ দিনে...", "y": 148, "speakerX": 515, "start": 121.5, "end": 123.28 }],
+    "fromZoom": 1.12, "zoom": 1.1, "fromFocusX": 365, "focusX": 390, "fromFocusY": 495, "focusY": 500,
     "note": "রাজমিস্ত্রি হাসানের কথা ১"
   },
   {
@@ -2442,65 +729,13 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_shop_construction_dawn",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 165,
-        "bottom": 775,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 375,
-        "bottom": 745,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "hasan",
-        "x": 515,
-        "bottom": 750,
-        "scale": 0.94,
-        "expr": "worried",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5,
-        "talkRanges": [
-          [
-            123.29,
-            125.55
-          ]
-        ]
-      }
+      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "normal", "pose": "carry_bucket", "facing": "right", "lookX": 3.5 },
+      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "worried", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[123.29, 125.55]] }
     ],
-    "bubbles": [
-      {
-        "text": "চাচা, চৌদ্দ দিনে ছাদ, দরজা\nসব হইব না।",
-        "y": 145,
-        "speakerX": 515,
-        "start": 123.29,
-        "end": 125.55
-      }
-    ],
-    "popups": [
-      {
-        "kind": "clock",
-        "text": "হাতে মাত্র ১৪ দিন",
-        "start": 123.35,
-        "end": 125.55
-      }
-    ],
-    "fromZoom": 1.2,
-    "zoom": 1.2,
-    "fromFocusX": 465,
-    "focusX": 475,
-    "fromFocusY": 510,
-    "focusY": 510,
+    "bubbles": [{ "text": "ছাদ, দরজা—সব হইব না।", "y": 148, "speakerX": 515, "start": 123.3, "end": 125.55 }],
+    "popups": [{ "kind": "clock", "text": "হাতে মাত্র ১৪ দিন", "start": 123.35, "end": 125.55 }],
+    "fromZoom": 1.1, "zoom": 1.1, "fromFocusX": 390, "focusX": 395, "fromFocusY": 500, "focusY": 500,
     "note": "রাজমিস্ত্রি হাসানের কথা ২"
   },
   {
@@ -2510,58 +745,13 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_shop_construction_dawn",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 165,
-        "bottom": 775,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 375,
-        "bottom": 745,
-        "scale": 0.94,
-        "expr": "worried",
-        "pose": "wipe_eyes",
-        "facing": "right",
-        "lookX": 3.5,
-        "talkRanges": [
-          [
-            127.5,
-            129.05
-          ]
-        ]
-      },
-      {
-        "key": "hasan",
-        "x": 515,
-        "bottom": 750,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "lookX": 3.5 },
+      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "worried", "pose": "wipe_eyes", "bucketAtFeet": true, "facing": "right", "lookX": 3.5, "talkRanges": [[127.5, 129.05]] },
+      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "bubbles": [
-      {
-        "text": "হইতেই হইব রে।",
-        "y": 152,
-        "speakerX": 375,
-        "start": 127.5,
-        "end": 129.05
-      }
-    ],
-    "fromZoom": 1.2,
-    "zoom": 1.22,
-    "fromFocusX": 475,
-    "focusX": 375,
-    "fromFocusY": 510,
-    "focusY": 515,
-    "note": "আব্বা ঘাম মুছে বললেন: হইতেই হইব রে"
+    "bubbles": [{ "text": "হইতেই হইব রে।", "y": 152, "speakerX": 375, "start": 127.5, "end": 129.05 }],
+    "fromZoom": 1.1, "zoom": 1.12, "fromFocusX": 395, "focusX": 375, "fromFocusY": 500, "focusY": 505,
+    "note": "আব্বা বালতি নামিয়ে ঘাম মুছে বললেন: হইতেই হইব রে"
   },
   {
     "id": "s45",
@@ -2570,58 +760,12 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_shop_construction_dawn",
     "darkVignette": true,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 165,
-        "bottom": 775,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right",
-        "tears": true,
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 375,
-        "bottom": 745,
-        "scale": 0.94,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5,
-        "talkRanges": [
-          [
-            129.05,
-            131.2
-          ]
-        ]
-      },
-      {
-        "key": "hasan",
-        "x": 515,
-        "bottom": 750,
-        "scale": 0.94,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "tears": true, "lookX": 3.5 },
+      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "sad", "pose": "stand", "bucketAtFeet": true, "facing": "right", "lookX": 3.5, "talkRanges": [[129.05, 131.2]] },
+      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "sad", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "bubbles": [
-      {
-        "text": "ও তো চৌদ্দ দিন পরে চইলা যাইব।",
-        "y": 152,
-        "speakerX": 375,
-        "start": 129.1,
-        "end": 131.2
-      }
-    ],
-    "fromZoom": 1.22,
-    "zoom": 1.2,
-    "fromFocusX": 375,
-    "focusX": 365,
-    "fromFocusY": 515,
-    "focusY": 515,
+    "bubbles": [{ "text": "ও তো চৌদ্দ দিন পরে চইলা যাইব।", "y": 152, "speakerX": 375, "start": 129.1, "end": 131.2 }],
+    "fromZoom": 1.12, "zoom": 1.12, "fromFocusX": 375, "focusX": 365, "fromFocusY": 505, "focusY": 505,
     "note": "ও তো চৌদ্দ দিন পরে চইলা যাইব!"
   },
   {
@@ -2631,44 +775,11 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_shop_construction_dawn",
     "darkVignette": true,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 165,
-        "bottom": 775,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right",
-        "tears": true,
-        "shadowFace": true,
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 375,
-        "bottom": 745,
-        "scale": 0.94,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "hasan",
-        "x": 515,
-        "bottom": 750,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "tears": true, "shadowFace": true, "lookX": 3.5 },
+      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "sad", "pose": "stand", "bucketAtFeet": true, "facing": "right", "lookX": 3.5 },
+      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "fromZoom": 1.2,
-    "zoom": 1.22,
-    "fromFocusX": 365,
-    "focusX": 305,
-    "fromFocusY": 515,
-    "focusY": 525,
+    "fromZoom": 1.12, "zoom": 1.12, "fromFocusX": 365, "focusX": 345, "fromFocusY": 505, "focusY": 510,
     "note": "গেটের পাশে পাথর হয়ে দাঁড়িয়ে কাঁদছে মিজান"
   },
   {
@@ -2678,58 +789,12 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_shop_construction_dawn",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 165,
-        "bottom": 775,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right",
-        "tears": true,
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 375,
-        "bottom": 745,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "hasan",
-        "x": 515,
-        "bottom": 750,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5,
-        "talkRanges": [
-          [
-            135.25,
-            137.6
-          ]
-        ]
-      }
+      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "tears": true, "lookX": 3.5 },
+      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "normal", "pose": "stand", "bucketAtFeet": true, "facing": "right", "lookX": 3.5 },
+      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[135.25, 137.6]] }
     ],
-    "bubbles": [
-      {
-        "text": "চাচা, সাইনবোর্ডওয়ালা কাল আসব।",
-        "y": 152,
-        "speakerX": 515,
-        "start": 135.25,
-        "end": 137.55
-      }
-    ],
-    "fromZoom": 1.22,
-    "zoom": 1.18,
-    "fromFocusX": 305,
-    "focusX": 455,
-    "fromFocusY": 525,
-    "focusY": 510,
+    "bubbles": [{ "text": "চাচা, সাইনবোর্ডওয়ালা কাল আসব।", "y": 152, "speakerX": 515, "start": 135.25, "end": 137.55 }],
+    "fromZoom": 1.12, "zoom": 1.1, "fromFocusX": 345, "focusX": 390, "fromFocusY": 510, "focusY": 505,
     "note": "হাসানের প্রশ্ন: সাইনবোর্ডওয়ালা কাল আসবে"
   },
   {
@@ -2739,58 +804,12 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_shop_construction_dawn",
     "darkVignette": false,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 165,
-        "bottom": 775,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right",
-        "tears": true,
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 375,
-        "bottom": 745,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "hasan",
-        "x": 515,
-        "bottom": 750,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5,
-        "talkRanges": [
-          [
-            137.6,
-            139.15
-          ]
-        ]
-      }
+      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "tears": true, "lookX": 3.5 },
+      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "normal", "pose": "stand", "bucketAtFeet": true, "facing": "right", "lookX": 3.5 },
+      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[137.6, 139.15]] }
     ],
-    "bubbles": [
-      {
-        "text": "দোকানের নাম কী লিখব?",
-        "y": 152,
-        "speakerX": 515,
-        "start": 137.62,
-        "end": 139.35
-      }
-    ],
-    "fromZoom": 1.18,
-    "zoom": 1.2,
-    "fromFocusX": 455,
-    "focusX": 435,
-    "fromFocusY": 510,
-    "focusY": 510,
+    "bubbles": [{ "text": "দোকানের নাম কী লিখব?", "y": 152, "speakerX": 515, "start": 137.62, "end": 139.35 }],
+    "fromZoom": 1.1, "zoom": 1.1, "fromFocusX": 390, "focusX": 385, "fromFocusY": 505, "focusY": 505,
     "note": "দোকানের নাম কী লিখব?"
   },
   {
@@ -2800,43 +819,11 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_shop_construction_dawn",
     "darkVignette": true,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 165,
-        "bottom": 775,
-        "expr": "sad",
-        "pose": "stand",
-        "facing": "right",
-        "tears": true,
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 375,
-        "bottom": 745,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
-      },
-      {
-        "key": "hasan",
-        "x": 515,
-        "bottom": 750,
-        "scale": 0.94,
-        "expr": "normal",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      }
+      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "tears": true, "lookX": 3.5 },
+      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "warm", "pose": "stand", "bucketAtFeet": true, "facing": "right", "lookX": 3.5 },
+      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "fromZoom": 1.2,
-    "zoom": 1.24,
-    "fromFocusX": 435,
-    "focusX": 380,
-    "fromFocusY": 510,
-    "focusY": 515,
+    "fromZoom": 1.1, "zoom": 1.12, "fromFocusX": 385, "focusX": 375, "fromFocusY": 505, "focusY": 510,
     "note": "আব্বা এক মুহূর্ত চুপ থাকলেন"
   },
   {
@@ -2845,29 +832,10 @@ export const SHOTS_FULL: FullShot[] = [
     "end": 144.85,
     "bg": "firti_signboard_closeup",
     "darkVignette": false,
-    "sfx": [
-      {
-        "file": "whoosh.wav",
-        "at": 142.5,
-        "volume": 0.12
-      }
-    ],
+    "sfx": [{ "file": "whoosh.wav", "at": 142.5, "volume": 0.12 }],
     "chars": [],
-    "popups": [
-      {
-        "kind": "year",
-        "text": "“মিজান স্টোর”",
-        "start": 142.9,
-        "end": 144.8,
-        "y": 785
-      }
-    ],
-    "fromZoom": 1.0,
-    "zoom": 1.12,
-    "fromFocusX": 360,
-    "focusX": 360,
-    "fromFocusY": 445,
-    "focusY": 430,
+    "popups": [{ "kind": "year", "text": "“মিজান স্টোর”", "start": 142.9, "end": 144.8, "y": 785 }],
+    "fromZoom": 1.0, "zoom": 1.12, "fromFocusX": 360, "focusX": 360, "fromFocusY": 445, "focusY": 430,
     "note": "ক্লোজ-আপ: “মিজান স্টোর” সাইনবোর্ড!"
   },
   {
@@ -2877,52 +845,12 @@ export const SHOTS_FULL: FullShot[] = [
     "bg": "firti_shop_construction_dawn",
     "darkVignette": true,
     "chars": [
-      {
-        "key": "mizan",
-        "x": 205,
-        "bottom": 775,
-        "expr": "sad",
-        "pose": "wipe_eyes",
-        "facing": "right",
-        "tears": true,
-        "shadowFace": true,
-        "lookX": 3.5
-      },
-      {
-        "key": "abba",
-        "x": 415,
-        "bottom": 745,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left",
-        "lookX": -3.5
-      },
-      {
-        "key": "hasan",
-        "x": 545,
-        "bottom": 750,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left"
-      }
+      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "wipe_eyes", "facing": "right", "tears": true, "shadowFace": true, "lookX": 3.5 },
+      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "warm", "pose": "stand", "bucketAtFeet": true, "facing": "right", "lookX": 3.5 },
+      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.5 }
     ],
-    "popups": [
-      {
-        "kind": "items",
-        "text": "আমার নামে কেন?",
-        "start": 146.4,
-        "end": 148.05,
-        "y": 800
-      }
-    ],
-    "fromZoom": 1.04,
-    "zoom": 1.18,
-    "fromFocusX": 340,
-    "focusX": 310,
-    "fromFocusY": 495,
-    "focusY": 520,
+    "popups": [{ "kind": "items", "text": "আমার নামে কেন?", "start": 146.4, "end": 148.05, "y": 785 }],
+    "fromZoom": 1.04, "zoom": 1.12, "fromFocusX": 350, "focusX": 335, "fromFocusY": 495, "focusY": 510,
     "note": "ক্লাইম্যাক্স সমাপ্তি: আমি জীবনে কোনোদিন দোকান চাই নাই, আমার নামে কেন?"
   }
 ];

@@ -1,299 +1,134 @@
 import React from 'react';
-import { interpolate, staticFile } from 'remotion';
+import { interpolate } from 'remotion';
 
 interface BgProps {
   type: string;
   frame: number;
   sec: number;
   shotProgress: number;
-  donating?: boolean;
+  afternoonTint?: boolean;
 }
 
-const BG_SVGS: Record<string, string> = {"ad_hero_blood_drop": "\n  <defs>\n    <linearGradient id=\"bg_ahb_bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#fdf8f2\"/>\n      <stop offset=\"55%\" stop-color=\"#f5e6d8\"/>\n      <stop offset=\"100%\" stop-color=\"#ead2be\"/>\n    </linearGradient>\n    <radialGradient id=\"bg_ahb_glow\" cx=\"50%\" cy=\"44%\" r=\"48%\">\n      <stop offset=\"0%\" stop-color=\"#d93238\" stop-opacity=\"0.22\"/>\n      <stop offset=\"100%\" stop-color=\"#d93238\" stop-opacity=\"0\"/>\n    </radialGradient>\n  </defs>\n  <rect width=\"720\" height=\"900\" fill=\"url(#bg_ahb_bg)\"/>\n  <rect width=\"720\" height=\"900\" fill=\"url(#bg_ahb_glow)\"/>\n  <!-- Subtle Concentric Ripple Rings (Pulse of Life) -->\n  <circle cx=\"360\" cy=\"400\" r=\"245\" fill=\"none\" stroke=\"#c93438\" stroke-width=\"2\" opacity=\"0.16\"/>\n  <circle cx=\"360\" cy=\"400\" r=\"192\" fill=\"none\" stroke=\"#c93438\" stroke-width=\"2.5\" opacity=\"0.24\"/>\n  <circle cx=\"360\" cy=\"400\" r=\"142\" fill=\"none\" stroke=\"#c93438\" stroke-width=\"3\" opacity=\"0.32\"/>\n  <!-- Clean ECG Heartbeat Line Across Stage -->\n  <path d=\"M 0 420 L 165 420 L 200 420 L 222 360 L 246 472 L 268 395 L 288 420 L 432 420 L 456 355 L 480 475 L 502 395 L 522 420 L 720 420\" fill=\"none\" stroke=\"#b8252a\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.45\"/>\n  <!-- Stylized Glossy Crimson Blood Drop with Inner White Heart -->\n  <g transform=\"translate(360, 395)\">\n    <ellipse cx=\"0\" cy=\"148\" rx=\"68\" ry=\"14\" fill=\"#4a1c1c\" opacity=\"0.18\"/>\n    <path d=\"M 0 -132 C 0 -132, 92 -12, 92 48 C 92 102, 52 134, 0 134 C -52 134, -92 102, -92 48 C -92 -12, 0 -132, 0 -132 Z\" fill=\"#c9242b\" stroke=\"#591216\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n    <!-- Highlight crescent -->\n    <path d=\"M -52 18 C -58 56, -42 90, -14 104\" fill=\"none\" stroke=\"#ff999e\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.65\"/>\n    <!-- Crisp White Heart Emblem inside drop -->\n    <path d=\"M 0 74 C -42 44, -48 12, -24 2 C -10 -4, 0 10, 0 16 C 0 10, 10 -4, 24 2 C 48 12, 42 44, 0 74 Z\" fill=\"#fffaf5\"/>\n  </g>\n  <!-- Bottom Crimson Accent Bar -->\n  <rect x=\"0\" y=\"846\" width=\"720\" height=\"54\" fill=\"#9e1f24\"/>\n  <rect x=\"0\" y=\"838\" width=\"720\" height=\"8\" fill=\"#e6a838\"/>\n", "ad_hospital_corridor_poster": "\n  <defs>\n    <linearGradient id=\"bg_ahc_wall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#e3eceb\"/>\n      <stop offset=\"100%\" stop-color=\"#c4d6d4\"/>\n    </linearGradient>\n    <linearGradient id=\"bg_ahc_floor\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#9fb3b0\"/>\n      <stop offset=\"100%\" stop-color=\"#7c918e\"/>\n    </linearGradient>\n  </defs>\n  <!-- Modern Hospital Corridor Walls & Ceiling -->\n  <rect width=\"720\" height=\"635\" fill=\"url(#bg_ahc_wall)\"/>\n  <rect x=\"0\" y=\"0\" width=\"720\" height=\"46\" fill=\"#325959\" stroke=\"#1e3838\" stroke-width=\"3\"/>\n  <!-- Overhead Ceiling Tube Lights -->\n  <rect x=\"130\" y=\"16\" width=\"170\" height=\"14\" rx=\"6\" fill=\"#ffffff\" stroke=\"#8aa8a6\" stroke-width=\"2\"/>\n  <rect x=\"420\" y=\"16\" width=\"170\" height=\"14\" rx=\"6\" fill=\"#ffffff\" stroke=\"#8aa8a6\" stroke-width=\"2\"/>\n  <!-- Lower Teal Hospital Wall Dado & Handrail -->\n  <rect y=\"445\" width=\"720\" height=\"190\" fill=\"#7aa19e\" opacity=\"0.65\"/>\n  <rect x=\"0\" y=\"435\" width=\"720\" height=\"14\" fill=\"#476e6b\" stroke=\"#253d3b\" stroke-width=\"2.5\"/>\n\n  <!-- Left Double Hospital Emergency / ICU Door -->\n  <g transform=\"translate(36, 170)\">\n    <rect x=\"0\" y=\"0\" width=\"208\" height=\"465\" fill=\"#466e6d\" stroke=\"#223837\" stroke-width=\"4\"/>\n    <rect x=\"14\" y=\"14\" width=\"88\" height=\"451\" fill=\"#d9e8e6\" stroke=\"#223837\" stroke-width=\"3\"/>\n    <rect x=\"106\" y=\"14\" width=\"88\" height=\"451\" fill=\"#d9e8e6\" stroke=\"#223837\" stroke-width=\"3\"/>\n    <!-- Door glass porthole windows -->\n    <rect x=\"28\" y=\"46\" width=\"60\" height=\"148\" rx=\"6\" fill=\"#7ca3a8\" stroke=\"#223837\" stroke-width=\"2.8\"/>\n    <rect x=\"120\" y=\"46\" width=\"60\" height=\"148\" rx=\"6\" fill=\"#7ca3a8\" stroke=\"#223837\" stroke-width=\"2.8\"/>\n    <!-- Red Emergency Cross Sign above door -->\n    <rect x=\"48\" y=\"-58\" width=\"112\" height=\"42\" rx=\"8\" fill=\"#b8252a\" stroke=\"#591216\" stroke-width=\"3\"/>\n    <rect x=\"97\" y=\"-50\" width=\"14\" height=\"26\" rx=\"2\" fill=\"#ffffff\"/>\n    <rect x=\"91\" y=\"-44\" width=\"26\" height=\"14\" rx=\"2\" fill=\"#ffffff\"/>\n  </g>\n\n  <!-- HERO WALL POSTER ON RIGHT: 'ইনসাফ ফাউন্ডেশন — জরুরি রক্তদান' -->\n  <g transform=\"translate(460, 148)\">\n    <rect x=\"8\" y=\"10\" width=\"204\" height=\"262\" rx=\"6\" fill=\"#1e3333\" opacity=\"0.22\"/>\n    <rect x=\"0\" y=\"0\" width=\"204\" height=\"262\" rx=\"6\" fill=\"#fffaf2\" stroke=\"#362822\" stroke-width=\"4\"/>\n    <!-- Crimson Top Banner -->\n    <rect x=\"0\" y=\"0\" width=\"204\" height=\"62\" rx=\"5\" fill=\"#b8252a\" stroke=\"#362822\" stroke-width=\"3.5\"/>\n    <!-- Blood drop icon in poster -->\n    <path d=\"M 102 82 C 102 82, 128 118, 128 136 C 128 152, 116 162, 102 162 C 88 162, 76 152, 76 136 C 76 118, 102 82, 102 82 Z\" fill=\"#c9242b\" stroke=\"#591216\" stroke-width=\"2.8\"/>\n    <!-- Phone Number Strip at Bottom of Poster -->\n    <rect x=\"18\" y=\"182\" width=\"168\" height=\"30\" rx=\"5\" fill=\"#2d6a6b\"/>\n    <rect x=\"28\" y=\"224\" width=\"148\" height=\"20\" rx=\"4\" fill=\"#e6a838\"/>\n  </g>\n\n  <!-- Waiting Bench along corridor -->\n  <rect x=\"274\" y=\"544\" width=\"164\" height=\"18\" rx=\"4\" fill=\"#526b6e\" stroke=\"#223336\" stroke-width=\"2.8\"/>\n  <rect x=\"290\" y=\"562\" width=\"12\" height=\"72\" fill=\"#3a4c4f\"/>\n  <rect x=\"410\" y=\"562\" width=\"12\" height=\"72\" fill=\"#3a4c4f\"/>\n\n  <!-- Clean Tiled Hospital Floor -->\n  <rect y=\"635\" width=\"720\" height=\"265\" fill=\"url(#bg_ahc_floor)\"/>\n  <line x1=\"0\" y1=\"635\" x2=\"720\" y2=\"635\" stroke=\"#384d4a\" stroke-width=\"3.5\"/>\n  <g stroke=\"#6c827f\" stroke-width=\"2\" opacity=\"0.6\">\n    <line x1=\"0\" y1=\"720\" x2=\"720\" y2=\"720\"/><line x1=\"0\" y1=\"810\" x2=\"720\" y2=\"810\"/>\n    <line x1=\"180\" y1=\"635\" x2=\"120\" y2=\"900\"/><line x1=\"360\" y1=\"635\" x2=\"360\" y2=\"900\"/>\n    <line x1=\"540\" y1=\"635\" x2=\"600\" y2=\"900\"/>\n  </g>\n", "ad_hospital_ward_mother": "\n  <defs>\n    <linearGradient id=\"bg_ahw_wall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#e8eff0\"/>\n      <stop offset=\"100%\" stop-color=\"#c9d9db\"/>\n    </linearGradient>\n  </defs>\n  <rect width=\"720\" height=\"645\" fill=\"url(#bg_ahw_wall)\"/>\n  <rect y=\"468\" width=\"720\" height=\"177\" fill=\"#92b0b3\" opacity=\"0.58\"/>\n  <line x1=\"0\" y1=\"468\" x2=\"720\" y2=\"468\" stroke=\"#5a7678\" stroke-width=\"3\"/>\n\n  <!-- Soft Blue Privacy Curtain on Left -->\n  <path d=\"M 0 0 L 116 0 L 104 590 L 0 590 Z\" fill=\"#6d9ca6\" stroke=\"#2c484f\" stroke-width=\"3\"/>\n  <line x1=\"38\" y1=\"0\" x2=\"32\" y2=\"590\" stroke=\"#507d87\" stroke-width=\"2.5\"/>\n  <line x1=\"78\" y1=\"0\" x2=\"72\" y2=\"590\" stroke=\"#507d87\" stroke-width=\"2.5\"/>\n\n  <!-- Hospital Window with Soft Evening Sky -->\n  <rect x=\"462\" y=\"102\" width=\"212\" height=\"218\" rx=\"6\" fill=\"#94b4c4\" stroke=\"#324b52\" stroke-width=\"5\"/>\n  <line x1=\"568\" y1=\"102\" x2=\"568\" y2=\"320\" stroke=\"#324b52\" stroke-width=\"4\"/>\n  <line x1=\"462\" y1=\"210\" x2=\"674\" y2=\"210\" stroke=\"#324b52\" stroke-width=\"4\"/>\n\n  <!-- Glowing ECG Patient Monitor on Wall Mount -->\n  <g transform=\"translate(226, 152)\">\n    <rect x=\"0\" y=\"0\" width=\"166\" height=\"114\" rx=\"10\" fill=\"#29363b\" stroke=\"#161f22\" stroke-width=\"4\"/>\n    <rect x=\"12\" y=\"12\" width=\"142\" height=\"78\" rx=\"5\" fill=\"#132422\"/>\n    <path d=\"M 18 54 L 48 54 L 60 28 L 72 76 L 84 44 L 94 54 L 146 54\" fill=\"none\" stroke=\"#45e08a\" stroke-width=\"3.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    <circle cx=\"136\" cy=\"100\" r=\"4.5\" fill=\"#e6534b\"/>\n    <circle cx=\"120\" cy=\"100\" r=\"4.5\" fill=\"#45e08a\"/>\n  </g>\n\n  <!-- Steel IV Saline Stand (Clean & Dignified) -->\n  <line x1=\"432\" y1=\"196\" x2=\"432\" y2=\"645\" stroke=\"#5c6c70\" stroke-width=\"6\"/>\n  <line x1=\"406\" y1=\"196\" x2=\"458\" y2=\"196\" stroke=\"#5c6c70\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  <rect x=\"400\" y=\"210\" width=\"28\" height=\"58\" rx=\"8\" fill=\"#e6f5fa\" stroke=\"#3d5c66\" stroke-width=\"2.6\"/>\n  <rect x=\"404\" y=\"232\" width=\"20\" height=\"32\" rx=\"4\" fill=\"#9cd6eb\"/>\n\n  <!-- Hospital Steel Bed with Sick Mother Resting Peacefully -->\n  <g transform=\"translate(128, 435)\">\n    <ellipse cx=\"220\" cy=\"212\" rx=\"220\" ry=\"16\" fill=\"#2c3a3d\" opacity=\"0.25\"/>\n    <!-- Steel Headboard & Footboard -->\n    <rect x=\"0\" y=\"18\" width=\"20\" height=\"190\" rx=\"4\" fill=\"#70858a\" stroke=\"#2c383b\" stroke-width=\"3.2\"/>\n    <rect x=\"424\" y=\"54\" width=\"20\" height=\"154\" rx=\"4\" fill=\"#70858a\" stroke=\"#2c383b\" stroke-width=\"3.2\"/>\n    <!-- Mattress -->\n    <rect x=\"18\" y=\"114\" width=\"408\" height=\"44\" rx=\"6\" fill=\"#f5f8fa\" stroke=\"#3d5054\" stroke-width=\"3.2\"/>\n    <!-- Soft Teal Hospital Blanket Draped Over Patient -->\n    <path d=\"M 122 108 C 192 92, 310 96, 412 114 L 418 148 L 116 148 Z\" fill=\"#5b8e94\" stroke=\"#2b484d\" stroke-width=\"3\"/>\n    <!-- White Pillow + Peaceful Elderly Mother's Head Resting -->\n    <rect x=\"26\" y=\"76\" width=\"98\" height=\"42\" rx=\"16\" fill=\"#ffffff\" stroke=\"#5e7378\" stroke-width=\"2.8\"/>\n    <circle cx=\"78\" cy=\"86\" r=\"28\" fill=\"#e8c3a0\" stroke=\"#3d291e\" stroke-width=\"3\"/>\n    <!-- Mother's grey-streaked hair bun & gentle closed eyes -->\n    <path d=\"M 52 84 C 50 62, 74 54, 96 62 C 80 68, 66 72, 54 88 Z\" fill=\"#3a3330\" stroke=\"#261f1c\" stroke-width=\"2.2\"/>\n    <path d=\"M 70 86 Q 76 90 82 86\" fill=\"none\" stroke=\"#3d291e\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n    <path d=\"M 88 86 Q 94 90 100 86\" fill=\"none\" stroke=\"#3d291e\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n    <!-- Bed side safety rail -->\n    <rect x=\"114\" y=\"128\" width=\"222\" height=\"10\" rx=\"4\" fill=\"#9fb2b8\" stroke=\"#3d5054\" stroke-width=\"2.4\"/>\n  </g>\n\n  <!-- Hospital Floor -->\n  <rect y=\"645\" width=\"720\" height=\"255\" fill=\"#9cb0b3\"/>\n  <line x1=\"0\" y1=\"645\" x2=\"720\" y2=\"645\" stroke=\"#465c5e\" stroke-width=\"3.5\"/>\n", "ad_volunteers_hero_stage": "\n  <defs>\n    <linearGradient id=\"bg_avh_sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#f7efe6\"/>\n      <stop offset=\"65%\" stop-color=\"#eedbc8\"/>\n      <stop offset=\"100%\" stop-color=\"#e3c6ac\"/>\n    </linearGradient>\n    <radialGradient id=\"bg_avh_sun\" cx=\"50%\" cy=\"22%\" r=\"55%\">\n      <stop offset=\"0%\" stop-color=\"#fff8db\" stop-opacity=\"0.72\"/>\n      <stop offset=\"100%\" stop-color=\"#fff8db\" stop-opacity=\"0\"/>\n    </radialGradient>\n  </defs>\n  <!-- PANORAMIC 1120x900 INSPIRATIONAL HERO STAGE FOR THE 7 INSAF FOUNDATION VOLUNTEERS -->\n  <rect width=\"1120\" height=\"635\" fill=\"url(#bg_avh_sky)\"/>\n  <rect width=\"1120\" height=\"635\" fill=\"url(#bg_avh_sun)\"/>\n  <!-- Subtle Inspirational Sunburst Rays -->\n  <g fill=\"#ffffff\" opacity=\"0.22\">\n    <polygon points=\"560,180 120,0 280,0\"/>\n    <polygon points=\"560,180 440,0 680,0\"/>\n    <polygon points=\"560,180 840,0 1000,0\"/>\n  </g>\n  <!-- Soft Modern Bangladesh City / Hospital Skyline Silhouette in Distance -->\n  <g fill=\"#c9b4a0\" opacity=\"0.58\">\n    <rect x=\"40\" y=\"420\" width=\"95\" height=\"215\"/><rect x=\"150\" y=\"370\" width=\"115\" height=\"265\"/>\n    <rect x=\"285\" y=\"435\" width=\"90\" height=\"200\"/><rect x=\"415\" y=\"340\" width=\"290\" height=\"295\"/>\n    <rect x=\"740\" y=\"410\" width=\"105\" height=\"225\"/><rect x=\"865\" y=\"375\" width=\"115\" height=\"260\"/>\n    <rect x=\"1000\" y=\"430\" width=\"85\" height=\"205\"/>\n  </g>\n  <!-- Crimson Humanitarian Banner Ribbon across top background -->\n  <rect x=\"330\" y=\"64\" width=\"460\" height=\"68\" rx=\"34\" fill=\"#b8252a\" stroke=\"#591216\" stroke-width=\"3.5\"/>\n  <!-- Clean Foreground Stage Ground -->\n  <rect y=\"635\" width=\"1120\" height=\"265\" fill=\"#d4beaa\"/>\n  <rect y=\"635\" width=\"1120\" height=\"10\" fill=\"#b8252a\" opacity=\"0.78\"/>\n", "ad_blood_donation_clean": "\n  <defs>\n    <linearGradient id=\"bg_abd_wall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#faf5ee\"/>\n      <stop offset=\"100%\" stop-color=\"#e3d6c8\"/>\n    </linearGradient>\n  </defs>\n  <!-- Warm, Clean, Non-Graphic Blood Donation Center (100% Facebook Ad-Safe!) -->\n  <rect width=\"720\" height=\"640\" fill=\"url(#bg_abd_wall)\"/>\n  <rect y=\"480\" width=\"720\" height=\"160\" fill=\"#d9c6b4\" opacity=\"0.55\"/>\n  <line x1=\"0\" y1=\"480\" x2=\"720\" y2=\"480\" stroke=\"#9e8772\" stroke-width=\"3\"/>\n\n  <!-- Wall Emblem: Blood Donation Awareness Board -->\n  <rect x=\"195\" y=\"88\" width=\"330\" height=\"146\" rx=\"14\" fill=\"#ffffff\" stroke=\"#b8252a\" stroke-width=\"4.5\"/>\n  <circle cx=\"266\" cy=\"161\" r=\"42\" fill=\"#fce8e8\" stroke=\"#b8252a\" stroke-width=\"3\"/>\n  <path d=\"M 266 132 C 266 132, 288 158, 288 172 C 288 184, 278 192, 266 192 C 254 192, 244 184, 244 172 C 244 158, 266 132, 266 132 Z\" fill=\"#c9242b\"/>\n  <!-- Stylized info lines -->\n  <rect x=\"330\" y=\"132\" width=\"166\" height=\"18\" rx=\"6\" fill=\"#b8252a\"/>\n  <rect x=\"330\" y=\"162\" width=\"134\" height=\"12\" rx=\"5\" fill=\"#7d6b5d\"/>\n  <rect x=\"330\" y=\"184\" width=\"110\" height=\"12\" rx=\"5\" fill=\"#a89585\"/>\n\n  <!-- Clean Stylized Blood Bag Stand (Symbolic, Zero Graphic Needles) -->\n  <g transform=\"translate(565, 290)\">\n    <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"355\" stroke=\"#59666b\" stroke-width=\"7\"/>\n    <line x1=\"-30\" y1=\"0\" x2=\"30\" y2=\"0\" stroke=\"#59666b\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <!-- Clean Blood Bag with White Heart Icon -->\n    <rect x=\"-32\" y=\"18\" width=\"64\" height=\"92\" rx=\"12\" fill=\"#fff5f5\" stroke=\"#3d2424\" stroke-width=\"3.5\"/>\n    <rect x=\"-26\" y=\"42\" width=\"52\" height=\"62\" rx=\"8\" fill=\"#c9242b\"/>\n    <path d=\"M 0 86 C -14 75, -16 64, -8 60 C -3 58, 0 63, 0 66 C 0 63, 3 58, 8 60 C 16 64, 14 75, 0 86 Z\" fill=\"#ffffff\"/>\n  </g>\n\n  <!-- Modern Reclining Donor Chair / Couch -->\n  <g transform=\"translate(108, 456)\">\n    <ellipse cx=\"215\" cy=\"192\" rx=\"205\" ry=\"16\" fill=\"#3a2a20\" opacity=\"0.24\"/>\n    <path d=\"M 22 24 L 118 24 L 154 114 L 404 114 L 404 156 L 114 156 L 22 72 Z\" fill=\"#2d6a6b\" stroke=\"#1b4040\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n    <rect x=\"135\" y=\"156\" width=\"18\" height=\"36\" fill=\"#465459\"/>\n    <rect x=\"355\" y=\"156\" width=\"18\" height=\"36\" fill=\"#465459\"/>\n  </g>\n\n  <!-- Floor -->\n  <rect y=\"640\" width=\"720\" height=\"260\" fill=\"#c7b6a5\"/>\n  <line x1=\"0\" y1=\"640\" x2=\"720\" y2=\"640\" stroke=\"#786858\" stroke-width=\"3.5\"/>\n", "ad_blooming_flower_hope": "\n  <defs>\n    <linearGradient id=\"bg_abf_sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#f7e5c6\"/>\n      <stop offset=\"55%\" stop-color=\"#faeacc\"/>\n      <stop offset=\"100%\" stop-color=\"#e3c99f\"/>\n    </linearGradient>\n    <radialGradient id=\"bg_abf_sun\" cx=\"50%\" cy=\"36%\" r=\"54%\">\n      <stop offset=\"0%\" stop-color=\"#fff8d6\" stop-opacity=\"0.90\"/>\n      <stop offset=\"100%\" stop-color=\"#fff8d6\" stop-opacity=\"0\"/>\n    </radialGradient>\n  </defs>\n  <!-- Golden Sunrise Sky & Earth Hill (Growing Plant & Rose Rendered Live in React!) -->\n  <rect width=\"720\" height=\"900\" fill=\"url(#bg_abf_sky)\"/>\n  <rect width=\"720\" height=\"900\" fill=\"url(#bg_abf_sun)\"/>\n  <circle cx=\"360\" cy=\"310\" r=\"148\" fill=\"#fff5cc\" opacity=\"0.55\"/>\n  <circle cx=\"360\" cy=\"310\" r=\"98\" fill=\"#fff9e0\" opacity=\"0.78\"/>\n  <!-- Soft Earth Hill at Bottom -->\n  <path d=\"M 0 715 Q 360 650 720 715 L 720 900 L 0 900 Z\" fill=\"#6b8a4e\" stroke=\"#3c5229\" stroke-width=\"4\"/>\n  <path d=\"M 0 770 Q 360 720 720 770 L 720 900 L 0 900 Z\" fill=\"#58753e\"/>\n  <!-- Rich Soil Mound where the plant grows from -->\n  <ellipse cx=\"360\" cy=\"706\" rx=\"76\" ry=\"16\" fill=\"#5c4028\" stroke=\"#362415\" stroke-width=\"3\"/>\n", "ad_busy_crowd_street": "\n  <defs>\n    <linearGradient id=\"bg_abcs_sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#e8dcc8\"/>\n      <stop offset=\"65%\" stop-color=\"#f2e4cc\"/>\n      <stop offset=\"100%\" stop-color=\"#dfcdb4\"/>\n    </linearGradient>\n    <linearGradient id=\"bg_abcs_road\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#8c847c\"/>\n      <stop offset=\"100%\" stop-color=\"#69625b\"/>\n    </linearGradient>\n  </defs>\n  <!-- Warm Overcast City / Hospital-Front Street Sky -->\n  <rect width=\"720\" height=\"585\" fill=\"url(#bg_abcs_sky)\"/>\n  <!-- Distant Hospital & City Buildings -->\n  <rect x=\"24\" y=\"210\" width=\"185\" height=\"375\" fill=\"#d9cfc2\" stroke=\"#5c5146\" stroke-width=\"3\"/>\n  <rect x=\"220\" y=\"160\" width=\"275\" height=\"425\" fill=\"#e6e0d5\" stroke=\"#5c5146\" stroke-width=\"3.2\"/>\n  <!-- Red Cross Sign on Hospital Building -->\n  <rect x=\"315\" y=\"182\" width=\"84\" height=\"34\" rx=\"6\" fill=\"#b8252a\"/>\n  <rect x=\"352\" y=\"188\" width=\"10\" height=\"22\" rx=\"1.5\" fill=\"#ffffff\"/>\n  <rect x=\"346\" y=\"194\" width=\"22\" height=\"10\" rx=\"1.5\" fill=\"#ffffff\"/>\n  <rect x=\"508\" y=\"230\" width=\"190\" height=\"355\" fill=\"#cfc3b4\" stroke=\"#5c5146\" stroke-width=\"3\"/>\n  <!-- Building Windows -->\n  <g fill=\"#95a8ad\" stroke=\"#5c5146\" stroke-width=\"2\">\n    <rect x=\"50\" y=\"248\" width=\"42\" height=\"54\"/><rect x=\"122\" y=\"248\" width=\"42\" height=\"54\"/>\n    <rect x=\"255\" y=\"245\" width=\"48\" height=\"60\"/><rect x=\"332\" y=\"245\" width=\"48\" height=\"60\"/><rect x=\"408\" y=\"245\" width=\"48\" height=\"60\"/>\n    <rect x=\"536\" y=\"268\" width=\"46\" height=\"54\"/><rect x=\"612\" y=\"268\" width=\"46\" height=\"54\"/>\n  </g>\n  <!-- Distant Silhouetted Crowd (\"হাজারো মানুষ\") along the sidewalk -->\n  <g fill=\"#9e9285\" opacity=\"0.52\">\n    <circle cx=\"72\" cy=\"482\" r=\"14\"/><rect x=\"58\" y=\"498\" width=\"28\" height=\"72\" rx=\"8\"/>\n    <circle cx=\"132\" cy=\"478\" r=\"15\"/><rect x=\"116\" y=\"495\" width=\"32\" height=\"76\" rx=\"8\"/>\n    <circle cx=\"204\" cy=\"485\" r=\"13\"/><rect x=\"191\" y=\"500\" width=\"26\" height=\"68\" rx=\"8\"/>\n    <circle cx=\"272\" cy=\"480\" r=\"14\"/><rect x=\"258\" y=\"496\" width=\"28\" height=\"72\" rx=\"8\"/>\n    <circle cx=\"445\" cy=\"482\" r=\"14\"/><rect x=\"431\" y=\"498\" width=\"28\" height=\"72\" rx=\"8\"/>\n    <circle cx=\"518\" cy=\"476\" r=\"15\"/><rect x=\"502\" y=\"494\" width=\"32\" height=\"76\" rx=\"8\"/>\n    <circle cx=\"588\" cy=\"484\" r=\"14\"/><rect x=\"574\" y=\"500\" width=\"28\" height=\"70\" rx=\"8\"/>\n    <circle cx=\"655\" cy=\"480\" r=\"14\"/><rect x=\"641\" y=\"496\" width=\"28\" height=\"74\" rx=\"8\"/>\n  </g>\n  <!-- Footpath & Street Curb -->\n  <rect y=\"585\" width=\"720\" height=\"56\" fill=\"#bfb5a8\" stroke=\"#4d453d\" stroke-width=\"3\"/>\n  <rect y=\"641\" width=\"720\" height=\"259\" fill=\"url(#bg_abcs_road)\"/>\n  <line x1=\"0\" y1=\"641\" x2=\"720\" y2=\"641\" stroke=\"#3d3731\" stroke-width=\"3.5\"/>\n  <line x1=\"40\" y1=\"775\" x2=\"170\" y2=\"775\" stroke=\"#e6dcc8\" stroke-width=\"5\" stroke-dasharray=\"45 35\" opacity=\"0.55\"/>\n  <line x1=\"250\" y1=\"775\" x2=\"680\" y2=\"775\" stroke=\"#e6dcc8\" stroke-width=\"5\" stroke-dasharray=\"45 35\" opacity=\"0.55\"/>\n", "ad_day_night_rush": "\n  <defs>\n    <linearGradient id=\"bg_dn_day\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#f7dfb8\"/>\n      <stop offset=\"100%\" stop-color=\"#f2c98a\"/>\n    </linearGradient>\n    <linearGradient id=\"bg_dn_night\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#1c2a42\"/>\n      <stop offset=\"100%\" stop-color=\"#304463\"/>\n    </linearGradient>\n    <linearGradient id=\"bg_dn_road\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#6e6862\"/>\n      <stop offset=\"100%\" stop-color=\"#4d4843\"/>\n    </linearGradient>\n  </defs>\n  <!-- SPLIT DAY (LEFT) & NIGHT (RIGHT) SKY: 'রাত-দিন উপেক্ষা করে' -->\n  <rect x=\"0\" y=\"0\" width=\"360\" height=\"610\" fill=\"url(#bg_dn_day)\"/>\n  <rect x=\"360\" y=\"0\" width=\"360\" height=\"610\" fill=\"url(#bg_dn_night)\"/>\n  <!-- Golden Divider Seam -->\n  <line x1=\"360\" y1=\"0\" x2=\"360\" y2=\"610\" stroke=\"#e6a838\" stroke-width=\"5\" opacity=\"0.75\"/>\n\n  <!-- DAY SIDE (LEFT): Bright Sun, Soft Clouds & Daytime Hospital -->\n  <circle cx=\"155\" cy=\"148\" r=\"56\" fill=\"#fff6cc\" opacity=\"0.65\"/>\n  <circle cx=\"155\" cy=\"148\" r=\"38\" fill=\"#ffe17d\" stroke=\"#d99a26\" stroke-width=\"3\"/>\n  <g fill=\"#fffaf0\" opacity=\"0.85\">\n    <ellipse cx=\"255\" cy=\"195\" rx=\"44\" ry=\"18\"/><ellipse cx=\"282\" cy=\"190\" rx=\"28\" ry=\"15\"/>\n    <ellipse cx=\"82\" cy=\"235\" rx=\"38\" ry=\"14\"/>\n  </g>\n  <rect x=\"28\" y=\"340\" width=\"132\" height=\"270\" fill=\"#e6dac8\" stroke=\"#594a3c\" stroke-width=\"3\"/>\n  <rect x=\"174\" y=\"295\" width=\"166\" height=\"315\" fill=\"#f0e7d8\" stroke=\"#594a3c\" stroke-width=\"3.2\"/>\n  <rect x=\"228\" y=\"316\" width=\"58\" height=\"28\" rx=\"5\" fill=\"#b8252a\"/>\n  <rect x=\"254\" y=\"321\" width=\"6\" height=\"18\" fill=\"#ffffff\"/>\n  <rect x=\"248\" y=\"327\" width=\"18\" height=\"6\" fill=\"#ffffff\"/>\n  <g fill=\"#8eaab0\" stroke=\"#594a3c\" stroke-width=\"2\">\n    <rect x=\"52\" y=\"376\" width=\"32\" height=\"42\"/><rect x=\"104\" y=\"376\" width=\"32\" height=\"42\"/>\n    <rect x=\"200\" y=\"365\" width=\"38\" height=\"46\"/><rect x=\"274\" y=\"365\" width=\"38\" height=\"46\"/>\n  </g>\n\n  <!-- NIGHT SIDE (RIGHT): Crescent Moon, Stars, Warm Lit Windows & Streetlamp -->\n  <circle cx=\"565\" cy=\"142\" r=\"34\" fill=\"#fff3c4\"/>\n  <circle cx=\"580\" cy=\"134\" r=\"30\" fill=\"#21314d\"/>\n  <g fill=\"#fff8d6\" opacity=\"0.9\">\n    <circle cx=\"425\" cy=\"95\" r=\"3.5\"/><circle cx=\"480\" cy=\"155\" r=\"2.8\"/>\n    <circle cx=\"635\" cy=\"108\" r=\"3.5\"/><circle cx=\"670\" cy=\"175\" r=\"2.5\"/>\n    <circle cx=\"450\" cy=\"215\" r=\"3\"/><circle cx=\"620\" cy=\"220\" r=\"3\"/>\n  </g>\n  <rect x=\"382\" y=\"310\" width=\"168\" height=\"300\" fill=\"#27364f\" stroke=\"#141d2b\" stroke-width=\"3.2\"/>\n  <rect x=\"564\" y=\"350\" width=\"132\" height=\"260\" fill=\"#1f2d42\" stroke=\"#141d2b\" stroke-width=\"3\"/>\n  <rect x=\"436\" y=\"330\" width=\"60\" height=\"28\" rx=\"5\" fill=\"#d92b30\"/>\n  <rect x=\"463\" y=\"335\" width=\"6\" height=\"18\" fill=\"#ffffff\"/>\n  <rect x=\"457\" y=\"341\" width=\"18\" height=\"6\" fill=\"#ffffff\"/>\n  <g fill=\"#f5d27a\" opacity=\"0.88\">\n    <rect x=\"406\" y=\"382\" width=\"36\" height=\"42\" rx=\"2\"/><rect x=\"488\" y=\"382\" width=\"36\" height=\"42\" rx=\"2\"/>\n    <rect x=\"588\" y=\"392\" width=\"30\" height=\"38\" rx=\"2\"/><rect x=\"642\" y=\"392\" width=\"30\" height=\"38\" rx=\"2\"/>\n  </g>\n  <line x1=\"658\" y1=\"365\" x2=\"658\" y2=\"610\" stroke=\"#141d2b\" stroke-width=\"6\"/>\n  <path d=\"M 658 368 Q 630 355 618 370\" fill=\"none\" stroke=\"#141d2b\" stroke-width=\"5\"/>\n  <circle cx=\"618\" cy=\"376\" r=\"10\" fill=\"#fff2b2\"/>\n  <polygon points=\"618,384 565,610 670,610\" fill=\"#ffe999\" opacity=\"0.16\"/>\n\n  <!-- Continuous Unified Foreground Road -->\n  <rect y=\"610\" width=\"720\" height=\"290\" fill=\"url(#bg_dn_road)\"/>\n  <line x1=\"0\" y1=\"610\" x2=\"720\" y2=\"610\" stroke=\"#2e2a26\" stroke-width=\"4\"/>\n  <line x1=\"30\" y1=\"760\" x2=\"180\" y2=\"760\" stroke=\"#f5e6c4\" stroke-width=\"5\" opacity=\"0.62\"/>\n  <line x1=\"260\" y1=\"760\" x2=\"460\" y2=\"760\" stroke=\"#f5e6c4\" stroke-width=\"5\" opacity=\"0.62\"/>\n  <line x1=\"540\" y1=\"760\" x2=\"690\" y2=\"760\" stroke=\"#f5e6c4\" stroke-width=\"5\" opacity=\"0.62\"/>\n", "ad_happy_family_ward": "\n  <defs>\n    <linearGradient id=\"bg_hfw_wall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#fdf6ea\"/>\n      <stop offset=\"100%\" stop-color=\"#ebd9c3\"/>\n    </linearGradient>\n    <radialGradient id=\"bg_hfw_sun\" cx=\"78%\" cy=\"22%\" r=\"48%\">\n      <stop offset=\"0%\" stop-color=\"#fff8d1\" stop-opacity=\"0.72\"/>\n      <stop offset=\"100%\" stop-color=\"#fff8d1\" stop-opacity=\"0\"/>\n    </radialGradient>\n  </defs>\n  <!-- Warm Sunlit Recovery Ward: 'তারা হাসি ফোটান অসহায় পরিবারগুলোর মুখে' -->\n  <rect width=\"720\" height=\"645\" fill=\"url(#bg_hfw_wall)\"/>\n  <rect width=\"720\" height=\"645\" fill=\"url(#bg_hfw_sun)\"/>\n  <rect y=\"468\" width=\"720\" height=\"177\" fill=\"#d9c0a3\" opacity=\"0.52\"/>\n  <line x1=\"0\" y1=\"468\" x2=\"720\" y2=\"468\" stroke=\"#9e8266\" stroke-width=\"3\"/>\n\n  <!-- Bright Morning Hospital Window -->\n  <rect x=\"466\" y=\"96\" width=\"212\" height=\"218\" rx=\"8\" fill=\"#cde8f5\" stroke=\"#5c4632\" stroke-width=\"5\"/>\n  <circle cx=\"624\" cy=\"148\" r=\"28\" fill=\"#ffe899\" opacity=\"0.9\"/>\n  <line x1=\"572\" y1=\"96\" x2=\"572\" y2=\"314\" stroke=\"#5c4632\" stroke-width=\"4\"/>\n  <line x1=\"466\" y1=\"205\" x2=\"678\" y2=\"205\" stroke=\"#5c4632\" stroke-width=\"4\"/>\n\n  <!-- Fresh Vase of Red Flowers on Bedside Table -->\n  <rect x=\"38\" y=\"510\" width=\"78\" height=\"135\" rx=\"6\" fill=\"#c79e72\" stroke=\"#4a3420\" stroke-width=\"3.2\"/>\n  <path d=\"M 65 510 L 58 465 L 96 465 L 89 510 Z\" fill=\"#e6f2f2\" stroke=\"#3d5959\" stroke-width=\"2.8\"/>\n  <line x1=\"77\" y1=\"465\" x2=\"77\" y2=\"430\" stroke=\"#3a6e2d\" stroke-width=\"4\"/>\n  <line x1=\"72\" y1=\"465\" x2=\"60\" y2=\"438\" stroke=\"#3a6e2d\" stroke-width=\"3.5\"/>\n  <line x1=\"82\" y1=\"465\" x2=\"94\" y2=\"438\" stroke=\"#3a6e2d\" stroke-width=\"3.5\"/>\n  <circle cx=\"77\" cy=\"426\" r=\"11\" fill=\"#c9242b\" stroke=\"#591216\" stroke-width=\"2\"/>\n  <circle cx=\"58\" cy=\"434\" r=\"9.5\" fill=\"#e04146\" stroke=\"#591216\" stroke-width=\"2\"/>\n  <circle cx=\"96\" cy=\"434\" r=\"9.5\" fill=\"#e04146\" stroke=\"#591216\" stroke-width=\"2\"/>\n\n  <!-- Hospital Recovery Bed with RECOVERED SMILING MOTHER Sitting Up! -->\n  <g transform=\"translate(132, 430)\">\n    <ellipse cx=\"210\" cy=\"215\" rx=\"210\" ry=\"15\" fill=\"#3a2a1e\" opacity=\"0.22\"/>\n    <rect x=\"0\" y=\"18\" width=\"20\" height=\"192\" rx=\"4\" fill=\"#70858a\" stroke=\"#2c383b\" stroke-width=\"3.2\"/>\n    <rect x=\"404\" y=\"54\" width=\"20\" height=\"156\" rx=\"4\" fill=\"#70858a\" stroke=\"#2c383b\" stroke-width=\"3.2\"/>\n    <rect x=\"18\" y=\"116\" width=\"388\" height=\"44\" rx=\"6\" fill=\"#fffdf8\" stroke=\"#4a5d61\" stroke-width=\"3.2\"/>\n    <rect x=\"24\" y=\"34\" width=\"54\" height=\"84\" rx=\"16\" fill=\"#ffffff\" stroke=\"#6c8085\" stroke-width=\"2.8\"/>\n    <path d=\"M 106 108 C 185 95, 295 100, 396 116 L 400 152 L 102 152 Z\" fill=\"#96545e\" stroke=\"#4a2228\" stroke-width=\"3\"/>\n    <g transform=\"translate(96, 56)\">\n      <path d=\"M -28 24 L 26 24 L 34 62 L -32 62 Z\" fill=\"#96545e\" stroke=\"#3a2416\" stroke-width=\"3\"/>\n      <path d=\"M -24 24 L 18 62\" stroke=\"#dfc798\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n      <circle cx=\"0\" cy=\"-6\" r=\"28\" fill=\"#e5c29d\" stroke=\"#3a2416\" stroke-width=\"3\"/>\n      <path d=\"M -30 10 C -34 -26, -12 -38, 0 -38 C 18 -38, 32 -24, 28 10 L 22 -8 C 16 -24, -14 -24, -22 -8 Z\" fill=\"#96545e\" stroke=\"#3a2416\" stroke-width=\"2.8\"/>\n      <circle cx=\"-8\" cy=\"-8\" r=\"3.4\" fill=\"#23160e\"/><circle cx=\"10\" cy=\"-8\" r=\"3.4\" fill=\"#23160e\"/>\n      <ellipse cx=\"-14\" cy=\"0\" rx=\"5\" ry=\"2.8\" fill=\"#d97078\" opacity=\"0.35\"/>\n      <ellipse cx=\"16\" cy=\"0\" rx=\"5\" ry=\"2.8\" fill=\"#d97078\" opacity=\"0.35\"/>\n      <path d=\"M -8 6 Q 1 15 10 6\" fill=\"none\" stroke=\"#3a2416\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n    </g>\n  </g>\n\n  <rect y=\"645\" width=\"720\" height=\"255\" fill=\"#c9b49c\"/>\n  <line x1=\"0\" y1=\"645\" x2=\"720\" y2=\"645\" stroke=\"#75614e\" stroke-width=\"3.5\"/>\n"};
+const BG_SVGS: Record<string, string> = {"firti_courtyard_panoramic": "\n  <defs>\n    <linearGradient id=\"bg_fcp_sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#d4b996\"/>\n      <stop offset=\"55%\" stop-color=\"#ebd8bb\"/>\n      <stop offset=\"100%\" stop-color=\"#f5ead4\"/>\n    </linearGradient>\n    <linearGradient id=\"bg_fcp_yard\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#cfb48a\"/>\n      <stop offset=\"100%\" stop-color=\"#b5976c\"/>\n    </linearGradient>\n  </defs>\n  <!-- PANORAMIC 1120x900 VILLAGE COURTYARD (v6.56 HOUSE + v6.57 3-TONE SCALLOPED TREES) -->\n  <rect width=\"1120\" height=\"585\" fill=\"url(#bg_fcp_sky)\"/>\n  <circle cx=\"920\" cy=\"110\" r=\"56\" fill=\"#fff2cc\" opacity=\"0.34\"/>\n  <circle cx=\"920\" cy=\"110\" r=\"36\" fill=\"#fae2a2\"/>\n  <g fill=\"#f7efe0\" opacity=\"0.88\">\n    <path d=\"M 140 120 C 140 108, 158 100, 174 102 C 184 84, 218 84, 228 102 C 244 100, 260 108, 260 120 Z\"/>\n    <path d=\"M 520 88 C 520 76, 538 68, 554 70 C 566 50, 604 50, 616 70 C 632 68, 648 76, 648 88 Z\"/>\n    <path d=\"M 800 135 C 800 124, 816 118, 830 120 C 840 104, 870 104, 880 120 C 894 118, 908 125, 908 135 Z\"/>\n  </g>\n  <!-- Distant Silhouette Treeline -->\n  <path d=\"M 0 475 Q 140 432 280 462 Q 440 425 600 458 Q 780 422 950 456 Q 1040 438 1120 455 L 1120 585 L 0 585 Z\" fill=\"#8f9c6d\" opacity=\"0.65\"/>\n  <path d=\"M 0 510 Q 180 478 360 504 Q 560 474 760 502 Q 940 478 1120 500 L 1120 585 L 0 585 Z\" fill=\"#6f7f4e\" opacity=\"0.82\"/>\n\n  <!-- RIGHT SIDE BAMBOO-MAT KITCHEN HUT + 3-TIERED CLOUD TREE -->\n  <g transform=\"translate(1010, 590)\">\n    <ellipse cx=\"0\" cy=\"4\" rx=\"52\" ry=\"10\" fill=\"#5c4b34\" opacity=\"0.30\"/>\n    <path d=\"M -14 0 C -11 -45, -9 -95, -8 -148 L 8 -148 C 9 -95, 11 -45, 14 0 Z\" fill=\"#6e4b30\" stroke=\"#3b2618\" stroke-width=\"2.6\"/>\n    <path d=\"M 0 -148 L 8 -148 C 9 -95, 11 -45, 14 0 L 2 0 Z\" fill=\"#543721\"/>\n    <path d=\"M -3 -120 L -26 -162\" stroke=\"#543721\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n    <path d=\"M 3 -128 L 28 -168\" stroke=\"#543721\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n    <path d=\"M -78 -145 C -88 -175, -62 -205, -30 -202 C -15 -225, 25 -225, 40 -200 C 72 -204, 92 -174, 78 -144 C 72 -122, 34 -116, 0 -122 C -34 -116, -70 -122, -78 -145 Z\" fill=\"#465e35\" stroke=\"#2c3d20\" stroke-width=\"2.6\"/>\n    <path d=\"M -68 -162 C -76 -192, -48 -218, -18 -214 C -4 -244, 38 -244, 50 -212 C 74 -212, 82 -184, 64 -162 C 44 -144, 16 -144, 0 -150 C -22 -142, -56 -144, -68 -162 Z\" fill=\"#5e7a44\"/>\n    <path d=\"M -52 -190 C -58 -216, -34 -240, -10 -238 C 4 -264, 42 -260, 48 -232 C 62 -224, 62 -198, 42 -186 C 24 -176, -8 -178, -24 -184 Z\" fill=\"#7c9956\"/>\n  </g>\n  <!-- Bamboo Kitchen Hut (Right) -->\n  <g transform=\"translate(792, 420)\">\n    <polygon points=\"-16,38 82,-22 180,38\" fill=\"#6b5c4a\" stroke=\"#362c20\" stroke-width=\"2.8\"/>\n    <rect x=\"0\" y=\"38\" width=\"164\" height=\"126\" fill=\"#d9c098\" stroke=\"#453322\" stroke-width=\"2.6\"/>\n    <g stroke=\"#b0946a\" stroke-width=\"1.6\" opacity=\"0.65\">\n      <line x1=\"0\" y1=\"68\" x2=\"164\" y2=\"68\"/><line x1=\"0\" y1=\"98\" x2=\"164\" y2=\"98\"/><line x1=\"0\" y1=\"128\" x2=\"164\" y2=\"128\"/>\n      <line x1=\"40\" y1=\"38\" x2=\"40\" y2=\"164\"/><line x1=\"82\" y1=\"38\" x2=\"82\" y2=\"164\"/><line x1=\"124\" y1=\"38\" x2=\"124\" y2=\"164\"/>\n    </g>\n    <rect x=\"24\" y=\"76\" width=\"52\" height=\"88\" fill=\"#754c2e\" stroke=\"#3d2515\" stroke-width=\"2.4\"/>\n    <rect x=\"-8\" y=\"164\" width=\"180\" height=\"14\" fill=\"#9c8364\" stroke=\"#3d2c1e\" stroke-width=\"2.4\"/>\n  </g>\n\n  <!-- MAIN ARCHITECTURAL VILLAGE HOUSE (v6.56 RULES IN WARM SEPIA PALETTE!) -->\n  <g transform=\"translate(268, 294)\">\n    <ellipse cx=\"215\" cy=\"296\" rx=\"228\" ry=\"14\" fill=\"#5c4830\" opacity=\"0.28\"/>\n    <rect x=\"-8\" y=\"256\" width=\"446\" height=\"36\" fill=\"#9c8364\" stroke=\"#3d2c1e\" stroke-width=\"3\"/>\n    <rect x=\"-8\" y=\"256\" width=\"446\" height=\"8\" fill=\"#b39a78\"/>\n    <rect x=\"4\" y=\"102\" width=\"422\" height=\"154\" fill=\"#efe2c6\" stroke=\"#3d2c1e\" stroke-width=\"3\"/>\n    <rect x=\"4\" y=\"228\" width=\"422\" height=\"28\" fill=\"#d4bf9a\" stroke=\"#3d2c1e\" stroke-width=\"2.2\"/>\n    <polygon points=\"4,102 426,102 426,120 4,120\" fill=\"#4a3524\" opacity=\"0.26\"/>\n    <!-- Pitched Roof + Staggered Shingles + 2-Layer Eaves -->\n    <polygon points=\"-24,96 454,96 410,0 20,0\" fill=\"#8f4634\" stroke=\"#3d2018\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n    <g stroke=\"#6b2f22\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.72\">\n      <line x1=\"48\" y1=\"22\" x2=\"102\" y2=\"22\"/><line x1=\"168\" y1=\"22\" x2=\"232\" y2=\"22\"/><line x1=\"298\" y1=\"22\" x2=\"365\" y2=\"22\"/>\n      <line x1=\"22\" y1=\"46\" x2=\"84\" y2=\"46\"/><line x1=\"262\" y1=\"46\" x2=\"324\" y2=\"46\"/><line x1=\"368\" y1=\"46\" x2=\"412\" y2=\"46\"/>\n      <line x1=\"6\" y1=\"70\" x2=\"68\" y2=\"70\"/><line x1=\"244\" y1=\"70\" x2=\"306\" y2=\"70\"/><line x1=\"358\" y1=\"70\" x2=\"426\" y2=\"70\"/>\n    </g>\n    <rect x=\"-26\" y=\"92\" width=\"482\" height=\"11\" rx=\"2\" fill=\"#632d20\" stroke=\"#3d2018\" stroke-width=\"2.6\"/>\n    <!-- Gable Peak + Arched Vent -->\n    <polygon points=\"122,96 215,10 308,96\" fill=\"#efe2c6\" stroke=\"#3d2c1e\" stroke-width=\"3\"/>\n    <polyline points=\"110,96 215,2 320,96\" fill=\"none\" stroke=\"#632d20\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    <path d=\"M 192 78 L 192 64 C 192 46, 238 46, 238 64 L 238 78 Z\" fill=\"#6c878c\" stroke=\"#3d2c1e\" stroke-width=\"3.2\"/>\n    <line x1=\"215\" y1=\"50\" x2=\"215\" y2=\"78\" stroke=\"#efe2c6\" stroke-width=\"2.4\"/>\n    <line x1=\"192\" y1=\"65\" x2=\"238\" y2=\"65\" stroke=\"#efe2c6\" stroke-width=\"2.4\"/>\n    <!-- Framed Windows with Glass Reflections & Side Shadows -->\n    <rect x=\"44\" y=\"138\" width=\"90\" height=\"72\" fill=\"#4a3524\" opacity=\"0.22\"/>\n    <rect x=\"50\" y=\"134\" width=\"90\" height=\"72\" fill=\"#fffaf0\" stroke=\"#3d2c1e\" stroke-width=\"2.8\"/>\n    <rect x=\"57\" y=\"141\" width=\"76\" height=\"58\" fill=\"#7c989c\" stroke=\"#3d2c1e\" stroke-width=\"2.4\"/>\n    <line x1=\"66\" y1=\"188\" x2=\"96\" y2=\"148\" stroke=\"#c8dfe0\" stroke-width=\"5\" opacity=\"0.55\" stroke-linecap=\"round\"/>\n    <line x1=\"95\" y1=\"141\" x2=\"95\" y2=\"199\" stroke=\"#3d2c1e\" stroke-width=\"2.6\"/><line x1=\"57\" y1=\"170\" x2=\"133\" y2=\"170\" stroke=\"#3d2c1e\" stroke-width=\"2.6\"/>\n    <rect x=\"284\" y=\"138\" width=\"90\" height=\"72\" fill=\"#4a3524\" opacity=\"0.22\"/>\n    <rect x=\"290\" y=\"134\" width=\"90\" height=\"72\" fill=\"#fffaf0\" stroke=\"#3d2c1e\" stroke-width=\"2.8\"/>\n    <rect x=\"297\" y=\"141\" width=\"76\" height=\"58\" fill=\"#7c989c\" stroke=\"#3d2c1e\" stroke-width=\"2.4\"/>\n    <line x1=\"306\" y1=\"188\" x2=\"336\" y2=\"148\" stroke=\"#c8dfe0\" stroke-width=\"5\" opacity=\"0.55\" stroke-linecap=\"round\"/>\n    <line x1=\"335\" y1=\"141\" x2=\"335\" y2=\"199\" stroke=\"#3d2c1e\" stroke-width=\"2.6\"/><line x1=\"297\" y1=\"170\" x2=\"373\" y2=\"170\" stroke=\"#3d2c1e\" stroke-width=\"2.6\"/>\n    <!-- Doorway + Awning + Lamps + Pillars + Railings + 4 Steps -->\n    <polygon points=\"164,142 266,142 256,156 154,156\" fill=\"#4a3524\" opacity=\"0.28\"/>\n    <rect x=\"176\" y=\"142\" width=\"78\" height=\"114\" fill=\"#754c2e\" stroke=\"#3d2515\" stroke-width=\"3\"/>\n    <line x1=\"215\" y1=\"142\" x2=\"215\" y2=\"256\" stroke=\"#3d2515\" stroke-width=\"2.6\"/>\n    <circle cx=\"209\" cy=\"200\" r=\"3.2\" fill=\"#e6be5a\"/><circle cx=\"221\" cy=\"200\" r=\"3.2\" fill=\"#e6be5a\"/>\n    <polygon points=\"158,142 272,142 262,118 168,118\" fill=\"#8f4634\" stroke=\"#3d2018\" stroke-width=\"2.8\"/>\n    <circle cx=\"164\" cy=\"166\" r=\"5\" fill=\"#f5d27a\"/><circle cx=\"266\" cy=\"166\" r=\"5\" fill=\"#f5d27a\"/>\n    <rect x=\"24\" y=\"216\" width=\"132\" height=\"7\" fill=\"#754c2e\" stroke=\"#3d2515\" stroke-width=\"2\"/>\n    <rect x=\"274\" y=\"216\" width=\"132\" height=\"7\" fill=\"#754c2e\" stroke=\"#3d2515\" stroke-width=\"2\"/>\n    <g stroke=\"#4d311c\" stroke-width=\"3\">\n      <line x1=\"42\" y1=\"223\" x2=\"42\" y2=\"254\"/><line x1=\"64\" y1=\"223\" x2=\"64\" y2=\"254\"/><line x1=\"86\" y1=\"223\" x2=\"86\" y2=\"254\"/><line x1=\"108\" y1=\"223\" x2=\"108\" y2=\"254\"/><line x1=\"130\" y1=\"223\" x2=\"130\" y2=\"254\"/>\n      <line x1=\"292\" y1=\"223\" x2=\"292\" y2=\"254\"/><line x1=\"314\" y1=\"223\" x2=\"314\" y2=\"254\"/><line x1=\"336\" y1=\"223\" x2=\"336\" y2=\"254\"/><line x1=\"358\" y1=\"223\" x2=\"358\" y2=\"254\"/><line x1=\"380\" y1=\"223\" x2=\"380\" y2=\"254\"/>\n    </g>\n    <rect x=\"8\" y=\"103\" width=\"16\" height=\"153\" fill=\"#e6d6b8\" stroke=\"#3d2c1e\" stroke-width=\"2.6\"/>\n    <rect x=\"4\" y=\"220\" width=\"24\" height=\"36\" fill=\"#9c8364\" stroke=\"#3d2c1e\" stroke-width=\"2.6\"/>\n    <rect x=\"150\" y=\"103\" width=\"14\" height=\"153\" fill=\"#e6d6b8\" stroke=\"#3d2c1e\" stroke-width=\"2.6\"/>\n    <rect x=\"146\" y=\"220\" width=\"22\" height=\"36\" fill=\"#9c8364\" stroke=\"#3d2c1e\" stroke-width=\"2.6\"/>\n    <rect x=\"266\" y=\"103\" width=\"14\" height=\"153\" fill=\"#e6d6b8\" stroke=\"#3d2c1e\" stroke-width=\"2.6\"/>\n    <rect x=\"262\" y=\"220\" width=\"22\" height=\"36\" fill=\"#9c8364\" stroke=\"#3d2c1e\" stroke-width=\"2.6\"/>\n    <rect x=\"406\" y=\"103\" width=\"16\" height=\"153\" fill=\"#e6d6b8\" stroke=\"#3d2c1e\" stroke-width=\"2.6\"/>\n    <rect x=\"402\" y=\"220\" width=\"24\" height=\"36\" fill=\"#9c8364\" stroke=\"#3d2c1e\" stroke-width=\"2.6\"/>\n    <g stroke=\"#3d2c1e\" stroke-width=\"2.2\">\n      <rect x=\"166\" y=\"256\" width=\"98\" height=\"10\" fill=\"#dfd0b4\"/>\n      <rect x=\"161\" y=\"266\" width=\"108\" height=\"10\" fill=\"#cbb796\"/>\n      <rect x=\"156\" y=\"276\" width=\"118\" height=\"10\" fill=\"#dfd0b4\"/>\n      <rect x=\"151\" y=\"286\" width=\"128\" height=\"10\" fill=\"#cbb796\"/>\n    </g>\n  </g>\n\n  <!-- Open Warm Courtyard Foreground -->\n  <rect y=\"585\" width=\"1120\" height=\"315\" fill=\"url(#bg_fcp_yard)\"/>\n  <line x1=\"0\" y1=\"585\" x2=\"1120\" y2=\"585\" stroke=\"#5c4830\" stroke-width=\"2.8\"/>\n\n  <!-- HERO LEFT SHADE TREE (v6.57 3-TONE SCALLOPED MANGO TREE WITH FLARED TRUNK & FORKED BRANCHES) -->\n  <g transform=\"translate(125, 616)\">\n    <ellipse cx=\"4\" cy=\"6\" rx=\"76\" ry=\"14\" fill=\"#5c4830\" opacity=\"0.34\"/>\n    <path d=\"M -36 4 C -20 -12, -18 -58, -16 -125 L -48 -175 L -36 -184 L -10 -146 L -4 -195 L 10 -195 L 12 -148 L 44 -182 L 54 -172 L 18 -122 C 18 -58, 22 -12, 42 4 Q 4 10 -36 4 Z\" fill=\"#734d30\" stroke=\"#3a2415\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <path d=\"M 2 -192 L 10 -192 L 12 -148 L 44 -182 L 54 -172 L 18 -122 C 18 -58, 22 -12, 42 4 L 14 7 C 6 -16, 4 -62, 4 -126 Z\" fill=\"#573822\"/>\n    <path d=\"M -112 -192 C -126 -230, -96 -268, -62 -262 C -46 -302, 10 -312, 42 -284 C 84 -296, 128 -258, 118 -216 C 132 -184, 102 -148, 66 -156 C 46 -138, 6 -142, -10 -158 C -46 -142, -98 -154, -112 -192 Z\" fill=\"#3f5730\" stroke=\"#26361c\" stroke-width=\"3\"/>\n    <path d=\"M -98 -212 C -108 -248, -76 -282, -44 -276 C -28 -314, 24 -320, 52 -292 C 88 -298, 116 -264, 102 -228 C 106 -198, 76 -174, 46 -182 C 26 -166, -12 -170, -26 -184 C -56 -174, -90 -186, -98 -212 Z\" fill=\"#59783f\"/>\n    <path d=\"M -82 -236 C -86 -268, -56 -296, -26 -292 C -12 -320, 32 -320, 48 -294 C 66 -284, 68 -252, 46 -238 C 28 -224, -8 -226, -24 -234 Z\" fill=\"#7c9c54\"/>\n    <circle cx=\"-46\" cy=\"-196\" r=\"5.5\" fill=\"#d99d43\" stroke=\"#593c16\" stroke-width=\"1.5\"/>\n    <circle cx=\"38\" cy=\"-204\" r=\"5.5\" fill=\"#d99d43\" stroke=\"#593c16\" stroke-width=\"1.5\"/>\n  </g>\n", "firti_saudi_airport_flashback": "\n  <defs>\n    <linearGradient id=\"bg_fsa_sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#c99b6d\"/>\n      <stop offset=\"60%\" stop-color=\"#e8c89e\"/>\n      <stop offset=\"100%\" stop-color=\"#f2dec0\"/>\n    </linearGradient>\n    <linearGradient id=\"bg_fsa_sand\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#d4b483\"/>\n      <stop offset=\"100%\" stop-color=\"#b59262\"/>\n    </linearGradient>\n  </defs>\n  <!-- Saudi Expat / Airport Departure Flashback (Warm Desert-Sepia Tone) -->\n  <rect width=\"720\" height=\"590\" fill=\"url(#bg_fsa_sky)\"/>\n  <circle cx=\"560\" cy=\"145\" r=\"54\" fill=\"#fff3cc\" opacity=\"0.45\"/>\n  <circle cx=\"560\" cy=\"145\" r=\"34\" fill=\"#fae29c\"/>\n  <!-- Airplane climbing in distant sepia sky -->\n  <g transform=\"translate(240, 148) rotate(-14)\">\n    <path d=\"M -42 0 L 28 -4 L 46 0 L 28 5 L -42 4 Z\" fill=\"#f7f0e4\" stroke=\"#4d3b2c\" stroke-width=\"2.2\"/>\n    <polygon points=\"-8,0 -22,-22 -6,-22 10,0\" fill=\"#d9cbb8\" stroke=\"#4d3b2c\" stroke-width=\"2\"/>\n    <polygon points=\"-38,0 -46,-14 -34,-14 -26,0\" fill=\"#8f4634\" stroke=\"#4d3b2c\" stroke-width=\"1.8\"/>\n  </g>\n  <!-- Distant Desert Skyline / Construction Towers (Saudi Expat Work) -->\n  <g fill=\"#b5946d\" stroke=\"#5c4632\" stroke-width=\"2.4\">\n    <rect x=\"42\" y=\"340\" width=\"76\" height=\"250\"/>\n    <rect x=\"132\" y=\"285\" width=\"94\" height=\"305\"/>\n    <rect x=\"242\" y=\"355\" width=\"84\" height=\"235\"/>\n    <rect x=\"488\" y=\"310\" width=\"92\" height=\"280\"/>\n    <rect x=\"594\" y=\"365\" width=\"82\" height=\"225\"/>\n  </g>\n  <!-- Construction Crane Silhouette -->\n  <g stroke=\"#4d3b2c\" stroke-width=\"3.5\" fill=\"none\">\n    <line x1=\"388\" y1=\"210\" x2=\"388\" y2=\"590\"/>\n    <line x1=\"312\" y1=\"226\" x2=\"495\" y2=\"226\"/>\n    <line x1=\"388\" y1=\"210\" x2=\"495\" y2=\"226\" stroke-width=\"2\"/>\n    <line x1=\"468\" y1=\"226\" x2=\"468\" y2=\"295\" stroke-width=\"2\"/>\n  </g>\n  <!-- Warm Sand / Tarmac Foreground -->\n  <rect y=\"590\" width=\"720\" height=\"310\" fill=\"url(#bg_fsa_sand)\"/>\n  <line x1=\"0\" y1=\"590\" x2=\"720\" y2=\"590\" stroke=\"#5c4632\" stroke-width=\"3\"/>\n  <!-- Travel Suitcase Prop on Left Ground -->\n  <g transform=\"translate(110, 685)\">\n    <rect x=\"0\" y=\"0\" width=\"96\" height=\"72\" rx=\"8\" fill=\"#6b4b35\" stroke=\"#362215\" stroke-width=\"3\"/>\n    <rect x=\"30\" y=\"-14\" width=\"36\" height=\"14\" rx=\"4\" fill=\"none\" stroke=\"#362215\" stroke-width=\"4\"/>\n    <line x1=\"22\" y1=\"0\" x2=\"22\" y2=\"72\" stroke=\"#452c1b\" stroke-width=\"4\"/>\n    <line x1=\"74\" y1=\"0\" x2=\"74\" y2=\"72\" stroke=\"#452c1b\" stroke-width=\"4\"/>\n  </g>\n", "firti_gamcha_knot_closeup": "\n  <defs>\n    <linearGradient id=\"bg_fgk_bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#e3d2b8\"/>\n      <stop offset=\"100%\" stop-color=\"#c4ab87\"/>\n    </linearGradient>\n  </defs>\n  <!-- Dramatic Close-Up Insert: Abba's Red-Cream Gamcha Knot with Hidden Money + Cement Dust! -->\n  <rect width=\"720\" height=\"900\" fill=\"url(#bg_fgk_bg)\"/>\n  <circle cx=\"360\" cy=\"430\" r=\"245\" fill=\"#f7edd9\" opacity=\"0.45\"/>\n\n  <!-- Folded Traditional Red-White Checkered Gamcha Draping Down -->\n  <g transform=\"translate(360, 440)\">\n    <path d=\"M -180 -280 L 110 -280 L 145 75 C 145 145, 55 185, -15 165 C -95 145, -155 65, -180 -280 Z\" fill=\"#f2e8d5\" stroke=\"#3d2418\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/>\n    <!-- Woven Red Checkered Stripes -->\n    <g fill=\"#a83b2e\" opacity=\"0.86\">\n      <rect x=\"-152\" y=\"-276\" width=\"28\" height=\"320\" transform=\"rotate(-4)\"/>\n      <rect x=\"-86\" y=\"-276\" width=\"28\" height=\"395\" transform=\"rotate(-4)\"/>\n      <rect x=\"-20\" y=\"-276\" width=\"28\" height=\"425\" transform=\"rotate(-4)\"/>\n      <rect x=\"46\" y=\"-276\" width=\"28\" height=\"385\" transform=\"rotate(-4)\"/>\n      <rect x=\"-165\" y=\"-185\" width=\"275\" height=\"22\"/>\n      <rect x=\"-155\" y=\"-95\" width=\"275\" height=\"22\"/>\n      <rect x=\"-135\" y=\"-5\" width=\"265\" height=\"22\"/>\n    </g>\n    <!-- TIGHT KNOTTED CORNER (গামছার খুঁট — holding the mason wages!) -->\n    <ellipse cx=\"10\" cy=\"118\" rx=\"92\" ry=\"74\" fill=\"#a83b2e\" stroke=\"#3d2418\" stroke-width=\"4.8\"/>\n    <path d=\"M -68 94 C -32 62, 52 62, 86 96 C 68 136, -42 146, -68 94 Z\" fill=\"#f2e8d5\" stroke=\"#3d2418\" stroke-width=\"3.6\"/>\n    <path d=\"M -42 115 Q 10 92 60 116\" fill=\"none\" stroke=\"#a83b2e\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n    <!-- Hanging Knot Tail -->\n    <path d=\"M 54 166 L 128 242 L 76 266 L 14 186 Z\" fill=\"#f2e8d5\" stroke=\"#3d2418\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n    <!-- Subtle Grey Cement Dust Smudges on the Gamcha Edge -->\n    <ellipse cx=\"-82\" cy=\"48\" rx=\"34\" ry=\"18\" fill=\"#8f8c86\" opacity=\"0.45\"/>\n    <ellipse cx=\"64\" cy=\"14\" rx=\"26\" ry=\"14\" fill=\"#8f8c86\" opacity=\"0.42\"/>\n  </g>\n", "firti_bedroom_interior": "\n  <defs>\n    <linearGradient id=\"bg_fbi_wall\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#dfd0b4\"/>\n      <stop offset=\"100%\" stop-color=\"#c9b493\"/>\n    </linearGradient>\n    <linearGradient id=\"bg_fbi_floor\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#9e876a\"/>\n      <stop offset=\"100%\" stop-color=\"#806b52\"/>\n    </linearGradient>\n  </defs>\n  <!-- Warm Village Home Bedroom Interior (Dawn Empty Bed + 5:00 AM Wall Clock) -->\n  <rect width=\"720\" height=\"635\" fill=\"url(#bg_fbi_wall)\"/>\n  <rect x=\"0\" y=\"0\" width=\"720\" height=\"36\" fill=\"#5e432c\" stroke=\"#362415\" stroke-width=\"3\"/>\n  <rect y=\"460\" width=\"720\" height=\"175\" fill=\"#b8a17f\" opacity=\"0.65\"/>\n  <line x1=\"0\" y1=\"460\" x2=\"720\" y2=\"460\" stroke=\"#6e573e\" stroke-width=\"3\"/>\n\n  <!-- Barred Wooden Window on Left Showing Early Dawn Sky -->\n  <rect x=\"46\" y=\"128\" width=\"186\" height=\"196\" fill=\"#859eb0\" stroke=\"#3d2817\" stroke-width=\"5\"/>\n  <rect x=\"26\" y=\"124\" width=\"22\" height=\"204\" fill=\"#6b4628\" stroke=\"#3d2817\" stroke-width=\"3\"/>\n  <rect x=\"230\" y=\"124\" width=\"22\" height=\"204\" fill=\"#6b4628\" stroke=\"#3d2817\" stroke-width=\"3\"/>\n  <line x1=\"108\" y1=\"128\" x2=\"108\" y2=\"324\" stroke=\"#3d2817\" stroke-width=\"3\"/>\n  <line x1=\"170\" y1=\"128\" x2=\"170\" y2=\"324\" stroke=\"#3d2817\" stroke-width=\"3\"/>\n  <line x1=\"46\" y1=\"226\" x2=\"232\" y2=\"226\" stroke=\"#3d2817\" stroke-width=\"3\"/>\n  <rect x=\"40\" y=\"324\" width=\"198\" height=\"10\" rx=\"2\" fill=\"#6b4628\" stroke=\"#3d2817\" stroke-width=\"2.5\"/>\n\n  <!-- Round Wall Clock Showing 5:00 AM -->\n  <g transform=\"translate(360, 192)\">\n    <circle cx=\"0\" cy=\"0\" r=\"54\" fill=\"#faf3e3\" stroke=\"#4a3320\" stroke-width=\"5\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"46\" fill=\"none\" stroke=\"#b89f7d\" stroke-width=\"2\"/>\n    <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"-32\" stroke=\"#2b1c12\" stroke-width=\"3.6\" stroke-linecap=\"round\"/>\n    <line x1=\"0\" y1=\"0\" x2=\"18\" y2=\"22\" stroke=\"#2b1c12\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"4.5\" fill=\"#a83b2e\"/>\n  </g>\n\n  <!-- Wooden Door on Right -->\n  <rect x=\"526\" y=\"190\" width=\"142\" height=\"445\" fill=\"#6e4a2e\" stroke=\"#362214\" stroke-width=\"4\"/>\n  <rect x=\"544\" y=\"216\" width=\"106\" height=\"156\" fill=\"#593a22\" stroke=\"#362214\" stroke-width=\"2.6\"/>\n  <rect x=\"544\" y=\"400\" width=\"106\" height=\"186\" fill=\"#593a22\" stroke=\"#362214\" stroke-width=\"2.6\"/>\n  <circle cx=\"546\" cy=\"410\" r=\"5\" fill=\"#e6be5a\"/>\n\n  <!-- Abba's Empty Wooden Chowki Bed (with folded kantha & pillow) -->\n  <g transform=\"translate(52, 476)\">\n    <rect x=\"0\" y=\"72\" width=\"388\" height=\"28\" fill=\"#6b4628\" stroke=\"#362214\" stroke-width=\"3.2\"/>\n    <rect x=\"14\" y=\"100\" width=\"22\" height=\"62\" fill=\"#593a22\" stroke=\"#362214\" stroke-width=\"3\"/>\n    <rect x=\"352\" y=\"100\" width=\"22\" height=\"62\" fill=\"#593a22\" stroke=\"#362214\" stroke-width=\"3\"/>\n    <rect x=\"8\" y=\"48\" width=\"372\" height=\"24\" rx=\"4\" fill=\"#ebd9b7\" stroke=\"#4a3320\" stroke-width=\"2.8\"/>\n    <rect x=\"18\" y=\"24\" width=\"94\" height=\"28\" rx=\"10\" fill=\"#faf3e3\" stroke=\"#4a3320\" stroke-width=\"2.6\"/>\n    <!-- Folded Kantha Quilt at Foot of Empty Bed -->\n    <rect x=\"275\" y=\"26\" width=\"96\" height=\"24\" rx=\"6\" fill=\"#a84838\" stroke=\"#4a2018\" stroke-width=\"2.6\"/>\n  </g>\n\n  <!-- Floor + Woven Shitol Pati Mat -->\n  <rect y=\"635\" width=\"720\" height=\"265\" fill=\"url(#bg_fbi_floor)\"/>\n  <line x1=\"0\" y1=\"635\" x2=\"720\" y2=\"635\" stroke=\"#4a3724\" stroke-width=\"3.5\"/>\n  <polygon points=\"155,735 565,735 595,838 125,838\" fill=\"#d9c298\" stroke=\"#6b5236\" stroke-width=\"3\"/>\n", "firti_shop_construction_dawn": "\n  <defs>\n    <linearGradient id=\"bg_fsc_sky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#7c8794\"/>\n      <stop offset=\"52%\" stop-color=\"#c9b498\"/>\n      <stop offset=\"100%\" stop-color=\"#edd5b4\"/>\n    </linearGradient>\n    <linearGradient id=\"bg_fsc_ground\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#bfa37a\"/>\n      <stop offset=\"100%\" stop-color=\"#9e825c\"/>\n    </linearGradient>\n  </defs>\n  <!-- ICONIC CLIMAX SCENE: 5 AM Dawn Roadside Half-Built Red-Brick Shop (\"মিজান স্টোর\") with Bamboo Scaffolding! -->\n  <rect width=\"720\" height=\"585\" fill=\"url(#bg_fsc_sky)\"/>\n  <!-- Early Dawn Horizon Sun Glow -->\n  <circle cx=\"595\" cy=\"245\" r=\"78\" fill=\"#ffebc2\" opacity=\"0.34\"/>\n  <circle cx=\"595\" cy=\"245\" r=\"38\" fill=\"#fae0a8\" opacity=\"0.78\"/>\n  <!-- Distant Dawn Treeline -->\n  <path d=\"M 0 490 Q 120 448 240 478 Q 390 442 540 474 Q 640 452 720 472 L 720 585 L 0 585 Z\" fill=\"#5c6b45\" opacity=\"0.78\"/>\n\n  <!-- RIGHT BACKGROUND: v6.57 3-TONE SCALLOPED DAWN SHADE TREE -->\n  <g transform=\"translate(632, 590)\">\n    <path d=\"M -14 0 C -11 -45, -9 -95, -8 -148 L 8 -148 C 9 -95, 11 -45, 14 0 Z\" fill=\"#5e3e26\" stroke=\"#332013\" stroke-width=\"2.6\"/>\n    <path d=\"M -78 -145 C -88 -175, -62 -205, -30 -202 C -15 -225, 25 -225, 40 -200 C 72 -204, 92 -174, 78 -144 C 72 -122, 34 -116, 0 -122 Z\" fill=\"#3a4f2c\" stroke=\"#223019\" stroke-width=\"2.6\"/>\n    <path d=\"M -64 -164 C -72 -192, -46 -218, -16 -214 C -2 -242, 38 -242, 48 -210 C 72 -210, 78 -182, 60 -162 Z\" fill=\"#526b38\"/>\n    <path d=\"M -48 -190 C -52 -214, -30 -238, -8 -236 C 6 -260, 40 -256, 46 -230 Z\" fill=\"#6f8a4b\"/>\n  </g>\n\n  <!-- HALF-BUILT RED-BRICK SHOP STRUCTURE (অর্ধেক গাঁথা ইটের ঘর) -->\n  <g transform=\"translate(152, 340)\">\n    <!-- Concrete Foundation Base -->\n    <rect x=\"-12\" y=\"232\" width=\"404\" height=\"24\" fill=\"#8c847a\" stroke=\"#3b3530\" stroke-width=\"3\"/>\n    <!-- Left Half-Built Brick Wall (Stepped unfinished brick top!) -->\n    <path d=\"M 0 232 L 0 42 L 42 42 L 42 66 L 84 66 L 84 88 L 128 88 L 128 232 Z\" fill=\"#b3563e\" stroke=\"#452016\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n    <!-- Right Half-Built Brick Wall (Unfinished doorway gap in middle!) -->\n    <path d=\"M 248 232 L 248 88 L 292 88 L 292 64 L 336 64 L 336 42 L 380 42 L 380 232 Z\" fill=\"#b3563e\" stroke=\"#452016\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/>\n    <!-- Back Interior Brick Wall Visible Through Shop Opening -->\n    <rect x=\"128\" y=\"102\" width=\"120\" height=\"130\" fill=\"#8f4230\" stroke=\"#452016\" stroke-width=\"2.6\"/>\n    <!-- Staggered Cream Mortar Brick Courses -->\n    <g stroke=\"#e0c2a8\" stroke-width=\"1.8\" opacity=\"0.62\">\n      <line x1=\"2\" y1=\"88\" x2=\"126\" y2=\"88\"/><line x1=\"2\" y1=\"116\" x2=\"126\" y2=\"116\"/><line x1=\"2\" y1=\"144\" x2=\"126\" y2=\"144\"/><line x1=\"2\" y1=\"172\" x2=\"126\" y2=\"172\"/><line x1=\"2\" y1=\"200\" x2=\"126\" y2=\"200\"/>\n      <line x1=\"250\" y1=\"88\" x2=\"378\" y2=\"88\"/><line x1=\"250\" y1=\"116\" x2=\"378\" y2=\"116\"/><line x1=\"250\" y1=\"144\" x2=\"378\" y2=\"144\"/><line x1=\"250\" y1=\"172\" x2=\"378\" y2=\"172\"/><line x1=\"250\" y1=\"200\" x2=\"378\" y2=\"200\"/>\n    </g>\n\n    <!-- BAMBOO SCAFFOLDING (বাঁশের ভারা) WRAPPING AROUND THE HALF-BUILT SHOP -->\n    <g stroke=\"#4a3820\" stroke-width=\"2.4\">\n      <!-- Vertical Bamboo Poles -->\n      <rect x=\"-24\" y=\"-36\" width=\"12\" height=\"292\" rx=\"3\" fill=\"#b89858\"/>\n      <rect x=\"116\" y=\"-28\" width=\"12\" height=\"284\" rx=\"3\" fill=\"#b89858\"/>\n      <rect x=\"256\" y=\"-28\" width=\"12\" height=\"284\" rx=\"3\" fill=\"#b89858\"/>\n      <rect x=\"394\" y=\"-36\" width=\"12\" height=\"292\" rx=\"3\" fill=\"#b89858\"/>\n      <!-- Horizontal Bamboo Crossbars -->\n      <rect x=\"-34\" y=\"12\" width=\"450\" height=\"10\" rx=\"3\" fill=\"#c9aa68\"/>\n      <rect x=\"-34\" y=\"122\" width=\"450\" height=\"10\" rx=\"3\" fill=\"#c9aa68\"/>\n      <!-- Wooden Plank Platform on Scaffolding -->\n      <rect x=\"-18\" y=\"114\" width=\"152\" height=\"10\" rx=\"2\" fill=\"#7d5634\"/>\n    </g>\n  </g>\n\n  <!-- Roadside Ground + Sand Pile + Stacked Bricks + Cement Bags + Bucket & Shovel! -->\n  <rect y=\"585\" width=\"720\" height=\"315\" fill=\"url(#bg_fsc_ground)\"/>\n  <line x1=\"0\" y1=\"585\" x2=\"720\" y2=\"585\" stroke=\"#4f3d28\" stroke-width=\"3\"/>\n\n  <!-- Sand Mound (বালির স্তূপ) on Left Foreground Edge -->\n  <path d=\"M 12 648 Q 78 574 148 648 Z\" fill=\"#d9be8c\" stroke=\"#5c482c\" stroke-width=\"2.8\"/>\n  <!-- Shovel (বেলচা) Stuck in Sand Pile -->\n  <line x1=\"88\" y1=\"566\" x2=\"62\" y2=\"628\" stroke=\"#593c22\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <polygon points=\"50,624 72,632 64,650 44,644\" fill=\"#6e7378\" stroke=\"#2e3133\" stroke-width=\"2.4\"/>\n\n  <!-- Stacked Bricks & Cement Bags on Right Edge -->\n  <g transform=\"translate(565, 608)\">\n    <rect x=\"0\" y=\"18\" width=\"52\" height=\"26\" rx=\"6\" fill=\"#b8b0a4\" stroke=\"#4a453f\" stroke-width=\"2.6\"/>\n    <rect x=\"38\" y=\"22\" width=\"52\" height=\"26\" rx=\"6\" fill=\"#a8a094\" stroke=\"#4a453f\" stroke-width=\"2.6\"/>\n    <rect x=\"18\" y=\"0\" width=\"52\" height=\"24\" rx=\"6\" fill=\"#c4bcb0\" stroke=\"#4a453f\" stroke-width=\"2.6\"/>\n  </g>\n", "firti_signboard_closeup": "\n  <defs>\n    <linearGradient id=\"bg_fsg_bg\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      <stop offset=\"0%\" stop-color=\"#d9c4a3\"/>\n      <stop offset=\"100%\" stop-color=\"#b59a74\"/>\n    </linearGradient>\n  </defs>\n  <!-- Dramatic Close-Up Insert: Fresh Hand-Painted Tin Signboard \"মিজান স্টোর\" -->\n  <rect width=\"720\" height=\"900\" fill=\"url(#bg_fsg_bg)\"/>\n  <!-- Wooden Easel / Workshop Table Underneath -->\n  <rect y=\"640\" width=\"720\" height=\"260\" fill=\"#8f6c48\" stroke=\"#45301c\" stroke-width=\"3.5\"/>\n  <!-- Freshly Painted Green-and-Cream Metal Signboard Frame -->\n  <g transform=\"translate(64, 248)\">\n    <rect x=\"10\" y=\"14\" width=\"592\" height=\"316\" rx=\"14\" fill=\"#3a2818\" opacity=\"0.28\"/>\n    <rect x=\"0\" y=\"0\" width=\"592\" height=\"316\" rx=\"14\" fill=\"#2d5440\" stroke=\"#362214\" stroke-width=\"6\"/>\n    <rect x=\"18\" y=\"18\" width=\"556\" height=\"280\" rx=\"8\" fill=\"none\" stroke=\"#f0d799\" stroke-width=\"4.5\"/>\n    <rect x=\"28\" y=\"28\" width=\"536\" height=\"260\" rx=\"4\" fill=\"none\" stroke=\"#f0d799\" stroke-width=\"1.8\" opacity=\"0.65\"/>\n    <!-- Decorative Top Star/Emblem -->\n    <circle cx=\"296\" cy=\"74\" r=\"16\" fill=\"#e6b85c\" stroke=\"#223d2f\" stroke-width=\"2.5\"/>\n    <!-- Subtle Accent Line Under Shop Name -->\n    <line x1=\"116\" y1=\"226\" x2=\"476\" y2=\"226\" stroke=\"#f0d799\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n  </g>\n  <!-- Paint Can & Brush on Workshop Table -->\n  <g transform=\"translate(536, 598)\">\n    <rect x=\"0\" y=\"0\" width=\"64\" height=\"72\" rx=\"6\" fill=\"#d9d2c5\" stroke=\"#3d352e\" stroke-width=\"3\"/>\n    <rect x=\"0\" y=\"0\" width=\"64\" height=\"18\" rx=\"4\" fill=\"#f0d799\" stroke=\"#3d352e\" stroke-width=\"2.6\"/>\n    <line x1=\"16\" y1=\"-34\" x2=\"36\" y2=\"10\" stroke=\"#6e4728\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n  </g>\n"};
 
-export const Background: React.FC<BgProps> = ({ type, frame, sec, shotProgress, donating = false }) => {
-  const inner = BG_SVGS[type] ?? BG_SVGS['ad_hero_blood_drop'];
-  const logoUrl = staticFile('insaf_logo.png');
+const FlyingBirds: React.FC<{ frame: number; stageW: number; yBase?: number }> = ({ frame, stageW, yBase = 128 }) => {
+  const birds = [
+    { x0: 80, y: yBase, spd: 1.55, sc: 1.0, ph: 0 },
+    { x0: 138, y: yBase + 22, spd: 1.42, sc: 0.82, ph: 1.7 },
+    { x0: 460, y: yBase - 14, spd: 1.25, sc: 0.78, ph: 3.1 },
+  ];
+  return (
+    <g pointerEvents="none">
+      {birds.map((b, i) => {
+        const x = ((b.x0 + frame * b.spd) % (stageW + 120)) - 60;
+        const flap = Math.sin(frame * 0.24 + b.ph) * 6;
+        return (
+          <g key={i} transform={`translate(${x.toFixed(1)}, ${(b.y + Math.sin(frame * 0.08 + b.ph) * 4).toFixed(1)}) scale(${b.sc})`}>
+            <path
+              d={`M -12 ${flap.toFixed(1)} Q -6 ${-6 - flap * 0.3} 0 0 Q 6 ${-6 - flap * 0.3} 12 ${flap.toFixed(1)}`}
+              fill="none"
+              stroke="#453324"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
 
-  // Living promotional animations
-  const pulseScale = 1 + 0.045 * Math.sin(frame * 0.22);
-  const rippleR = 140 + ((frame * 2.2) % 125);
-  const rippleOp = Math.max(0, 0.34 * (1 - (rippleR - 140) / 125));
-  const ecgShift = (frame * 3.2) % 128;
-  const bloomScale = interpolate(shotProgress, [0, 0.78], [0.58, 1.04], { extrapolateRight: 'clamp' });
-  const bloomRot = interpolate(shotProgress, [0, 0.78], [-12, 0], { extrapolateRight: 'clamp' });
+const CourtyardPoultry: React.FC<{ frame: number }> = ({ frame }) => {
+  // Deshi hen pecking & strolling on right edge, white duck waddling near left edge
+  const henX = 875 + Math.sin(frame * 0.035) * 42;
+  const henPeck = Math.sin(frame * 0.22) > 0.65 ? 18 : 0;
+  const duckX = 185 + Math.cos(frame * 0.028) * 34;
+  const duckBob = Math.abs(Math.sin(frame * 0.16)) * 2.5;
+  return (
+    <g pointerEvents="none">
+      {/* Deshi Hen */}
+      <g transform={`translate(${henX.toFixed(1)}, 648)`}>
+        <ellipse cx="0" cy="14" rx="14" ry="4" fill="#5c4830" opacity="0.28" />
+        <line x1="-4" y1="6" x2="-5" y2="14" stroke="#6b4423" strokeWidth="2" />
+        <line x1="4" y1="6" x2="5" y2="14" stroke="#6b4423" strokeWidth="2" />
+        <g transform={`rotate(${henPeck}, 0, 2)`}>
+          <ellipse cx="0" cy="0" rx="13" ry="9" fill="#a65233" stroke="#3d2014" strokeWidth="2" />
+          <circle cx="-11" cy="-7" r="6" fill="#a65233" stroke="#3d2014" strokeWidth="2" />
+          <polygon points="-17,-7 -22,-5 -17,-3" fill="#e6a838" />
+          <circle cx="-11" cy="-13" r="2.5" fill="#b8252a" />
+        </g>
+      </g>
+      {/* White Village Duck */}
+      <g transform={`translate(${duckX.toFixed(1)}, ${(668 - duckBob).toFixed(1)})`}>
+        <ellipse cx="0" cy="14" rx="15" ry="4" fill="#5c4830" opacity="0.26" />
+        <ellipse cx="0" cy="0" rx="15" ry="9" fill="#f5efe2" stroke="#4d4234" strokeWidth="2" />
+        <circle cx="12" cy="-9" r="6.5" fill="#f5efe2" stroke="#4d4234" strokeWidth="2" />
+        <polygon points="18,-9 25,-7 18,-5" fill="#d98a32" />
+      </g>
+    </g>
+  );
+};
+
+export const Background: React.FC<BgProps> = ({ type, frame, shotProgress, afternoonTint }) => {
+  const inner = BG_SVGS[type] ?? BG_SVGS['firti_courtyard_panoramic'];
+  const stageW = type === 'firti_courtyard_panoramic' ? 1120 : 720;
+  const secHandRot = (frame * 6) % 360;
 
   return (
     <g>
       <g dangerouslySetInnerHTML={{ __html: inner }} />
 
-      {/* 1. Animated Heartbeat Ripple & Glow on Hero Blood Drop */}
-      {type === 'ad_hero_blood_drop' && (
+      {/* Living Outdoor Birds */}
+      {(type === 'firti_courtyard_panoramic' || type === 'firti_saudi_airport_flashback' || type === 'firti_shop_construction_dawn') && (
+        <FlyingBirds frame={frame} stageW={stageW} yBase={type === 'firti_shop_construction_dawn' ? 150 : 124} />
+      )}
+
+      {/* Living Courtyard Poultry on Panoramic Village Stage */}
+      {type === 'firti_courtyard_panoramic' && <CourtyardPoultry frame={frame} />}
+
+      {/* Warm Golden Afternoon Tint for Day-45 Courtyard Scene */}
+      {type === 'firti_courtyard_panoramic' && afternoonTint && (
+        <rect width="1120" height="900" fill="#d97b38" opacity="0.14" pointerEvents="none" />
+      )}
+
+      {/* Interior Ticking Wall Clock Second-Hand & Floating Sunbeam Motes */}
+      {type === 'firti_bedroom_interior' && (
         <g pointerEvents="none">
-          <circle
-            cx="360"
-            cy="400"
-            r={rippleR}
-            fill="none"
-            stroke="#c9242b"
-            strokeWidth="3.2"
-            opacity={rippleOp.toFixed(2)}
-          />
-          <g transform={`translate(360, 395) scale(${pulseScale.toFixed(3)}) translate(-360, -395)`}>
-            <path
-              d="M 360 469 C 318 439, 312 407, 336 397 C 350 391, 360 405, 360 411 C 360 405, 370 391, 384 397 C 408 407, 402 439, 360 469 Z"
-              fill="#fffaf5"
-            />
+          <g transform={`translate(360, 192) rotate(${secHandRot})`}>
+            <line x1="0" y1="6" x2="0" y2="-38" stroke="#b8252a" strokeWidth="1.8" strokeLinecap="round" />
           </g>
+          <polygon points="46,128 232,128 330,635 120,635" fill="#fff3cc" opacity="0.10" />
+          <circle cx={145 + Math.sin(frame * 0.06) * 8} cy={280 + ((frame * 0.4) % 80)} r="2.5" fill="#fff6d6" opacity="0.55" />
+          <circle cx={205 + Math.cos(frame * 0.05) * 9} cy={340 + ((frame * 0.35 + 30) % 80)} r="2.2" fill="#fff6d6" opacity="0.48" />
         </g>
       )}
 
-      {/* 2. Real Insaf Foundation Logo + Bangla Headline Inside the 2D Hospital Wall Poster */}
-      {type === 'ad_hospital_corridor_poster' && (
-        <g transform="translate(460, 148)" pointerEvents="none">
+      {/* Hand-Painted Bangla Shop Name "মিজান স্টোর" on Close-Up Signboard */}
+      {type === 'firti_signboard_closeup' && (
+        <g transform="translate(64, 248)" pointerEvents="none">
           <text
-            x="102"
-            y="40"
+            x="296"
+            y="182"
             textAnchor="middle"
-            fill="#fffaf2"
-            fontSize="21"
+            fill="#faf0d6"
+            fontSize="74"
             fontWeight="800"
             fontFamily="'Li Kaium Simanto Unicode', sans-serif"
+            opacity={interpolate(shotProgress, [0, 0.25], [0.65, 1.0], { extrapolateRight: 'clamp' })}
           >
-            জরুরি রক্তদান
-          </text>
-          <image href={logoUrl} x="56" y="72" width="92" height="92" />
-          <text
-            x="102"
-            y="204"
-            textAnchor="middle"
-            fill="#fffaf2"
-            fontSize="16"
-            fontWeight="800"
-            fontFamily="'Li Kaium Simanto Unicode', sans-serif"
-          >
-            ইনসাফ ফাউন্ডেশন
+            মিজান স্টোর
           </text>
           <text
-            x="102"
-            y="240"
+            x="296"
+            y="264"
             textAnchor="middle"
-            fill="#2b1d17"
-            fontSize="13"
-            fontWeight="800"
+            fill="#e6c882"
+            fontSize="24"
+            fontWeight="700"
             fontFamily="'Li Kaium Simanto Unicode', sans-serif"
           >
-            ২৪ ঘণ্টা মানবতার সেবায়
+            প্রোঃ মোঃ মিজানুর রহমান
           </text>
-        </g>
-      )}
-
-      {/* 3. Live Animated ECG Heartbeat Pulse Dot on Hospital Monitor */}
-      {type === 'ad_hospital_ward_mother' && (
-        <g transform="translate(226, 152)" pointerEvents="none">
-          <circle cx={18 + ecgShift} cy="54" r="4.5" fill="#7dffb2" />
-          <circle cx="136" cy="100" r="4.5" fill="#e6534b" opacity={(0.4 + 0.6 * Math.abs(Math.sin(frame * 0.25))).toFixed(2)} />
-        </g>
-      )}
-
-      {/* 4. Panoramic 7-Volunteer Hero Stage Top Banner Text */}
-      {type === 'ad_volunteers_hero_stage' && (
-        <g pointerEvents="none">
-          <text
-            x="560"
-            y="108"
-            textAnchor="middle"
-            fill="#fffaf2"
-            fontSize="31"
-            fontWeight="800"
-            fontFamily="'Li Kaium Simanto Unicode', sans-serif"
-          >
-            ইনসাফ ফাউন্ডেশন • মানবতার সৈনিক
-          </text>
-        </g>
-      )}
-
-      {/* 5. Clean Blood Donation Awareness Board Text */}
-      {type === 'ad_blood_donation_clean' && (
-        <g pointerEvents="none">
-          <text
-            x="412"
-            y="147"
-            textAnchor="middle"
-            fill="#ffffff"
-            fontSize="15"
-            fontWeight="800"
-            fontFamily="'Li Kaium Simanto Unicode', sans-serif"
-          >
-            বিনা স্বার্থে রক্তদান
-          </text>
-        </g>
-      )}
-
-            {/* 5B. Live 2D Blood Donation Scene (Donor reclining comfortably + symbolic tube + bag filling smoothly!) */}
-      {type === 'ad_blood_donation_clean' && donating && (() => {
-        const fillH = Math.min(62, 26 + Math.round(shotProgress * 36));
-        const fillY = 104 - fillH;
-        const dropPulse = 1 + 0.06 * Math.sin(frame * 0.25);
-        return (
-          <g pointerEvents="none">
-            {/* Reclining Smiling 2D Donor on the Teal Donor Chair */}
-            <g transform="translate(108, 456)">
-              {/* Donor legs stretched comfortably on chair */}
-              <path d="M 196 106 L 372 108 L 372 132 L 194 130 Z" fill="#3b444d" stroke="#2b1d17" strokeWidth="3.2" strokeLinejoin="round" />
-              {/* Shoes */}
-              <ellipse cx="382" cy="118" rx="14" ry="18" fill="#2b211c" stroke="#1a1310" strokeWidth="2.6" />
-              {/* Donor torso reclining back smoothly */}
-              <path d="M 102 36 L 198 94 L 182 128 L 86 72 Z" fill="#4e657a" stroke="#2b1d17" strokeWidth="3.4" strokeLinejoin="round" />
-              {/* Donor smiling upright-supported head resting on chair headrest */}
-              <g transform="translate(90, 20)">
-                <ellipse cx="0" cy="0" rx="34" ry="36" fill="#eed2b5" stroke="#2b1d17" strokeWidth="3.4" />
-                <path d="M -34 -6 C -34 -36, 30 -38, 34 -8 C 20 -20, -16 -22, -34 -6 Z" fill="#261913" stroke="#2b1d17" strokeWidth="2.8" />
-                {/* Eyes & warm confident smile */}
-                <circle cx="-10" cy="-2" r="3.8" fill="#23160e" />
-                <circle cx="12" cy="-2" r="3.8" fill="#23160e" />
-                <path d="M -8 14 Q 2 22 12 14" fill="none" stroke="#2b1d17" strokeWidth="2.8" strokeLinecap="round" />
-              </g>
-              {/* Donor arm resting comfortably on armrest toward IV stand */}
-              <path d="M 148 76 L 266 96" stroke="#2b1d17" strokeWidth="18" strokeLinecap="round" />
-              <path d="M 148 76 L 266 96" stroke="#eed2b5" strokeWidth="11.5" strokeLinecap="round" />
-              {/* Clean white medical bandage patch on forearm (zero graphic needle/gore) */}
-              <rect x="228" y="84" width="22" height="12" rx="3" fill="#ffffff" stroke="#b8252a" strokeWidth="2" transform="rotate(10, 239, 90)" />
-              <circle cx="272" cy="97" r="9.5" fill="#eed2b5" stroke="#2b1d17" strokeWidth="3" />
-            </g>
-
-            {/* Clean Symbolic Crimson Tube curving gently from donor's armrest to hanging blood bag */}
-            <path
-              d="M 352 548 C 430 562, 520 505, 565 400"
-              fill="none"
-              stroke="#c9242b"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-            />
-            {/* Animated Blood Flow Pulse Dot traveling along tube */}
-            <circle
-              cx={(352 + ((frame * 5) % 210)).toFixed(1)}
-              cy={(548 - ((frame * 5) % 210) * 0.68).toFixed(1)}
-              r="3.8"
-              fill="#ff999e"
-              opacity="0.85"
-            />
-
-            {/* Animated Rising Blood Level inside Hanging Bag on Stand (x=565, y=290) */}
-            <g transform="translate(565, 290)">
-              <rect x="-26" y="34" width="52" height="70" rx="8" fill="#fff5f5" />
-              <rect x="-26" y={fillY} width="52" height={fillH} rx="6" fill="#c9242b" />
-              <g transform={`translate(0, 74) scale(${dropPulse.toFixed(3)}) translate(0, -74)`}>
-                <path d="M 0 86 C -14 75, -16 64, -8 60 C -3 58, 0 63, 0 66 C 0 63, 3 58, 8 60 C 16 64, 14 75, 0 86 Z" fill="#ffffff" />
-              </g>
-            </g>
-          </g>
-        );
-      })()}
-
-      {/* 6. LIVE SMALL-TO-BIG GROWING ROSE PLANT & BLOOMING FLOWER (51.03s -> 57.71s continuous!) */}
-      {type === 'ad_blooming_flower_hope' && (() => {
-        // Continuous growth progress across s17 (49.57-52.99) & s18 (52.99-56.27): 0.0 -> 1.0
-        const growP = Math.max(0, Math.min(1, (sec - 51.03) / 6.2));
-        const plantScale = 0.24 + 0.84 * Math.pow(growP, 0.85); // grows smoothly from tiny 0.24x sapling -> full 1.08x tall tree/plant!
-        const stemSway = Math.sin(frame * 0.08) * (1.2 + growP * 1.4);
-        const leaf1Scale = Math.max(0, Math.min(1, (growP - 0.14) / 0.30));
-        const leaf2Scale = Math.max(0, Math.min(1, (growP - 0.32) / 0.30));
-        const budOpenP = Math.max(0, Math.min(1, (growP - 0.44) / 0.48));
-        // Flower color warms from dry wilted brown-red -> vibrant living crimson!
-        const outerPetalCol = budOpenP < 0.35 ? '#8f4c3e' : '#b8252a';
-        const innerPetalCol = budOpenP < 0.35 ? '#a85d4d' : '#e6454b';
-        const droopAngle = (1 - budOpenP) * 26; // starts slightly wilted/drooping, then lifts tall & proud!
-        const outerPetalSpread = 0.42 + 0.58 * budOpenP;
-
-        return (
-          <g pointerEvents="none">
-            {/* Soft golden life-aura expanding behind the growing plant */}
-            <circle
-              cx="360"
-              cy={704 - 330 * plantScale}
-              r={(45 + 115 * budOpenP).toFixed(1)}
-              fill="#fff5cc"
-              opacity={(0.12 + 0.34 * budOpenP).toFixed(2)}
-            />
-
-            {/* Anchored at soil base (360, 706) so the plant grows organically UPWARD from small to big! */}
-            <g transform={`translate(360, 706) rotate(${stemSway.toFixed(2)}) scale(${plantScale.toFixed(3)}) translate(-360, -706)`}>
-              {/* Main Stem */}
-              <path
-                d="M 360 706 Q 350 565 360 398"
-                fill="none"
-                stroke="#36662c"
-                strokeWidth="12"
-                strokeLinecap="round"
-              />
-              {/* Lower Pair of Leaves unfurling */}
-              <g transform={`translate(356, 608) scale(${leaf1Scale.toFixed(3)}) translate(-356, -608)`}>
-                <path d="M 356 608 Q 282 572 262 522 Q 322 536 356 588 Z" fill="#4f8a3d" stroke="#25471c" strokeWidth="3.8" />
-                <path d="M 358 594 Q 432 558 452 508 Q 392 522 358 574 Z" fill="#4f8a3d" stroke="#25471c" strokeWidth="3.8" />
-              </g>
-              {/* Upper Pair of Leaves unfurling */}
-              <g transform={`translate(358, 518) scale(${leaf2Scale.toFixed(3)}) translate(-358, -518)`}>
-                <path d="M 358 518 Q 294 484 278 442 Q 330 456 358 500 Z" fill="#599944" stroke="#25471c" strokeWidth="3.5" />
-                <path d="M 360 502 Q 424 468 440 426 Q 388 440 360 484 Z" fill="#599944" stroke="#25471c" strokeWidth="3.5" />
-              </g>
-
-              {/* Top Rose Bud -> Lifting Upright & Blooming Full Radiant Rose! */}
-              <g transform={`translate(360, 398) rotate(${droopAngle.toFixed(1)})`}>
-                {/* Green Sepal Cup */}
-                <path d="M -22 8 Q 0 24 22 8 L 0 -16 Z" fill="#3a702f" stroke="#22451b" strokeWidth="3" />
-                {/* Outer Petals Spreading Open */}
-                <g transform={`scale(${outerPetalSpread.toFixed(3)}) translate(0, -34)`}>
-                  <circle cx="-44" cy="-8" r="44" fill={outerPetalCol} stroke="#591216" strokeWidth="3.8" />
-                  <circle cx="44" cy="-8" r="44" fill={outerPetalCol} stroke="#591216" strokeWidth="3.8" />
-                  <circle cx="0" cy="-40" r="46" fill="#c92a30" stroke="#591216" strokeWidth="3.8" />
-                  <circle cx="-24" cy="20" r="42" fill="#d9363c" stroke="#591216" strokeWidth="3.8" />
-                  <circle cx="24" cy="20" r="42" fill="#d9363c" stroke="#591216" strokeWidth="3.8" />
-                </g>
-                {/* Core Rose Center */}
-                <g transform={`translate(0, -28) scale(${(0.70 + 0.34 * budOpenP).toFixed(3)})`}>
-                  <circle cx="0" cy="0" r="34" fill={innerPetalCol} stroke="#591216" strokeWidth="3.5" />
-                  <path
-                    d="M -16 -4 C -8 -20, 16 -16, 14 4 C 12 18, -12 20, -14 6"
-                    fill="none"
-                    stroke="#fff0f0"
-                    strokeWidth="3.5"
-                    strokeLinecap="round"
-                    opacity={(0.35 + 0.55 * budOpenP).toFixed(2)}
-                  />
-                </g>
-              </g>
-            </g>
-
-            {/* Floating Golden Sparkles of New Life once bloom opens */}
-            {budOpenP > 0.35 && (
-              <g fill="#fff8cc" opacity={((budOpenP - 0.35) * 1.4).toFixed(2)}>
-                <circle cx={260 + Math.sin(frame * 0.12) * 10} cy={310 - ((frame * 1.2) % 45)} r="4.5" />
-                <circle cx={462 + Math.cos(frame * 0.10) * 10} cy={335 - ((frame * 1.0 + 18) % 45)} r="4" />
-                <circle cx={310 + Math.sin(frame * 0.14) * 8} cy={260 - ((frame * 1.3 + 25) % 40)} r="3.5" />
-                <circle cx={420 + Math.cos(frame * 0.13) * 8} cy={275 - ((frame * 1.1 + 10) % 40)} r="4" />
-              </g>
-            )}
-          </g>
-        );
-      })()}
-      {/* 7. Subtle Twinkling Night Stars & Road Motion Glow on ad_day_night_rush */}
-      {type === 'ad_day_night_rush' && (
-        <g pointerEvents="none">
-          <circle cx="425" cy="95" r="4" fill="#fff8d6" opacity={(0.45 + 0.55 * Math.abs(Math.sin(frame * 0.16))).toFixed(2)} />
-          <circle cx="635" cy="108" r="4" fill="#fff8d6" opacity={(0.45 + 0.55 * Math.abs(Math.cos(frame * 0.14))).toFixed(2)} />
-          <circle cx="480" cy="155" r="3.2" fill="#fff8d6" opacity={(0.40 + 0.60 * Math.abs(Math.sin(frame * 0.19 + 1.2))).toFixed(2)} />
-        </g>
-      )}
-
-      {/* 8. Soft Morning Sunbeam Pulse on ad_happy_family_ward */}
-      {type === 'ad_happy_family_ward' && (
-        <g pointerEvents="none">
-          <polygon
-            points="466,96 678,96 520,645 260,645"
-            fill="#fff7cf"
-            opacity={(0.12 + 0.05 * Math.sin(frame * 0.10)).toFixed(3)}
-          />
         </g>
       )}
     </g>

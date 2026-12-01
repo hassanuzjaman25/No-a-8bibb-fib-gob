@@ -1,12 +1,12 @@
 {
-  "name": "insaf-foundation-roktodan-ad",
+  "name": "firti-ticket-part1",
   "version": "1.0.0",
-  "description": "Insaf Foundation Blood Donation 2D Promotional Ad (v6.55: 9 Distinct Library Characters, Real Logo Big Pop-Up & Poster, Panoramic 1120x900 7-Volunteer Hero Glide, Upright Heads, Eye-Gaze, Blooming Rose, Balanced Soft SFX, Voice 150% + BGM 5%)",
+  "description": "Firti Ticket Part 1 — 2D Sepia Bangla Story Video (v6.57: Architectural Houses, 3-Tone Scalloped Trees, Panoramic 1120x900 Courtyard Glides, Upright Heads, Speaker Eye-Gaze, Dripping Tears, Living Birds/Poultry, Balanced Soft SFX, Voice 150% + BGM 5%)",
   "private": true,
   "scripts": {
     "start": "remotion studio",
-    "render": "npx remotion render src/index.ts Main out/insaf_foundation_roktodan_ad.mp4 --codec=h264 --crf=18",
-    "render-draft": "npx remotion render src/index.ts Main out/insaf_foundation_roktodan_ad_draft.mp4 --scale=0.5 --codec=h264 --crf=26"
+    "render": "npx remotion render src/index.ts Main out/firti_ticket_part1.mp4 --codec=h264 --crf=18",
+    "render-draft": "npx remotion render src/index.ts Main out/firti_ticket_part1_draft.mp4 --scale=0.5 --codec=h264 --crf=26"
   },
   "dependencies": {
     "@remotion/cli": "4.0.220",

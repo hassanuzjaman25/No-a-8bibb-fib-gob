@@ -3,7 +3,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoCon
 import { SHOTS_FULL } from './fullData';
 import { Background } from './Backgrounds';
 import { Character } from './Characters';
-import { BloodBagSidePopup, BrandLogoPopup, BrandOutroCard, PopupCard, SpeechBubble, Watermark } from './Overlays';
+import { PopupCard, SpeechBubble, Watermark } from './Overlays';
 
 export const FullVideo: React.FC = () => {
   const frame = useCurrentFrame();
@@ -26,8 +26,8 @@ export const FullVideo: React.FC = () => {
 
   const bgChangedIn = Boolean(prevShot && prevShot.bg !== shot.bg);
   const bgChangedOut = Boolean(nextShot && nextShot.bg !== shot.bg);
-  const fadeInAlpha = bgChangedIn ? Math.max(0, 1 - localFrame / 8) * 0.68 : 0;
-  const fadeOutAlpha = bgChangedOut && framesRemaining <= 5 ? ((5 - framesRemaining) / 5) * 0.68 : 0;
+  const fadeInAlpha = bgChangedIn ? Math.max(0, 1 - localFrame / 8) * 0.72 : 0;
+  const fadeOutAlpha = bgChangedOut && framesRemaining <= 5 ? ((5 - framesRemaining) / 5) * 0.72 : 0;
   const transitionDim = Math.max(fadeInAlpha, fadeOutAlpha);
 
   const ease =
@@ -39,15 +39,15 @@ export const FullVideo: React.FC = () => {
   const targetZoom = shot.zoom ?? 1.0;
   const curZoom = fromZoom + (targetZoom - fromZoom) * ease;
 
-  const fromFX = shot.fromFocusX ?? 360;
-  const targetFX = shot.focusX ?? 360;
+  const fromFX = shot.fromFocusX ?? (shot.bg === 'firti_courtyard_panoramic' ? 560 : 360);
+  const targetFX = shot.focusX ?? (shot.bg === 'firti_courtyard_panoramic' ? 560 : 360);
   const fromFY = shot.fromFocusY ?? 475;
   const targetFY = shot.focusY ?? 475;
 
   const rawFocusX = fromFX + (targetFX - fromFX) * ease;
   const rawFocusY = fromFY + (targetFY - fromFY) * ease;
 
-  const stageW = shot.bg === 'ad_volunteers_hero_stage' ? 1120 : 720;
+  const stageW = shot.bg === 'firti_courtyard_panoramic' ? 1120 : 720;
   const minFX = 360 / curZoom;
   const maxFX = stageW - minFX;
   const minFY = 450 / curZoom;
@@ -61,33 +61,18 @@ export const FullVideo: React.FC = () => {
   const activePopup = shot.popups?.find((p) => sec >= p.start && sec < p.end);
   const popupLocalFrame = activePopup ? Math.max(0, frame - Math.round(activePopup.start * fps)) : 0;
 
-  const activeLogo = shot.logoPopup && sec >= shot.logoPopup.start && sec < shot.logoPopup.end ? shot.logoPopup : null;
-  const logoLocalFrame = activeLogo ? Math.max(0, frame - Math.round(activeLogo.start * fps)) : 0;
-
-  const activeBag = shot.bloodBagPopup && sec >= shot.bloodBagPopup.start && sec < shot.bloodBagPopup.end ? shot.bloodBagPopup : null;
-  const bagLocalFrame = activeBag ? Math.max(0, frame - Math.round(activeBag.start * fps)) : 0;
-
   const allSfxEvents = useMemo(() => {
     const events: { file: string; from: number; volume: number }[] = [];
     for (const sh of SHOTS_FULL) {
-      if (sh.bloodBagPopup) {
-        events.push({ file: 'pop.wav', from: Math.round(sh.bloodBagPopup.start * fps), volume: 0.20 });
-      }
-      if (sh.logoPopup) {
-        events.push({ file: 'pop.wav', from: Math.round(sh.logoPopup.start * fps), volume: 0.22 });
-      }
       if (sh.bubbles) {
         for (const b of sh.bubbles) {
-          events.push({ file: 'pop.wav', from: Math.round(b.start * fps), volume: 0.20 });
+          events.push({ file: 'pop.wav', from: Math.round(b.start * fps), volume: 0.19 });
         }
       }
       if (sh.popups) {
         for (const p of sh.popups) {
-          events.push({ file: 'pop.wav', from: Math.round(p.start * fps), volume: 0.20 });
+          events.push({ file: 'pop.wav', from: Math.round(p.start * fps), volume: 0.19 });
         }
-      }
-      if (sh.ctaLines && sh.ctaLines.length > 0) {
-        events.push({ file: 'pop.wav', from: Math.round(sh.start * fps), volume: 0.20 });
       }
       if (sh.sfx) {
         for (const fx of sh.sfx) {
@@ -101,7 +86,7 @@ export const FullVideo: React.FC = () => {
   const fontUrl = staticFile('Li Kaium Simanto Unicode.ttf');
 
   return (
-    <AbsoluteFill style={{ backgroundColor: '#1a1210' }}>
+    <AbsoluteFill style={{ backgroundColor: '#1a130c' }}>
       <style>
         {`
           @font-face {
@@ -125,14 +110,20 @@ export const FullVideo: React.FC = () => {
 
       <svg viewBox="0 0 720 900" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <radialGradient id="adVignette" cx="50%" cy="50%" r="74%">
-            <stop offset="62%" stopColor="#000000" stopOpacity="0" />
-            <stop offset="100%" stopColor="#1c110e" stopOpacity={shot.darkVignette ? 0.38 : 0.22} />
+          <radialGradient id="sepiaVignette" cx="50%" cy="50%" r="74%">
+            <stop offset="60%" stopColor="#000000" stopOpacity="0" />
+            <stop offset="100%" stopColor="#1c130b" stopOpacity={shot.darkVignette ? 0.44 : 0.24} />
           </radialGradient>
         </defs>
 
         <g transform={`translate(360, 450) scale(${curZoom}) translate(${-curFocusX}, ${-curFocusY})`}>
-          <Background type={shot.bg} frame={frame} sec={sec} shotProgress={shotProgress} donating={Boolean(shot.donating)} />
+          <Background
+            type={shot.bg}
+            frame={frame}
+            sec={sec}
+            shotProgress={shotProgress}
+            afternoonTint={Boolean(shot.afternoonTint)}
+          />
           {[...shot.chars]
             .sort((a, b) => (a.bottom ?? 760) - (b.bottom ?? 760))
             .map((c, idx) => (
@@ -166,25 +157,9 @@ export const FullVideo: React.FC = () => {
           />
         )}
 
-        {activeBag && (
-          <BloodBagSidePopup label={activeBag.label} side={activeBag.side} localFrame={bagLocalFrame} />
-        )}
-
-        {activeLogo && (
-          <BrandLogoPopup
-            title={activeLogo.title}
-            subtitle={activeLogo.subtitle}
-            localFrame={logoLocalFrame}
-          />
-        )}
-
-        {shot.ctaLines && shot.ctaLines.length > 0 && (
-          <BrandOutroCard lines={shot.ctaLines} localFrame={localFrame} />
-        )}
-
-        <rect width="720" height="900" fill="url(#adVignette)" pointerEvents="none" />
+        <rect width="720" height="900" fill="url(#sepiaVignette)" pointerEvents="none" />
         {transitionDim > 0.01 && (
-          <rect width="720" height="900" fill="#1a1210" opacity={transitionDim} pointerEvents="none" />
+          <rect width="720" height="900" fill="#1a130c" opacity={transitionDim} pointerEvents="none" />
         )}
         <Watermark frame={frame} totalFrames={durationInFrames} />
       </svg>

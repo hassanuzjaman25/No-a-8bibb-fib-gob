@@ -10,6 +10,11 @@ name: Render Remotion Video (Repo + ZIP)
 #     ওয়ার্কফ্লো নিজে চলবে না (নইলে প্রথম ফাইল এডিট করলেই
 #     অর্ধেক-এডিট করা প্রজেক্ট রেন্ডার হয়ে যেত)। এডিট শেষ হলে
 #     Actions ট্যাবে গিয়ে Run workflow চাপলেই চলবে।
+#
+# Run workflow চাপলে ড্রপডাউনে ৩টা অপশন আসবে:
+#   stills = প্রতি শটের ছবি (WebP ZIP) — ZIP পুশ করলেও এটাই চলে
+#   video  = ফুল ভিডিও রেন্ডার (1080×1350, video.mp4)
+#   draft  = ড্রাফ্ট ভিডিও রেন্ডার (720×900, দ্রুত প্রিভিউ, video-draft.mp4)
 # ============================================================
 
 on:
@@ -19,13 +24,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'কী চালাতে চান?'
+        description: 'কী চালাতে চান? stills = ছবি (WebP ZIP), video = ফুল ভিডিও রেন্ডার, draft = দ্রুত ড্রাফ্ট ভিডিও'
         required: true
-        default: 'grid'
+        default: 'stills'
         type: choice
         options:
-          - grid
-          - full
+          - stills
+          - video
+          - draft
 
 jobs:
   render:
@@ -148,7 +154,7 @@ jobs:
       #   থেকে না হলে (পুরোনো Remotion) src/index.ts দিয়ে আবার চেষ্টা হবে।
       # ==========================================
       - name: Step 2 - Generate Stills
-        if: ${{ (github.event.inputs.mode || 'grid') == 'grid' }}
+        if: ${{ (github.event.inputs.mode || 'stills') == 'stills' }}
         working-directory: ${{ steps.find_project.outputs.project_dir }}
         run: |
           pip install -q pillow
@@ -280,14 +286,25 @@ jobs:
           EOF
 
       # ==========================================
-      # ধাপ ৩: ফুল ভিডিও রেন্ডার
+      # ধাপ ৩: ফুল ভিডিও রেন্ডার (video অপশন)
       # ==========================================
-      - name: Step 3 - Render Full Video
-        if: ${{ github.event.inputs.mode == 'full' }}
+      - name: Step 3 - Render Video (Full)
+        if: ${{ github.event.inputs.mode == 'video' }}
         working-directory: ${{ steps.find_project.outputs.project_dir }}
         run: |
           mkdir -p out
           npx remotion render build Main out/video.mp4 --log=error || npx remotion render src/index.ts Main out/video.mp4 --log=error
+
+      # ==========================================
+      # ধাপ ৩.৫: ড্রাফ্ট ভিডিও রেন্ডার (draft অপশন)
+      # — 720×900 ছোট সাইজে দ্রুত প্রিভিউ; ফাইনাল চাইলে video অপশন।
+      # ==========================================
+      - name: Step 3.5 - Render Draft Video (fast preview)
+        if: ${{ github.event.inputs.mode == 'draft' }}
+        working-directory: ${{ steps.find_project.outputs.project_dir }}
+        run: |
+          mkdir -p out
+          npx remotion render build Main out/video-draft.mp4 --scale=0.6667 --crf=23 --log=error || npx remotion render src/index.ts Main out/video-draft.mp4 --scale=0.6667 --crf=23 --log=error
 
       # ==========================================
       # ধাপ ৪: স্টিল WebP গুলো ভার্সন-নামের ZIP-এ ভরা (ফ্ল্যাট — s01.webp, s02.webp...)
@@ -358,7 +375,7 @@ jobs:
             সোর্স ZIP থেকে স্টিল / ভিডিও রেন্ডার করা হয়েছে।
             ৩টি মূল ফাইল (Backgrounds / fullData / Characters) আলাদা ZIP-এ আছে।
             project/ ফোল্ডারে গিটহাবেই এডিট করা যাবে (github.dev) — এডিট শেষে Actions থেকে Run workflow চাপতে হবে।
-            Mode: ${{ github.event.inputs.mode || 'grid' }}
+            Mode: ${{ github.event.inputs.mode || 'stills' }} (stills = ছবি, video = ফুল ভিডিও, draft = ড্রাফ্ট ভিডিও)
             Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           fail_on_unmatched_files: false
           files: |

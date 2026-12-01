@@ -313,7 +313,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "caller",
-        "x": 265,
+        "x": 210,
         "bottom": 765,
         "expr": "worried",
         "pose": "stand",
@@ -322,12 +322,12 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "borshon",
-        "x": 455,
+        "x": 510,
         "bottom": 765,
         "expr": "warm",
         "pose": "walk",
-        "walkFromX": 520,
-        "walkToX": 455,
+        "walkFromX": 580,
+        "walkToX": 510,
         "facing": "left",
         "lookX": -3.5
       }
@@ -342,9 +342,9 @@ export const SHOTS_FULL: FullShot[] = [
     "zoom": 1.04,
     "fromFocusX": 350,
     "focusX": 360,
-    "fromFocusY": 495,
-    "focusY": 475,
-    "note": "ব্র্যান্ডের নাম বলার সাথে সাথে বড় করে ইনসাফ ফাউন্ডেশনের আসল লোগো পপ-আপ!"
+    "fromFocusY": 505,
+    "focusY": 510,
+    "note": "ব্র্যান্ডের নাম বলার সাথে সাথে বড় করে ইনসাফ ফাউন্ডেশনের আসল লোগো পপ-আপ! লোগো যাতে মুখ না ঢাকে তাই ফোকাস এবং পজিশন আপডেট করা হয়েছে।"
   },
   {
     "id": "s06",
@@ -411,7 +411,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "বাবা, আমার এক ব্যাগ রক্ত লাগবে...",
         "y": 148,
-        "speakerX": 465,
+        "speakerX": 515,
         "start": 20.7,
         "end": 23.5
       }
@@ -457,7 +457,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "text": "আমার মা খুব অসুস্থ...",
         "y": 148,
-        "speakerX": 465,
+        "speakerX": 515,
         "start": 23.6,
         "end": 25.55
       }
@@ -839,7 +839,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "borshon",
-        "x": 150,
+        "x": 260,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -848,7 +848,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "rana",
-        "x": 288,
+        "x": 360,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -857,7 +857,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "rakibul",
-        "x": 424,
+        "x": 460,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -875,7 +875,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nirob",
-        "x": 696,
+        "x": 660,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -884,7 +884,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "israfil",
-        "x": 832,
+        "x": 760,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -893,7 +893,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "yasin",
-        "x": 968,
+        "x": 860,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -1063,7 +1063,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "borshon",
-        "x": 150,
+        "x": 260,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -1072,7 +1072,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "rana",
-        "x": 288,
+        "x": 360,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -1081,7 +1081,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "rakibul",
-        "x": 424,
+        "x": 460,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -1099,7 +1099,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nirob",
-        "x": 696,
+        "x": 660,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -1108,7 +1108,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "israfil",
-        "x": 832,
+        "x": 760,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -1117,7 +1117,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "yasin",
-        "x": 968,
+        "x": 860,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -1151,7 +1151,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "key": "borshon",
-        "x": 150,
+        "x": 260,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -1160,7 +1160,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "rana",
-        "x": 288,
+        "x": 360,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -1169,7 +1169,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "rakibul",
-        "x": 424,
+        "x": 460,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -1187,7 +1187,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "nirob",
-        "x": 696,
+        "x": 660,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -1196,7 +1196,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "israfil",
-        "x": 832,
+        "x": 760,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",
@@ -1205,7 +1205,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "key": "yasin",
-        "x": 968,
+        "x": 860,
         "bottom": 760,
         "scale": 0.94,
         "expr": "warm",

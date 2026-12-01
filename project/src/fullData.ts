@@ -658,7 +658,7 @@ export const SHOTS_FULL: FullShot[] = [
   {
     "id": "s10",
     "start": 30.5,
-    "end": 34.1,
+    "end": 34.18,
     "bg": "ad_hospital_corridor_poster",
     "darkVignette": false,
     "chars": [
@@ -683,7 +683,7 @@ export const SHOTS_FULL: FullShot[] = [
         "kind": "badge",
         "text": "হসপিটালের দেয়ালের পোস্টার",
         "start": 31.38,
-        "end": 34.05
+        "end": 34.14
       }
     ],
     "fromZoom": 1.08,
@@ -696,20 +696,20 @@ export const SHOTS_FULL: FullShot[] = [
   },
   {
     "id": "s11",
-    "start": 34.1,
-    "end": 38.37,
+    "start": 34.18,
+    "end": 37.8,
     "bg": "ad_hospital_corridor_poster",
     "darkVignette": false,
     "sfx": [
       {
         "file": "whoosh.wav",
-        "at": 34.15,
+        "at": 34.25,
         "volume": 0.12
       },
       {
         "file": "footsteps.wav",
         "at": 35.4,
-        "volume": 0.14
+        "volume": 0.13
       }
     ],
     "chars": [
@@ -746,10 +746,10 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "popups": [
       {
-        "kind": "year",
-        "text": "সাথে সাথে ছুটে যান স্বেচ্ছাসেবীরা!",
-        "start": 35.35,
-        "end": 38.3
+        "kind": "badge",
+        "text": "কোনো কিছু না ভেবেই...",
+        "start": 35.45,
+        "end": 37.75
       }
     ],
     "fromZoom": 1.0,
@@ -758,114 +758,82 @@ export const SHOTS_FULL: FullShot[] = [
     "focusX": 360,
     "fromFocusY": 475,
     "focusY": 475,
-    "note": "কোনো কিছু না ভেবেই সাথে সাথে ছুটে যান..."
+    "note": "ঠিক তখনই, কোনো কিছু না ভেবেই স্বেচ্ছাসেবীরা বের হয়ে পড়েন"
   },
   {
     "id": "s12",
-    "start": 38.37,
-    "end": 40.69,
-    "bg": "ad_volunteers_hero_stage",
+    "start": 37.8,
+    "end": 40.7,
+    "bg": "ad_day_night_rush",
     "darkVignette": false,
+    "sfx": [
+      {
+        "file": "whoosh.wav",
+        "at": 37.85,
+        "volume": 0.11
+      },
+      {
+        "file": "footsteps.wav",
+        "at": 38.1,
+        "volume": 0.14
+      }
+    ],
     "chars": [
       {
         "key": "borshon",
-        "x": 150,
-        "bottom": 760,
-        "scale": 0.94,
+        "x": 240,
+        "bottom": 765,
+        "scale": 0.96,
         "expr": "warm",
-        "pose": "stand",
+        "pose": "walk",
+        "walkFromX": 115,
+        "walkToX": 345,
         "facing": "right"
       },
       {
         "key": "rana",
-        "x": 288,
-        "bottom": 760,
-        "scale": 0.94,
+        "x": 370,
+        "bottom": 765,
+        "scale": 0.96,
         "expr": "warm",
-        "pose": "stand",
+        "pose": "walk",
+        "walkFromX": 245,
+        "walkToX": 475,
         "facing": "right"
-      },
-      {
-        "key": "rakibul",
-        "x": 424,
-        "bottom": 760,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "shanto",
-        "x": 560,
-        "bottom": 760,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "nirob",
-        "x": 696,
-        "bottom": 760,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left"
-      },
-      {
-        "key": "israfil",
-        "x": 832,
-        "bottom": 760,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left"
       },
       {
         "key": "yasin",
-        "x": 968,
-        "bottom": 760,
-        "scale": 0.94,
+        "x": 500,
+        "bottom": 765,
+        "scale": 0.96,
         "expr": "warm",
-        "pose": "stand",
-        "facing": "left"
+        "pose": "walk",
+        "walkFromX": 375,
+        "walkToX": 605,
+        "facing": "right"
       }
     ],
     "popups": [
       {
-        "kind": "volunteer",
-        "text": "বর্ষণ ভাই",
-        "start": 38.38,
-        "end": 39.09,
-        "y": 805
-      },
-      {
-        "kind": "volunteer",
-        "text": "রানা ভাই",
-        "start": 39.1,
-        "end": 39.81,
-        "y": 805
-      },
-      {
-        "kind": "volunteer",
-        "text": "রাকিবুল ভাই",
-        "start": 39.82,
-        "end": 40.68,
+        "kind": "year",
+        "text": "রাত-দিন উপেক্ষা করে • ২৪ ঘণ্টা সেবায়",
+        "start": 38.05,
+        "end": 40.65,
         "y": 805
       }
     ],
-    "fromZoom": 1.22,
-    "zoom": 1.22,
-    "fromFocusX": 295,
-    "focusX": 455,
-    "fromFocusY": 525,
-    "focusY": 525,
-    "note": "প্যানোরামিক গ্লাইড ১: বর্ষণ ভাই → রানা ভাই → রাকিবুল ভাই"
+    "fromZoom": 1.0,
+    "zoom": 1.08,
+    "fromFocusX": 360,
+    "focusX": 375,
+    "fromFocusY": 475,
+    "focusY": 475,
+    "note": "দিন থেকে রাতের স্প্লিট রাস্তায় রাত-দিন উপেক্ষা করে ছুটে যাচ্ছেন স্বেচ্ছাসেবীরা!"
   },
   {
     "id": "s13",
-    "start": 40.69,
-    "end": 43.01,
+    "start": 40.7,
+    "end": 44.8,
     "bg": "ad_volunteers_hero_stage",
     "darkVignette": false,
     "chars": [
@@ -936,135 +904,27 @@ export const SHOTS_FULL: FullShot[] = [
     "popups": [
       {
         "kind": "volunteer",
-        "text": "শান্ত ভাই",
-        "start": 40.7,
-        "end": 41.49,
-        "y": 805
-      },
-      {
-        "kind": "volunteer",
-        "text": "নীরব ভাই",
-        "start": 41.5,
-        "end": 42.29,
-        "y": 805
-      },
-      {
-        "kind": "volunteer",
-        "text": "ইসরাফিল ভাই",
-        "start": 42.3,
-        "end": 43.01,
+        "text": "নিবেদিতপ্রাণ রক্তযোদ্ধা • ইনসাফ ফাউন্ডেশন",
+        "start": 40.95,
+        "end": 44.72,
         "y": 805
       }
     ],
-    "fromZoom": 1.22,
-    "zoom": 1.22,
-    "fromFocusX": 455,
-    "focusX": 705,
-    "fromFocusY": 525,
-    "focusY": 525,
-    "note": "প্যানোরামিক গ্লাইড ২: শান্ত ভাই → নীরব ভাই → ইসরাফিল ভাই"
+    "fromZoom": 1.18,
+    "zoom": 1.02,
+    "fromFocusX": 340,
+    "focusX": 560,
+    "fromFocusY": 515,
+    "focusY": 485,
+    "note": "প্যানোরামিক গ্লাইডে ইনসাফ ফাউন্ডেশনের একঝাঁক নিবেদিতপ্রাণ রক্তযোদ্ধা!"
   },
   {
     "id": "s14",
-    "start": 43.01,
-    "end": 45.17,
-    "bg": "ad_volunteers_hero_stage",
-    "darkVignette": false,
-    "chars": [
-      {
-        "key": "borshon",
-        "x": 150,
-        "bottom": 760,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "rana",
-        "x": 288,
-        "bottom": 760,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "rakibul",
-        "x": 424,
-        "bottom": 760,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "shanto",
-        "x": 560,
-        "bottom": 760,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "right"
-      },
-      {
-        "key": "nirob",
-        "x": 696,
-        "bottom": 760,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left"
-      },
-      {
-        "key": "israfil",
-        "x": 832,
-        "bottom": 760,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left"
-      },
-      {
-        "key": "yasin",
-        "x": 968,
-        "bottom": 760,
-        "scale": 0.94,
-        "expr": "warm",
-        "pose": "stand",
-        "facing": "left"
-      }
-    ],
-    "popups": [
-      {
-        "kind": "volunteer",
-        "text": "ইসরাফিল ভাই",
-        "start": 43.01,
-        "end": 43.85,
-        "y": 805
-      },
-      {
-        "kind": "volunteer",
-        "text": "এবং ইয়াসিন ভাই",
-        "start": 43.88,
-        "end": 45.15,
-        "y": 805
-      }
-    ],
-    "fromZoom": 1.22,
-    "zoom": 1.18,
-    "fromFocusX": 705,
-    "focusX": 825,
-    "fromFocusY": 525,
-    "focusY": 515,
-    "note": "প্যানোরামিক গ্লাইড ৩: ইয়াসিন ভাই!"
-  },
-  {
-    "id": "s15",
-    "start": 45.17,
-    "end": 47.4,
+    "start": 44.8,
+    "end": 48.15,
     "bg": "ad_blood_donation_clean",
     "darkVignette": false,
+    "donating": true,
     "chars": [
       {
         "key": "extra_nurse",
@@ -1080,40 +940,42 @@ export const SHOTS_FULL: FullShot[] = [
     "popups": [
       {
         "kind": "badge",
-        "text": "বিনা স্বার্থে নিজের রক্তদান",
-        "start": 45.3,
-        "end": 47.35
+        "text": "নিঃস্বার্থ রক্তদান",
+        "start": 45.25,
+        "end": 48.08,
+        "y": 790
       }
     ],
     "fromZoom": 1.0,
-    "zoom": 1.06,
+    "zoom": 1.08,
     "fromFocusX": 360,
-    "focusX": 360,
+    "focusX": 350,
     "fromFocusY": 475,
-    "focusY": 475,
-    "note": "বিনা স্বার্থে নিজের রক্তদান (ডোনার + নার্স)",
-    "donating": true
+    "focusY": 485,
+    "note": "নিজের কোনো স্বার্থ ছাড়াই, বুকের তাজা রক্ত দান"
   },
   {
-    "id": "s16",
-    "start": 47.4,
-    "end": 49.57,
-    "bg": "ad_blood_donation_clean",
+    "id": "s15",
+    "start": 48.15,
+    "end": 51.03,
+    "bg": "ad_happy_family_ward",
     "darkVignette": false,
     "chars": [
       {
-        "key": "yasin",
-        "x": 285,
-        "bottom": 760,
+        "key": "caller",
+        "x": 448,
+        "bottom": 768,
+        "scale": 0.96,
         "expr": "happy",
         "pose": "stand",
-        "facing": "right",
-        "lookX": 3.5
+        "facing": "left",
+        "lookX": -3.5
       },
       {
-        "key": "caller",
-        "x": 455,
-        "bottom": 760,
+        "key": "borshon",
+        "x": 572,
+        "bottom": 768,
+        "scale": 0.96,
         "expr": "happy",
         "pose": "stand",
         "facing": "left",
@@ -1122,31 +984,31 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "popups": [
       {
-        "kind": "items",
-        "text": "অসহায় মানুষের পাশে",
-        "start": 47.85,
-        "end": 49.52
+        "kind": "year",
+        "text": "হাসি ফোটে অসহায় পরিবারের মুখে",
+        "start": 48.45,
+        "end": 50.98,
+        "y": 805
       }
     ],
-    "fromZoom": 1.06,
-    "zoom": 1.12,
+    "fromZoom": 1.0,
+    "zoom": 1.08,
     "fromFocusX": 360,
-    "focusX": 360,
+    "focusX": 345,
     "fromFocusY": 475,
-    "focusY": 475,
-    "note": "তারা দাঁড়িয়েছেন অসহায় মানুষের পাশে",
-    "donating": false
+    "focusY": 480,
+    "note": "রোদঝলমলে ওয়ার্ডে সুস্থ হয়ে হাসিমুখে বসে থাকা মা ও কৃতজ্ঞ পরিবার!"
   },
   {
-    "id": "s17",
-    "start": 49.57,
-    "end": 52.99,
+    "id": "s16",
+    "start": 51.03,
+    "end": 54.11,
     "bg": "ad_blooming_flower_hope",
     "darkVignette": false,
     "sfx": [
       {
         "file": "morning_birds.wav",
-        "at": 49.7,
+        "at": 51.15,
         "volume": 0.08
       }
     ],
@@ -1155,8 +1017,8 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "kind": "badge",
         "text": "রক্তদান শুধু রক্ত দেওয়া নয়",
-        "start": 50.65,
-        "end": 52.95,
+        "start": 52.05,
+        "end": 54.05,
         "y": 785
       }
     ],
@@ -1166,12 +1028,12 @@ export const SHOTS_FULL: FullShot[] = [
     "focusX": 360,
     "fromFocusY": 450,
     "focusY": 445,
-    "note": "ছোট শুকনো চারাগাছ ধীরে ধীরে বেড়ে উঠছে (রক্তদান শুধু রক্ত দেওয়া নয়)"
+    "note": "ছোট শুকনো চারাগাছ ধীরে ধীরে বেড়ে উঠছে"
   },
   {
-    "id": "s18",
-    "start": 52.99,
-    "end": 56.27,
+    "id": "s17",
+    "start": 54.11,
+    "end": 57.71,
     "bg": "ad_blooming_flower_hope",
     "darkVignette": false,
     "chars": [],
@@ -1179,8 +1041,8 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "kind": "year",
         "text": "শুকিয়ে যাওয়া ফুলকে নতুন জীবন দেওয়া",
-        "start": 53.25,
-        "end": 56.2,
+        "start": 54.55,
+        "end": 57.65,
         "y": 785
       }
     ],
@@ -1193,9 +1055,9 @@ export const SHOTS_FULL: FullShot[] = [
     "note": "চারাগাছটি বড় হয়ে তাজা লাল গোলাপ ফুটে উঠছে!"
   },
   {
-    "id": "s19",
-    "start": 56.27,
-    "end": 59.79,
+    "id": "s18",
+    "start": 57.71,
+    "end": 61.15,
     "bg": "ad_volunteers_hero_stage",
     "darkVignette": false,
     "chars": [
@@ -1267,8 +1129,8 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "kind": "badge",
         "text": "আসুন, মহৎ কাজে এগিয়ে আসি",
-        "start": 56.45,
-        "end": 59.72,
+        "start": 57.95,
+        "end": 61.08,
         "y": 805
       }
     ],
@@ -1281,9 +1143,9 @@ export const SHOTS_FULL: FullShot[] = [
     "note": "৭ স্বেচ্ছাসেবীর একসাথে অনুপ্রেরণামূলক ওয়াইড পুল-ব্যাক"
   },
   {
-    "id": "s20",
-    "start": 59.79,
-    "end": 61.79,
+    "id": "s19",
+    "start": 61.15,
+    "end": 63.23,
     "bg": "ad_volunteers_hero_stage",
     "darkVignette": false,
     "chars": [
@@ -1355,8 +1217,8 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "kind": "year",
         "text": "দাঁড়াই অসহায় মানুষের পাশে",
-        "start": 59.85,
-        "end": 61.74,
+        "start": 61.25,
+        "end": 63.18,
         "y": 805
       }
     ],
@@ -1369,9 +1231,9 @@ export const SHOTS_FULL: FullShot[] = [
     "note": "দাঁড়াই অসহায় মানুষের পাশে"
   },
   {
-    "id": "s21",
-    "start": 61.79,
-    "end": 65.15,
+    "id": "s20",
+    "start": 63.23,
+    "end": 66.6,
     "bg": "ad_hero_blood_drop",
     "darkVignette": true,
     "chars": [],

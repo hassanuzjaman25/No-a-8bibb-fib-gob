@@ -1,495 +1,309 @@
-import React, { useMemo } from 'react';
-import { CAST_MAP, CHAR_SVG_DATA } from './charSvgData';
-import type { CharPlacement } from './fullData';
+import React from 'react';
+import { CHAR_SVG_DATA } from './charSvgData';
 
-interface CharacterProps {
-  char: CharPlacement;
-  instanceId: string;
-  frame: number;
-  sec: number;
-  shotProgress: number;
+export type CharExpr = 'normal' | 'happy' | 'upset' | 'sad' | 'angry' | 'surprised';
+export type CharPose =
+  | 'stand'
+  | 'walk'
+  | 'sit'
+  | 'sit_floor'
+  | 'sit_bus'
+  | 'phone_ear'
+  | 'head_down'
+  | 'wipe_eyes'
+  | 'give_object'
+  | 'receive_object';
+export type CharLook = 'left' | 'right' | 'center';
+
+export interface CharacterConfig {
+  id: string;
+  x: number;
+  bottom: number;
+  scale?: number;
+  flipX?: boolean;
+  expr?: CharExpr;
+  pose?: CharPose;
+  look?: CharLook;
+  talking?: boolean;
+  tears?: boolean;
+  walkFromX?: number;
+  walkToX?: number;
+  objectProp?: 'money' | 'lock' | 'saree' | 'bag';
+  clipRect?: { x: number; y: number; w: number; h: number };
 }
 
-type RigExpr = 'normal' | 'happy' | 'upset' | 'sad' | 'angry' | 'surprised';
-
-function mapExpr(expr?: string): RigExpr {
-  switch (expr) {
-    case 'warm':
-    case 'happy':
-      return 'happy';
-    case 'worried':
-    case 'upset':
-      return 'upset';
-    case 'sad':
-      return 'sad';
-    case 'angry':
-      return 'angry';
-    case 'shocked':
-    case 'surprised':
-      return 'surprised';
-    default:
-      return 'normal';
-  }
+interface Props {
+  char: CharacterConfig;
+  index: number;
+  localFrame: number;
+  shotDuration: number;
+  globalFrame: number;
 }
 
-function setGroupDisplay(svg: string, id: string, visible: boolean): string {
-  const disp = visible ? 'inline' : 'none';
-  const re = new RegExp(`(<(?:g|rect|path|circle|ellipse)[^>]*\\bid="${id}"[^>]*?)>`, 'g');
-  return svg.replace(re, (_full, head) => {
-    if (/style="[^"]*"/.test(head)) {
-      const updated = head.replace(/style="[^"]*"/, (st: string) => {
-        if (/display\s*:/.test(st)) {
-          return st.replace(/display\s*:\s*[^;"]+;?/, `display:${disp};`);
-        }
-        return st.slice(0, -1) + `;display:${disp};"`;
-      });
-      return `${updated}>`;
-    }
-    return `${head} style="display:${disp};">`;
-  });
-}
-
-function setGroupTransform(svg: string, id: string, transform: string): string {
-  const re = new RegExp(`(<(?:g|path|ellipse|circle)[^>]*\\bid="${id}"[^>]*?)>`, 'g');
-  return svg.replace(re, (_full, head) => {
-    if (/transform="[^"]*"/.test(head)) {
-      return `${head.replace(/transform="[^"]*"/, `transform="${transform}"`)}>`;
-    }
-    return `${head} transform="${transform}">`;
-  });
-}
-
-function setGroupOpacity(svg: string, id: string, opacity: number): string {
-  const re = new RegExp(`(<(?:g|path|ellipse|circle)[^>]*\\bid="${id}"[^>]*?)>`, 'g');
-  return svg.replace(re, (_full, head) => {
-    if (/opacity="[^"]*"/.test(head)) {
-      return `${head.replace(/opacity="[^"]*"/, `opacity="${opacity.toFixed(2)}"`)}>`;
-    }
-    return `${head} opacity="${opacity.toFixed(2)}">`;
-  });
-}
-
-const FLOOR_GARMENT_STYLE: Record<string, { lap: string; fold: string; skin: string; shirtBottomY: number }> = {
-  shihab22: { lap: '#3B4048', fold: '#545b66', skin: '#EED2B5', shirtBottomY: 302 },
-  baba:     { lap: '#5B735E', fold: '#7c9680', skin: '#D8AD82', shirtBottomY: 326 },
-  krishok:  { lap: '#5D7559', fold: '#7d9679', skin: '#CE9B6E', shirtBottomY: 314 },
-  bou:      { lap: '#7E5A9E', fold: '#9e7ab8', skin: '#F3D4B8', shirtBottomY: 310 },
-  ma:       { lap: '#96545E', fold: '#b5727d', skin: '#E5C29D', shirtBottomY: 310 },
-  hasina:   { lap: '#a85644', fold: '#c47462', skin: '#e4be96', shirtBottomY: 310 },
-  ratan:    { lap: '#536e7a', fold: '#748f9c', skin: '#d6a77c', shirtBottomY: 316 },
-  tanvir:   { lap: '#3b424a', fold: '#58616b', skin: '#f0d3b5', shirtBottomY: 322 },
-  rafi:     { lap: '#6E5440', fold: '#8c705b', skin: '#e4be96', shirtBottomY: 316 },
-};
-
-function scopeSvgIds(svg: string, prefix: string): string {
+function scopeIds(svg: string, prefix: string): string {
   let out = svg.replace(/\bid="([^"]+)"/g, `id="${prefix}$1"`);
   out = out.replace(/url\(#([^)]+)\)/g, `url(#${prefix}$1)`);
   out = out.replace(/href="#([^"]+)"/g, `href="#${prefix}$1"`);
   return out;
 }
 
-export const Character: React.FC<CharacterProps> = ({
+function setDisplay(svg: string, prefix: string, id: string, show: boolean): string {
+  const fullId = `${prefix}${id}`;
+  const val = show ? 'inline' : 'none';
+  const reStyle = new RegExp(`(id="${fullId}"[^>]*style=")[^"]*(")`, 'g');
+  if (reStyle.test(svg)) {
+    return svg.replace(reStyle, `$1display: ${val};$2`);
+  }
+  const reTag = new RegExp(`(id="${fullId}")`, 'g');
+  return svg.replace(reTag, `$1 style="display: ${val};"`);
+}
+
+function setTransform(svg: string, prefix: string, id: string, transformVal: string): string {
+  const fullId = `${prefix}${id}`;
+  const reTr = new RegExp(`(id="${fullId}"[^>]*transform=")[^"]*(")`, 'g');
+  if (reTr.test(svg)) {
+    return svg.replace(reTr, `$1${transformVal}$2`);
+  }
+  const reTag = new RegExp(`(id="${fullId}")`, 'g');
+  return svg.replace(reTag, `$1 transform="${transformVal}"`);
+}
+
+function setOpacity(svg: string, prefix: string, id: string, op: number): string {
+  const fullId = `${prefix}${id}`;
+  const reTag = new RegExp(`(id="${fullId}")`, 'g');
+  return svg.replace(reTag, `$1 opacity="${op.toFixed(2)}"`);
+}
+
+export const LibraryCharacter: React.FC<Props> = ({
   char,
-  instanceId,
-  frame,
-  sec,
-  shotProgress,
+  index,
+  localFrame,
+  shotDuration,
+  globalFrame,
 }) => {
-  const libName = CAST_MAP[char.key] ?? 'shihab22';
-  const rec = CHAR_SVG_DATA[libName] ?? CHAR_SVG_DATA['shihab22'];
+  const meta = CHAR_SVG_DATA[char.id] || CHAR_SVG_DATA.shihab22;
+  const prefix = `c${index}_`;
+  const shotProgress = Math.min(1, Math.max(0, localFrame / Math.max(1, shotDuration)));
 
-  const pose = char.pose ?? 'stand';
-  const facing = char.facing ?? 'right';
-
+  // Position interpolation for walking
   let curX = char.x;
-  let isActivelyMoving = false;
   if (char.walkFromX !== undefined && char.walkToX !== undefined) {
     curX = char.walkFromX + (char.walkToX - char.walkFromX) * shotProgress;
-    isActivelyMoving = shotProgress > 0 && shotProgress < 0.99;
-  }
-  const isWalking = isActivelyMoving || pose === 'walk';
-  const isFloorSit = pose === 'sit_floor';
-  const isSitting =
-    pose === 'sit' ||
-    pose === 'sit_bench' ||
-    pose === 'sit_bus' ||
-    pose === 'sit_bus_phone' ||
-    isFloorSit;
-  const isLying = pose === 'bed_lie';
-  const isPhone = pose === 'phone_ear' || pose === 'sit_bus_phone';
-  const showPiri = pose === 'sit' && rec.hasPiri;
-
-  const isTalking =
-    Boolean(char.talking) ||
-    Boolean(char.talkRanges?.some(([s, e]) => sec >= s && sec < e));
-
-  const expr = mapExpr(char.expr);
-  const hashSeed = instanceId.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-  const blinkCycle = (frame + hashSeed * 13) % 102;
-  const nearMidpoint = shotProgress >= 0.40 && shotProgress <= 0.60;
-  const isBlinking = char.eyesClosed ? true : (!nearMidpoint && blinkCycle >= 96 && blinkCycle <= 98);
-
-  const talkPhase = Math.floor(frame / 2) % 8;
-  const talkMouth = isTalking
-    ? rec.talkStyle === 'half'
-      ? ['half', 'wide', 'round', 'closed', 'wide', 'half', 'round', 'closed'][talkPhase]
-      : ['small', 'med', 'wide', 'closed', 'med', 'wide', 'small', 'closed'][talkPhase]
-    : 'closed';
-
-  const breathY = isWalking
-    ? -Math.abs(Math.sin(sec * Math.PI * 4.0)) * 4.8
-    : char.eyesClosed || isLying
-    ? 0
-    : Math.sin(frame * 0.08 + hashSeed) * 1.3;
-  const walkSwing = isWalking ? Math.sin(sec * Math.PI * 4.0) : 0;
-  const legR = isWalking ? walkSwing * 20 : 0;
-  const legL = isWalking ? -walkSwing * 20 : 0;
-
-  let headRot =
-    char.eyesClosed || isLying
-      ? 0
-      : (char.tilt ?? 0) +
-        (isTalking
-          ? Math.sin(frame * 0.34) * 1.1
-          : Math.sin(frame * 0.06 + hashSeed) * 0.5);
-  let torsoRot = isWalking ? Math.sin(sec * Math.PI * 4.0) * 1.4 : 0;
-  let rShoulder = isWalking ? -walkSwing * 15 : 0;
-  let rElbow = isWalking ? Math.max(0, walkSwing * 13) : 0;
-  let lShoulder = isWalking ? walkSwing * 15 : 0;
-  let lElbow = isWalking ? Math.max(0, -walkSwing * 13) : 0;
-
-  if (isPhone) {
-    if (libName === 'baba') {
-      rShoulder = 118;
-      rElbow = 66;
-    } else {
-      rShoulder = 100;
-      rElbow = 80;
-    }
-    headRot = (char.tilt ?? 0);
-  } else if (isFloorSit) {
-    rShoulder = 10;
-    rElbow = -14;
-    lShoulder = -10;
-    lElbow = 14;
-    headRot = (char.tilt ?? 0);
-  } else if (pose === 'wipe_eyes') {
-    headRot = (char.tilt ?? 0) + 2;
-    rShoulder = 104 + Math.sin(frame * 0.22) * 4;
-    rElbow = 98 + Math.cos(frame * 0.22) * 4;
-    lShoulder = -8;
-  } else if (pose === 'give_object') {
-    const reach = Math.min(1, shotProgress * 1.6);
-    rShoulder = -52 * reach;
-    rElbow = -26 * reach;
-    headRot = (char.tilt ?? 0);
-  } else if (pose === 'receive_object') {
-    const reach = Math.min(1, Math.max(0, (shotProgress - 0.18) * 1.6));
-    lShoulder = 48 * reach;
-    lElbow = 24 * reach;
-    headRot = (char.tilt ?? 0);
-  } else if (pose === 'head_down') {
-    headRot = (char.tilt ?? 0) + 4;
-    rShoulder = -8;
-    lShoulder = 8;
-  } else if (pose === 'point_wall') {
-    rShoulder = 68;
-    rElbow = 10;
-    headRot = (char.tilt ?? 0);
-  } else if (pose === 'whisper') {
-    rShoulder = -32;
-    rElbow = -48;
-    headRot = (char.tilt ?? 0);
-  } else if (pose === 'carry_bucket') {
-    // Arms angled to align wrists directly with the bucket sides
-    rShoulder = 154;
-    rElbow = 20;
-    lShoulder = -154;
-    lElbow = -20;
-    headRot = 0;
-  } else if (pose === 'hold_tea') {
-    rShoulder = -36;
-    rElbow = -56;
-    headRot = (char.tilt ?? 0);
-  } else if (pose === 'hold_calendar') {
-    rShoulder = -42;
-    rElbow = -58;
-    lShoulder = 42;
-    lElbow = 58;
-    headRot = (char.tilt ?? 0);
-  } else if (isTalking) {
-    rShoulder = -16 + Math.sin(frame * 0.24) * 7;
-    rElbow = -28 + Math.cos(frame * 0.24) * 5;
   }
 
-  const isSareeSitting = isSitting && (libName === 'ma' || libName === 'bou' || libName === 'hasina');
-  const floorStyle = FLOOR_GARMENT_STYLE[libName] ?? FLOOR_GARMENT_STYLE['shihab22'];
-  const floorBaseY = floorStyle.shirtBottomY + 52;
-  const effectiveGroundY = isFloorSit
-    ? floorBaseY
-    : isSitting
-    ? isSareeSitting
-      ? 426
-      : rec.groundY - 45
-    : rec.groundY;
+  const baseScale = 0.72 * (char.scale ?? 1);
+  const pose = char.pose || 'stand';
+  const expr = char.expr || 'normal';
+  const showTears = Boolean(char.tears);
 
-  const animatedInner = useMemo(() => {
-    let s = rec.inner;
-    const p = rec.pivots;
+  let svg = scopeIds(meta.svg, prefix);
 
-    s = setGroupDisplay(s, 'standing-legs', !isSitting && !isLying);
-    s = setGroupDisplay(s, 'seated-legs', isSitting && !isFloorSit && !isLying);
-    if (isFloorSit) {
-      s = s.replace(/<path d="M 183 298 L 237 298[^"]*"[^>]*><\/path>/, '');
-      s = s.replace(/<path d="M 172 312 L 228 312[^"]*"[^>]*\/>/, '');
-      s = s.replace(/<path d="M 182 310 L 238 310[^"]*"[^>]*\/>/, '');
-      const cx = rec.cx;
-      const topY = floorStyle.shirtBottomY - 6;
-      const domeY = topY + 46;
-      const domeSvg =
-        `<g id="sit-floor-dome">` +
-        `<ellipse cx="${cx}" cy="${domeY + 8}" rx="88" ry="11" fill="#3a2f24" opacity="0.24" />` +
-        `<path d="M ${cx - 82} ${domeY} C ${cx - 82} ${topY + 14}, ${cx - 48} ${topY}, ${cx} ${topY} C ${cx + 48} ${topY}, ${cx + 82} ${topY + 14}, ${cx + 82} ${domeY} Q ${cx} ${domeY + 10} ${cx - 82} ${domeY} Z" fill="${floorStyle.lap}" stroke="#3A2416" stroke-width="3.4" stroke-linejoin="round" />` +
-        `<path d="M ${cx - 54} ${topY + 16} Q ${cx} ${topY + 8} ${cx + 54} ${topY + 16}" fill="none" stroke="${floorStyle.fold}" stroke-width="2.2" stroke-linecap="round" opacity="0.55" />` +
-        `</g>`;
-      const feetSvg =
-        `<g id="sit-floor-feet">` +
-        `<path d="M ${cx - 72} ${domeY - 9} L ${cx + 12} ${domeY + 6} Q ${cx + 19} ${domeY + 8} ${cx + 16} ${domeY + 12} Q ${cx + 12} ${domeY + 15} ${cx + 4} ${domeY + 13} L ${cx - 74} ${domeY - 1} Q ${cx - 78} ${domeY - 5} ${cx - 72} ${domeY - 9} Z" fill="${floorStyle.skin}" stroke="#3A2416" stroke-width="2.9" stroke-linejoin="round" />` +
-        `<path d="M ${cx + 72} ${domeY - 9} L ${cx - 12} ${domeY + 6} Q ${cx - 19} ${domeY + 8} ${cx - 16} ${domeY + 12} Q ${cx - 12} ${domeY + 15} ${cx - 4} ${domeY + 13} L ${cx + 74} ${domeY - 1} Q ${cx + 78} ${domeY - 5} ${cx + 72} ${domeY - 9} Z" fill="${floorStyle.skin}" stroke="#3A2416" stroke-width="2.9" stroke-linejoin="round" />` +
-        `</g>`;
-      s = s.replace('<g id="torso-group"', domeSvg + '<g id="torso-group"');
-      s = s.replace('<g id="body-group"', domeSvg + '<g id="body-group"');
-      s = s + feetSvg;
-    }
-    if (isLying) {
-      s = setGroupDisplay(s, 'outfit-garment', false);
-      s = setGroupDisplay(s, 'arm-left', false);
-      s = setGroupDisplay(s, 'arm-right', false);
-      s = setGroupDisplay(s, 'acc-gamcha', false);
-    }
-    if (isSareeSitting) {
-      s = setGroupTransform(s, 'seated-legs', 'translate(0, 20)');
-    }
-    if (rec.hasPiri) {
-      s = setGroupDisplay(s, 'piri-stool', showPiri);
-    }
+  // 1. Expressions (mouths & overlays)
+  const allMouths = [
+    'mouth-normal',
+    'mouth-happy',
+    'mouth-upset',
+    'mouth-sad',
+    'mouth-angry',
+    'mouth-surprised',
+    'mouth-talk-small',
+    'mouth-talk-med',
+    'mouth-talk-wide',
+  ];
+  for (const m of allMouths) {
+    svg = setDisplay(svg, prefix, m, false);
+  }
 
-    if (libName === 'krishok') {
-      s = setGroupDisplay(s, 'acc-mathal', false);
-    }
-    if (libName === 'ratan') {
-      s = setGroupDisplay(s, 'acc-earPen', false);
-    }
-    if (libName === 'shihab22') {
-      s = setGroupDisplay(s, 'acc-glasses', Boolean(char.wearGlasses));
-    }
-    if (libName === 'baba') {
-      s = setGroupDisplay(s, 'acc-glasses', Boolean(char.wearGlasses));
-      s = setGroupDisplay(s, 'acc-tupi', Boolean(char.wearTupi));
-      if (char.cleanPanjabi) {
-        s = setGroupDisplay(s, 'acc-gamcha', false);
-      }
-    }
+  if (char.talking) {
+    const phase = Math.floor(globalFrame / 3) % 4;
+    if (phase === 0) svg = setDisplay(svg, prefix, 'mouth-talk-small', true);
+    else if (phase === 1) svg = setDisplay(svg, prefix, 'mouth-talk-med', true);
+    else if (phase === 2) svg = setDisplay(svg, prefix, 'mouth-talk-wide', true);
+    else svg = setDisplay(svg, prefix, `mouth-${expr === 'surprised' ? 'normal' : expr}`, true);
+  } else {
+    svg = setDisplay(svg, prefix, `mouth-${expr}`, true);
+  }
 
-    s = setGroupDisplay(s, 'phone-prop', false);
-    s = setGroupDisplay(s, 'phone-waves', false);
+  svg = setDisplay(svg, prefix, 'happy-cheeks', expr === 'happy');
+  svg = setDisplay(svg, prefix, 'gloomy-forehead-overlay', expr === 'upset' || expr === 'sad');
+  svg = setDisplay(svg, prefix, 'angry-red-overlay', expr === 'angry');
+  svg = setDisplay(svg, prefix, 'angry-vein-group', expr === 'angry');
+  svg = setDisplay(svg, prefix, 'surprise-ticks-group', expr === 'surprised');
 
-    s = setGroupTransform(s, 'character-root', `translate(0, ${breathY.toFixed(2)})`);
-    s = setGroupTransform(s, 'torso-group', `rotate(${torsoRot.toFixed(2)}, ${p.torso[0]}, ${p.torso[1]})`);
-    s = setGroupTransform(s, 'body-group', `rotate(${torsoRot.toFixed(2)}, ${p.torso[0]}, ${p.torso[1]})`);
+  // 2. Tears strictly bound to char.tears + continuous dripping animation
+  svg = setDisplay(svg, prefix, 'sad-water-left', showTears);
+  svg = setDisplay(svg, prefix, 'sad-water-right', showTears);
+  svg = setDisplay(svg, prefix, 'tears-group', showTears);
+  if (showTears) {
+    const pL = (globalFrame % 34) / 34;
+    const pR = ((globalFrame + 17) % 34) / 34;
+    const dropL = pL * pL * 38;
+    const dropR = pR * pR * 38;
+    const opL = pL < 0.15 ? pL / 0.15 : pL > 0.8 ? (1 - pL) / 0.2 : 1;
+    const opR = pR < 0.15 ? pR / 0.15 : pR > 0.8 ? (1 - pR) / 0.2 : 1;
+    svg = setTransform(svg, prefix, 'tear-left', `translate(0, ${dropL.toFixed(1)})`);
+    svg = setTransform(svg, prefix, 'tear-right', `translate(0, ${dropR.toFixed(1)})`);
+    svg = setOpacity(svg, prefix, 'tear-left', opL);
+    svg = setOpacity(svg, prefix, 'tear-right', opR);
+  }
 
-    const headTf = `rotate(${headRot.toFixed(2)}, ${p.head[0]}, ${p.head[1]})`;
-    s = setGroupTransform(s, 'head-group', headTf);
-    if (rec.hasHeadBack) {
-      s = setGroupTransform(s, 'head-back-group', headTf);
-    }
+  // 3. Eye-gaze toward active speaker
+  const lookX = char.look === 'left' ? -3.5 : char.look === 'right' ? 3.5 : 0;
+  const lookY = pose === 'head_down' ? 2.5 : 0;
+  svg = setTransform(svg, prefix, 'pupil-left-wrap', `translate(${lookX.toFixed(2)}, ${lookY.toFixed(2)})`);
+  svg = setTransform(svg, prefix, 'pupil-right-wrap', `translate(${lookX.toFixed(2)}, ${lookY.toFixed(2)})`);
 
-    s = setGroupTransform(s, 'arm-right', `rotate(${rShoulder.toFixed(2)}, ${p.rShoulder[0]}, ${p.rShoulder[1]})`);
-    s = setGroupTransform(s, 'arm-right-upper', `rotate(${rShoulder.toFixed(2)}, ${p.rShoulder[0]}, ${p.rShoulder[1]})`);
-    s = setGroupTransform(s, 'forearm-right', `rotate(${rElbow.toFixed(2)}, ${p.rElbow[0]}, ${p.rElbow[1]})`);
-    s = setGroupTransform(s, 'arm-right-lower', `rotate(${rElbow.toFixed(2)}, ${p.rElbow[0]}, ${p.rElbow[1]})`);
+  // 4. Blinking (suppressed during mid-shot 0.40..0.60)
+  const inMidShot = shotProgress >= 0.40 && shotProgress <= 0.60;
+  const blinkCycle = (globalFrame + index * 29) % 105;
+  const isBlinking = !inMidShot && (blinkCycle === 0 || blinkCycle === 1 || blinkCycle === 2);
+  if (isBlinking) {
+    svg = setTransform(svg, prefix, 'eyelid-left', 'translate(0, 14)');
+    svg = setTransform(svg, prefix, 'eyelid-right', 'translate(0, 14)');
+  }
 
-    s = setGroupTransform(s, 'arm-left', `rotate(${lShoulder.toFixed(2)}, ${p.lShoulder[0]}, ${p.lShoulder[1]})`);
-    s = setGroupTransform(s, 'arm-left-upper', `rotate(${lShoulder.toFixed(2)}, ${p.lShoulder[0]}, ${p.lShoulder[1]})`);
-    s = setGroupTransform(s, 'forearm-left', `rotate(${lElbow.toFixed(2)}, ${p.lElbow[0]}, ${p.lElbow[1]})`);
-    s = setGroupTransform(s, 'arm-left-lower', `rotate(${lElbow.toFixed(2)}, ${p.lElbow[0]}, ${p.lElbow[1]})`);
+  // 5. Upright Natural Head Posture (0° default, <=0.4° idle, <=1.0° talking; 3.8° ONLY on grief poses)
+  const headPivotX = meta.width === 420 ? 210 : 200;
+  const headPivotY = meta.width === 420 ? 210 : 224;
+  let headRot = Math.sin(globalFrame * 0.08 + index) * (char.talking ? 0.95 : 0.35);
+  if (pose === 'head_down' || pose === 'wipe_eyes') {
+    headRot = 3.8;
+  }
+  svg = setTransform(svg, prefix, 'head-group', `rotate(${headRot.toFixed(2)}, ${headPivotX}, ${headPivotY})`);
+  svg = setTransform(svg, prefix, 'head-back-group', `rotate(${headRot.toFixed(2)}, ${headPivotX}, ${headPivotY})`);
 
-    s = setGroupTransform(s, 'leg-right', `rotate(${legR.toFixed(2)}, ${p.rLeg[0]}, ${p.rLeg[1]})`);
-    s = setGroupTransform(s, 'leg-left', `rotate(${legL.toFixed(2)}, ${p.lLeg[0]}, ${p.lLeg[1]})`);
+  // 6. Pose Handling (walk, sit, sit_bus, sit_floor, phone_ear, give_object, receive_object, wipe_eyes)
+  let bodyY = 0;
+  let extraFloorSvg = '';
+  let extraFgSvg = '';
 
-    s = setGroupDisplay(s, 'happy-cheeks', expr === 'happy' || Boolean(char.blush));
-    s = setGroupDisplay(s, 'gloomy-forehead-overlay', expr === 'upset' || Boolean(char.shadowFace));
-
-    const showTears = Boolean(char.tears);
-    s = setGroupDisplay(s, 'sad-water-left', showTears);
-    s = setGroupDisplay(s, 'sad-water-right', showTears);
-    s = setGroupDisplay(s, 'tears-group', showTears);
-    if (showTears) {
-      const dropCycle = 34;
-      const pL = ((frame + hashSeed * 3) % dropCycle) / dropCycle;
-      const pR = ((frame + hashSeed * 3 + 17) % dropCycle) / dropCycle;
-      const dropYL = pL * pL * 38;
-      const dropYR = pR * pR * 38;
-      const opL = pL < 0.14 ? pL / 0.14 : pL > 0.78 ? (1 - pL) / 0.22 : 1.0;
-      const opR = pR < 0.14 ? pR / 0.14 : pR > 0.78 ? (1 - pR) / 0.22 : 1.0;
-      s = setGroupTransform(s, 'tear-left', `translate(0, ${dropYL.toFixed(1)})`);
-      s = setGroupTransform(s, 'tear-right', `translate(0, ${dropYR.toFixed(1)})`);
-      s = setGroupOpacity(s, 'tear-left', opL);
-      s = setGroupOpacity(s, 'tear-right', opR);
-    }
-
-    s = setGroupDisplay(s, 'angry-red-overlay', expr === 'angry');
-    s = setGroupDisplay(s, 'angry-frown-lines', expr === 'angry');
-    s = setGroupDisplay(s, 'angry-vein-group', expr === 'angry');
-
-    const showSurprisedEyes = expr === 'surprised' && !isBlinking && rec.hasSurprised;
-    s = setGroupDisplay(s, 'eye-surprised-l', showSurprisedEyes);
-    s = setGroupDisplay(s, 'eye-surprised-r', showSurprisedEyes);
-    s = setGroupDisplay(s, 'pupil-surprised-l', showSurprisedEyes);
-    s = setGroupDisplay(s, 'pupil-surprised-r', showSurprisedEyes);
-    s = setGroupDisplay(s, 'surprise-ticks-group', expr === 'surprised');
-    s = setGroupDisplay(s, 'eye-normal-l', !showSurprisedEyes);
-    s = setGroupDisplay(s, 'eye-normal-r', !showSurprisedEyes);
-
-    if (typeof char.lookX === 'number' && char.lookX !== 0) {
-      const lx = facing === 'left' ? -char.lookX : char.lookX;
-      s = setGroupTransform(s, 'pupil-left-wrap', `translate(${lx.toFixed(1)}, 0)`);
-      s = setGroupTransform(s, 'pupil-right-wrap', `translate(${lx.toFixed(1)}, 0)`);
-    }
-
-    if (isBlinking) {
-      s = setGroupTransform(s, 'eyelid-left', 'translate(0, 14)');
-      s = setGroupTransform(s, 'eyelid-right', 'translate(0, 14)');
-    }
-
-    const allMouths = [
-      'mouth-normal', 'mouth-happy', 'mouth-upset', 'mouth-sad', 'mouth-angry', 'mouth-surprised',
-      'mouth-talk-small', 'mouth-talk-med', 'mouth-talk-wide', 'mouth-talk-half', 'mouth-talk-round',
-    ];
-    for (const mid of allMouths) {
-      s = setGroupDisplay(s, mid, false);
-    }
-
-    if (talkMouth !== 'closed') {
-      s = setGroupDisplay(s, `mouth-talk-${talkMouth}`, true);
-    } else {
-      const targetMouth =
-        expr === 'surprised' && !rec.hasSurprised ? 'mouth-talk-small' : `mouth-${expr}`;
-      s = setGroupDisplay(s, targetMouth, true);
-    }
-
-    return scopeSvgIds(s, `${instanceId}_`);
-  }, [
-    rec, instanceId, char.key, char.wearGlasses, char.wearTupi, char.cleanPanjabi,
-    frame, hashSeed, isFloorSit, floorStyle, isSitting, isSareeSitting, isLying, isPhone, isTalking, showPiri, breathY, torsoRot, headRot,
-    rShoulder, rElbow, lShoulder, lElbow, legR, legL, expr,
-    char.blush, char.shadowFace, char.tears, char.lookX, facing, isBlinking, talkMouth,
-  ]);
-
-  const baseScale = 0.72 * (char.scale ?? 1.0);
-  const flipX = facing === 'left' ? -1 : 1;
-
-  if (isLying) {
-    return (
-      <g>
-        <ellipse cx="116" cy="522" rx="34" ry="10" fill="#8c7758" opacity="0.45" />
-        <g
-          transform={`translate(116, 516) rotate(-84) scale(${(baseScale * 0.66).toFixed(4)}, ${(
-            baseScale * 0.66
-          ).toFixed(4)}) translate(${-rec.cx}, -155)`}
-        >
-          <g dangerouslySetInnerHTML={{ __html: animatedInner }} />
-        </g>
-        <rect x="148" y="512" width="22" height="28" rx="7" fill="#e8e2d0" stroke="#3A261B" strokeWidth="2.2" />
-        <path
-          d="M 162 512 C 218 498, 298 504, 366 512 C 392 515, 412 522, 418 538 L 418 548 L 158 548 Z"
-          fill="#f2ead9"
-          stroke="#4d3b2b"
-          strokeWidth="2.8"
-          strokeLinejoin="round"
-        />
-        <path d="M 182 526 Q 278 518 398 532" fill="none" stroke="#c9b89c" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M 208 538 Q 302 532 390 540" fill="none" stroke="#c9b89c" strokeWidth="1.8" strokeLinecap="round" />
+  if (pose === 'walk') {
+    const step = Math.sin(globalFrame * 0.42);
+    const legAngle = step * 18;
+    bodyY = -Math.abs(step) * 5;
+    const rLegX = meta.width === 420 ? 198 : 188;
+    const lLegX = meta.width === 420 ? 222 : 212;
+    const legY = meta.width === 420 ? 354 : 370;
+    svg = setTransform(svg, prefix, 'leg-right', `rotate(${legAngle.toFixed(1)}, ${rLegX}, ${legY})`);
+    svg = setTransform(svg, prefix, 'leg-left', `rotate(${(-legAngle).toFixed(1)}, ${lLegX}, ${legY})`);
+    // Natural arm swing
+    svg = setTransform(svg, prefix, 'arm-right', `rotate(${(-legAngle * 0.7).toFixed(1)}, 184, 224)`);
+    svg = setTransform(svg, prefix, 'arm-left', `rotate(${(legAngle * 0.7).toFixed(1)}, 236, 224)`);
+    svg = setTransform(svg, prefix, 'arm-right-upper', `rotate(${(-legAngle * 0.7).toFixed(1)}, 173, 240)`);
+    svg = setTransform(svg, prefix, 'arm-left-upper', `rotate(${(legAngle * 0.7).toFixed(1)}, 227, 240)`);
+  } else if (pose === 'sit' || pose === 'sit_bus') {
+    svg = setDisplay(svg, prefix, 'standing-legs', false);
+    svg = setDisplay(svg, prefix, 'seated-legs', true);
+    bodyY = 26;
+  } else if (pose === 'sit_floor') {
+    // Approved minimal dome-base + crossed feet along ground line
+    svg = setDisplay(svg, prefix, 'standing-legs', false);
+    svg = setDisplay(svg, prefix, 'seated-legs', false);
+    bodyY = 58;
+    const cx = meta.width / 2;
+    const baseY = meta.groundY - 58;
+    extraFloorSvg = `
+      <g id="${prefix}sit-floor-dome">
+        <ellipse cx="${cx}" cy="${baseY + 46}" rx="68" ry="12" fill="#3a261b" opacity="0.22" />
+        <path d="M ${cx - 58} ${baseY + 42} C ${cx - 58} ${baseY - 4}, ${cx + 58} ${baseY - 4}, ${cx + 58} ${baseY + 42} Z" fill="${meta.lowerColor}" stroke="#3a261b" stroke-width="3.2" stroke-linejoin="round" />
+        <ellipse cx="${cx - 24}" cy="${baseY + 42}" rx="18" ry="7" fill="#e4be96" stroke="#3a261b" stroke-width="2.6" />
+        <ellipse cx="${cx + 24}" cy="${baseY + 42}" rx="18" ry="7" fill="#e4be96" stroke="#3a261b" stroke-width="2.6" />
       </g>
-    );
+    `;
+  } else if (pose === 'phone_ear') {
+    // Render foreground smartphone + gripping hand ON TOP of head/ear so NEVER occluded
+    const earX = meta.width === 420 ? 154 : 140;
+    const earY = meta.width === 420 ? 156 : 168;
+    extraFgSvg = `
+      <g id="${prefix}phone-ear-fg">
+        <path d="M ${earX + 18} ${earY + 72} Q ${earX - 18} ${earY + 42} ${earX - 4} ${earY + 10}" fill="none" stroke="#3a261b" stroke-width="12" stroke-linecap="round" />
+        <path d="M ${earX + 18} ${earY + 72} Q ${earX - 18} ${earY + 42} ${earX - 4} ${earY + 10}" fill="none" stroke="#e4be96" stroke-width="6" stroke-linecap="round" />
+        <g transform="translate(${earX - 6}, ${earY + 2}) rotate(-18)">
+          <rect x="-8" y="-17" width="16" height="34" rx="4" fill="#252c35" stroke="#3a261b" stroke-width="2.6" />
+          <rect x="-5" y="-12" width="10" height="22" rx="1.5" fill="#7092a8" />
+        </g>
+        <circle cx="${earX - 5}" cy="${earY + 10}" r="8.5" fill="#e4be96" stroke="#3a261b" stroke-width="2.8" />
+      </g>
+    `;
+  } else if (pose === 'wipe_eyes') {
+    // Mother covering face/wiping tears with saree aanchal
+    const cx = meta.width / 2;
+    extraFgSvg = `
+      <g id="${prefix}wipe-aanchal">
+        <path d="M ${cx - 46} 218 Q ${cx - 10} 152 ${cx + 28} 168 Q ${cx + 42} 215 ${cx + 12} 252 Z" fill="#f0e9da" stroke="#3d2817" stroke-width="2.8" />
+        <circle cx="${cx - 22}" cy="176" r="8.2" fill="#e4be96" stroke="#3d2817" stroke-width="2.6" />
+      </g>
+    `;
+  } else if (pose === 'give_object') {
+    svg = setTransform(svg, prefix, 'arm-left', 'rotate(-48, 236, 224)');
+    svg = setTransform(svg, prefix, 'forearm-left', 'rotate(-16, 246, 272)');
+    svg = setTransform(svg, prefix, 'arm-left-upper', 'rotate(-48, 227, 240)');
+  } else if (pose === 'receive_object') {
+    svg = setTransform(svg, prefix, 'arm-right', 'rotate(42, 184, 224)');
+    svg = setTransform(svg, prefix, 'forearm-right', 'rotate(18, 174, 272)');
+    svg = setTransform(svg, prefix, 'arm-right-upper', 'rotate(42, 173, 240)');
   }
+
+  // Optional held prop (lock, saree, money, bag)
+  if (char.objectProp === 'lock') {
+    extraFgSvg += `
+      <g transform="translate(162, 318)">
+        <path d="M -7 -6 C -7 -16, 7 -16, 7 -6" fill="none" stroke="#8a7a62" stroke-width="3.2" />
+        <rect x="-10" y="-6" width="20" height="17" rx="3" fill="#d9a13b" stroke="#3a261b" stroke-width="2.4" />
+        <circle cx="0" cy="2" r="2.2" fill="#3a261b" />
+      </g>
+    `;
+  } else if (char.objectProp === 'money') {
+    extraFgSvg += `
+      <g transform="translate(278, 260) rotate(-12)">
+        <rect x="-16" y="-9" width="32" height="18" rx="2.5" fill="#7da36b" stroke="#3a261b" stroke-width="2.4" />
+        <rect x="-5" y="-9" width="10" height="18" fill="#d9a13b" stroke="#3a261b" stroke-width="1.6" />
+      </g>
+    `;
+  } else if (char.objectProp === 'bag') {
+    extraFgSvg += `
+      <g transform="translate(154, 336)">
+        <path d="M -8 -10 C -8 -18, 8 -18, 8 -10" fill="none" stroke="#3a261b" stroke-width="3" />
+        <rect x="-22" y="-10" width="44" height="32" rx="5" fill="#7c5233" stroke="#3a261b" stroke-width="2.8" />
+        <line x1="-22" y1="2" x2="22" y2="2" stroke="#3a261b" stroke-width="2" />
+      </g>
+    `;
+  }
+
+  svg = setTransform(svg, prefix, 'character-root', `translate(0, ${bodyY.toFixed(1)})`);
+
+  // Strip outer <svg ...> and </svg> to embed cleanly inside master 720x900 SVG
+  const innerSvg = svg
+    .replace(/^<svg[^>]*>/, '')
+    .replace(/<\/svg>$/, '');
+
+  const tx = curX;
+  const ty = char.bottom;
+  const sx = char.flipX ? -baseScale : baseScale;
+  const sy = baseScale;
+
+  const clipId = char.clipRect ? `char_clip_${index}_${char.id}` : undefined;
 
   return (
-    <g
-      transform={`translate(${curX.toFixed(1)}, ${char.bottom.toFixed(1)}) scale(${(
-        flipX * baseScale
-      ).toFixed(4)}, ${baseScale.toFixed(4)}) translate(${-rec.cx}, ${-effectiveGroundY})`}
-    >
-      {pose !== 'sit_bus' && pose !== 'sit_bus_phone' && !isFloorSit && (
-        <ellipse
-          cx={rec.cx}
-          cy={effectiveGroundY}
-          rx={isSitting ? 42 : 36}
-          ry="8.5"
-          fill="#3a2f24"
-          opacity="0.26"
-        />
+    <g clipPath={clipId ? `url(#${clipId})` : undefined}>
+      {char.clipRect && (
+        <defs>
+          <clipPath id={clipId}>
+            <rect
+              x={char.clipRect.x}
+              y={char.clipRect.y}
+              width={char.clipRect.w}
+              height={char.clipRect.h}
+              rx={16}
+            />
+          </clipPath>
+        </defs>
       )}
-
-      <g dangerouslySetInnerHTML={{ __html: animatedInner }} />
-
-      {/* Foreground Smartphone Prop */}
-      {isPhone && (
-        <g transform={libName === 'baba' ? 'translate(139, 162) rotate(-14)' : 'translate(141, 162) rotate(-14)'}>
-          <rect x="-10" y="-19" width="20" height="38" rx="4.5" fill="#1e252d" stroke="#12161a" strokeWidth="2.8" />
-          <rect x="-7" y="-14" width="14" height="26" rx="2" fill="#89c4eb" />
-          <line x1="-4" y1="-10" x2="3" y2="-10" stroke="#ffffff" strokeWidth="2" opacity="0.8" strokeLinecap="round" />
-          <circle cx="7" cy="4" r="7.5" fill={libName === 'baba' ? '#D8AD82' : '#EED2B5'} stroke="#3A2416" strokeWidth="2.6" />
-        </g>
-      )}
-
-      {/* Sand Bucket Resting Firmly on Abba's Head — aligned seamlessly with raised wrists */}
-      {pose === 'carry_bucket' && (
-        <g transform="translate(200, 74)">
-          <ellipse cx="0" cy="24" rx="34" ry="8" fill="#a83b2e" stroke="#3d2418" strokeWidth="2.4" />
-          <ellipse cx="0" cy="22" rx="28" ry="6" fill="#f2e8d5" opacity="0.65" />
-          <ellipse cx="0" cy="-26" rx="46" ry="14" fill="#d9be8c" stroke="#5c482c" strokeWidth="2.8" />
-          <polygon points="-44,-24 44,-24 34,24 -34,24" fill="#6b7780" stroke="#2b3136" strokeWidth="3.4" strokeLinejoin="round" />
-          <line x1="-42" y1="-12" x2="42" y2="-12" stroke="#4c565e" strokeWidth="3" />
-          <path d="M -38 -18 Q 0 10 38 -18" fill="none" stroke="#3a4247" strokeWidth="3.2" />
-          <circle cx="-36" cy="8" r="7.5" fill="#D8AD82" stroke="#3A2416" strokeWidth="2.6" />
-          <circle cx="36" cy="8" r="7.5" fill="#D8AD82" stroke="#3A2416" strokeWidth="2.6" />
-        </g>
-      )}
-
-      {/* Sand Bucket Set Down on the Ground beside Abba's Feet for Continuity */}
-      {char.bucketAtFeet && pose !== 'carry_bucket' && (
-        <g transform={`translate(${rec.cx + 58}, ${effectiveGroundY - 22})`}>
-          <ellipse cx="0" cy="22" rx="38" ry="7.5" fill="#3a2f24" opacity="0.28" />
-          <ellipse cx="0" cy="-24" rx="42" ry="12" fill="#d9be8c" stroke="#5c482c" strokeWidth="2.6" />
-          <polygon points="-40,-22 40,-22 30,22 -30,22" fill="#6b7780" stroke="#2b3136" strokeWidth="3.2" strokeLinejoin="round" />
-          <line x1="-38" y1="-10" x2="38" y2="-10" stroke="#4c565e" strokeWidth="2.8" />
-          <path d="M -34 -16 Q 0 10 34 -16" fill="none" stroke="#3a4247" strokeWidth="3" />
-        </g>
-      )}
-
-      {/* Morning Tea Cup Prop */}
-      {pose === 'hold_tea' && (
-        <g transform="translate(214, 272)">
-          <rect x="-10" y="-12" width="20" height="22" rx="3" fill="#faf3e3" stroke="#3d2515" strokeWidth="2.4" />
-          <path d="M 10 -8 Q 18 -8 18 0 Q 18 6 10 6" fill="none" stroke="#3d2515" strokeWidth="2.2" />
-          <path d="M -4 -18 Q -6 -24 -2 -28 M 4 -18 Q 2 -24 6 -28" fill="none" stroke="#ffffff" strokeWidth="2" opacity="0.65" strokeLinecap="round" />
-        </g>
-      )}
-
-      {/* Folded Vintage Calendar Prop */}
-      {pose === 'hold_calendar' && (
-        <g transform="translate(210, 268)">
-          <rect x="-30" y="-24" width="60" height="48" rx="4" fill="#faf3e0" stroke="#4a3623" strokeWidth="2.8" />
-          <rect x="-30" y="-24" width="60" height="14" rx="2" fill="#9c3b30" stroke="#4a3623" strokeWidth="2.2" />
-          <line x1="-22" y1="0" x2="22" y2="0" stroke="#b8a586" strokeWidth="1.6" />
-          <line x1="-22" y1="12" x2="22" y2="12" stroke="#b8a586" strokeWidth="1.6" />
-          <circle cx="-11" cy="2" r="5.5" fill="none" stroke="#c92a2a" strokeWidth="2.6" />
-          <circle cx="11" cy="11" r="5.5" fill="none" stroke="#c92a2a" strokeWidth="2.6" />
-          <circle cx="-28" cy="4" r="7.8" fill="#EED2B5" stroke="#3A2416" strokeWidth="2.8" />
-          <circle cx="28" cy="4" r="7.8" fill="#EED2B5" stroke="#3A2416" strokeWidth="2.8" />
-        </g>
-      )}
+      <g
+        transform={`translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${sx.toFixed(3)}, ${sy.toFixed(3)}) translate(${-meta.width / 2}, ${-meta.groundY})`}
+      >
+        <g dangerouslySetInnerHTML={{ __html: extraFloorSvg + innerSvg + extraFgSvg }} />
+      </g>
     </g>
   );
 };

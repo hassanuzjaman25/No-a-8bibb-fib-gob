@@ -1,856 +1,2374 @@
-export interface TimedBubble {
-  text: string;
-  y: number;
-  speakerX: number;
-  start: number;
-  end: number;
-}
-
-export interface PopupSpec {
-  kind: 'year' | 'money' | 'clock' | 'items' | 'badge';
-  text: string;
-  start: number;
-  end: number;
-  y?: number;
-}
+import type { BgId } from './Backgrounds';
+import type { CharacterConfig } from './Characters';
+import type { BubbleConfig, PopupConfig } from './Overlays';
 
 export interface SfxCue {
   file: string;
-  at: number;
-  volume?: number;
-}
-
-export interface CharPlacement {
-  key: string;
-  x: number;
-  bottom: number;
-  scale?: number;
-  expr?: string;
-  pose?: string;
-  tilt?: number;
-  shadowFace?: boolean;
-  blush?: boolean;
-  eyesClosed?: boolean;
-  tears?: boolean;
-  wearGlasses?: boolean;
-  wearTupi?: boolean;
-  cleanPanjabi?: boolean;
-  bucketAtFeet?: boolean;
-  talking?: boolean;
-  talkRanges?: [number, number][];
-  facing?: 'left' | 'right';
-  walkFromX?: number;
-  walkToX?: number;
-  lookX?: number;
+  volume: number;
+  delayFrames: number;
 }
 
 export interface FullShot {
   id: string;
   start: number;
   end: number;
-  bg: string;
-  chars: CharPlacement[];
-  bubbles?: TimedBubble[];
-  popups?: PopupSpec[];
-  sfx?: SfxCue[];
-  afternoonTint?: boolean;
-  darkVignette?: boolean;
+  startFrame: number;
+  durationFrames: number;
+  endFrame: number;
+  bg: BgId;
   timeJump?: boolean;
-  fromZoom?: number;
-  zoom?: number;
-  fromFocusX?: number;
-  focusX?: number;
-  fromFocusY?: number;
-  focusY?: number;
-  note?: string;
+  isCta?: boolean;
+  activeSpeakerSide?: 'left' | 'right';
+  droppedLock?: boolean;
+  journeyMode?: 'bus' | 'boat';
+  fromZoom: number;
+  toZoom: number;
+  fromFocusX: number;
+  toFocusX: number;
+  fromFocusY: number;
+  toFocusY: number;
+  chars: CharacterConfig[];
+  bubble?: BubbleConfig;
+  popup?: PopupConfig;
+  sfx?: SfxCue[];
 }
+
+export const FPS = 30;
+export const TOTAL_FRAMES = 5115;
 
 export const SHOTS_FULL: FullShot[] = [
   {
-    "id": "s01",
+    "id": "S01",
     "start": 0.0,
-    "end": 3.76,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": false,
-    "sfx": [{ "file": "morning_birds.wav", "at": 0.15, "volume": 0.08 }],
+    "end": 2.8,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": false,
+    "fromZoom": 1.0,
+    "toZoom": 1.12,
+    "fromFocusX": 360,
+    "toFocusX": 360,
+    "fromFocusY": 480,
+    "toFocusY": 470,
     "chars": [
-      { "key": "mizan", "x": 445, "bottom": 765, "expr": "normal", "pose": "hold_tea", "facing": "right", "lookX": 3.0 },
-      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 }
+      {
+        "id": "shihab22",
+        "x": 340,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "upset",
+        "pose": "stand",
+        "look": "right",
+        "objectProp": "bag"
+      },
+      {
+        "id": "sakib",
+        "x": 545,
+        "bottom": 620,
+        "scale": 0.62,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      },
+      {
+        "id": "tuni",
+        "x": 615,
+        "bottom": 625,
+        "scale": 0.6,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      }
     ],
-    "fromZoom": 1.0, "zoom": 1.08, "fromFocusX": 540, "focusX": 565, "fromFocusY": 475, "focusY": 495,
-    "note": "প্রতিদিন সকালে উঠানে আব্বার একটাই প্রশ্ন"
-  },
-  {
-    "id": "s02",
-    "start": 3.76,
-    "end": 5.35,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": false,
-    "chars": [
-      { "key": "mizan", "x": 445, "bottom": 765, "expr": "worried", "pose": "hold_tea", "facing": "right", "lookX": 3.5 },
-      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[3.76, 5.2]] }
-    ],
-    "bubbles": [{ "text": "আর কয়দিন আছিস রে?", "y": 155, "speakerX": 635, "start": 3.8, "end": 5.25 }],
-    "fromZoom": 1.08, "zoom": 1.2, "fromFocusX": 565, "focusX": 605, "fromFocusY": 495, "focusY": 525,
-    "note": "আব্বার প্রশ্ন: আর কয়দিন আছিস রে?"
-  },
-  {
-    "id": "s03",
-    "start": 5.35,
-    "end": 8.32,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": true,
-    "chars": [
-      { "key": "mizan", "x": 445, "bottom": 765, "expr": "upset", "pose": "hold_tea", "facing": "right", "shadowFace": true, "lookX": 3.0 },
-      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 }
-    ],
-    "popups": [{ "kind": "items", "text": "মনে হইত, আব্বা তাড়াইতে চায়", "start": 6.45, "end": 8.28 }],
-    "fromZoom": 1.2, "zoom": 1.18, "fromFocusX": 605, "focusX": 465, "fromFocusY": 525, "focusY": 520,
-    "note": "মিজানের ভুল ধারণা: আব্বা তাড়াইতে চায়"
-  },
-  {
-    "id": "s04",
-    "start": 8.32,
-    "end": 10.96,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": false,
-    "chars": [
-      { "key": "mizan", "x": 445, "bottom": 765, "expr": "normal", "pose": "hold_tea", "facing": "right" },
-      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left" }
-    ],
-    "popups": [{ "kind": "badge", "text": "মিজান • বয়স ৩৮ বছর", "start": 8.65, "end": 10.9 }],
-    "fromZoom": 1.18, "zoom": 1.04, "fromFocusX": 465, "focusX": 540, "fromFocusY": 520, "focusY": 485,
-    "note": "পরিচয়: মিজান, বয়স ৩৮"
-  },
-  {
-    "id": "s05",
-    "start": 10.96,
-    "end": 14.72,
-    "bg": "firti_saudi_airport_flashback",
-    "darkVignette": false,
-    "sfx": [{ "file": "whoosh.wav", "at": 11.0, "volume": 0.11 }],
-    "chars": [
-      { "key": "mizan", "x": 370, "bottom": 765, "expr": "worried", "pose": "walk", "walkFromX": 290, "walkToX": 395, "facing": "right" }
-    ],
-    "popups": [{ "kind": "money", "text": "৬ লাখ টাকা ঋণ • ৩ বছর সৌদি", "start": 11.2, "end": 14.65 }],
-    "fromZoom": 1.0, "zoom": 1.08, "fromFocusX": 360, "focusX": 375, "fromFocusY": 475, "focusY": 475,
-    "note": "সৌদি প্রবাস ফ্ল্যাশব্যাক: ৬ লাখ টাকা ঋণ"
-  },
-  {
-    "id": "s06",
-    "start": 14.72,
-    "end": 17.12,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": false,
-    "sfx": [{ "file": "footsteps.wav", "at": 14.85, "volume": 0.12 }],
-    "chars": [
-      { "key": "mizan", "x": 435, "bottom": 765, "expr": "warm", "pose": "walk", "walkFromX": 345, "walkToX": 435, "facing": "right" },
-      { "key": "abba", "x": 625, "bottom": 765, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.5 },
-      { "key": "shiuli", "x": 715, "bottom": 760, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.5 },
-      { "key": "guest3", "x": 785, "bottom": 762, "scale": 0.72, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.5 }
-    ],
-    "popups": [{ "kind": "year", "text": "২ মাসের ছুটিতে বাড়ি আসা", "start": 15.05, "end": 17.05 }],
-    "fromZoom": 1.0, "zoom": 1.06, "fromFocusX": 560, "focusX": 560, "fromFocusY": 475, "focusY": 480,
-    "note": "দুই মাসের ছুটিতে বাড়ি ফেরা"
-  },
-  {
-    "id": "s07",
-    "start": 17.12,
-    "end": 19.6,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": false,
-    "chars": [
-      { "key": "mizan", "x": 435, "bottom": 765, "expr": "warm", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "abba", "x": 625, "bottom": 765, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "shiuli", "x": 715, "bottom": 760, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 785, "bottom": 762, "scale": 0.72, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.0 }
-    ],
-    "popups": [{ "kind": "badge", "text": "আব্বা • বয়স ৭১ বছর", "start": 17.55, "end": 19.55 }],
-    "fromZoom": 1.06, "zoom": 1.18, "fromFocusX": 560, "focusX": 625, "fromFocusY": 480, "focusY": 515,
-    "note": "বাড়িতে আব্বা, বয়স ৭১"
-  },
-  {
-    "id": "s08",
-    "start": 19.6,
-    "end": 23.04,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": false,
-    "chars": [
-      { "key": "mizan", "x": 435, "bottom": 765, "expr": "warm", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "abba", "x": 625, "bottom": 765, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "shiuli", "x": 715, "bottom": 760, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 785, "bottom": 762, "scale": 0.72, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.0 }
-    ],
-    "popups": [{ "kind": "badge", "text": "বউ শিউলি • ছেলে ফারদিন (৭)", "start": 19.85, "end": 22.95 }],
-    "fromZoom": 1.18, "zoom": 1.16, "fromFocusX": 625, "focusX": 695, "fromFocusY": 515, "focusY": 510,
-    "note": "বউ শিউলি ও ছেলে ফারদিন"
-  },
-  {
-    "id": "s09",
-    "start": 23.04,
-    "end": 25.01,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": true,
-    "chars": [
-      { "key": "mizan", "x": 435, "bottom": 765, "expr": "sad", "pose": "stand", "facing": "right" },
-      { "key": "abba", "x": 625, "bottom": 765, "expr": "sad", "pose": "head_down", "facing": "left" },
-      { "key": "shiuli", "x": 715, "bottom": 760, "expr": "upset", "pose": "stand", "facing": "left" },
-      { "key": "guest3", "x": 785, "bottom": 762, "scale": 0.72, "expr": "sad", "pose": "stand", "facing": "left" }
-    ],
-    "popups": [{ "kind": "clock", "text": "আম্মা মারা গেছেন ৮ বছর আগে", "start": 23.25, "end": 24.98 }],
-    "fromZoom": 1.16, "zoom": 1.04, "fromFocusX": 695, "focusX": 585, "fromFocusY": 510, "focusY": 485,
-    "note": "আম্মা মারা গেছেন আট বছর আগে"
-  },
-  {
-    "id": "s10",
-    "start": 25.01,
-    "end": 28.37,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": false,
-    "timeJump": true,
-    "sfx": [{ "file": "morning_birds.wav", "at": 25.1, "volume": 0.08 }],
-    "chars": [
-      { "key": "mizan", "x": 450, "bottom": 765, "expr": "warm", "pose": "hold_tea", "facing": "right", "lookX": 3.5 },
-      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
-    ],
-    "popups": [{ "kind": "badge", "text": "প্রথম দিন সকাল", "start": 25.25, "end": 27.6 }],
-    "fromZoom": 1.04, "zoom": 1.12, "fromFocusX": 555, "focusX": 555, "fromFocusY": 485, "focusY": 500,
-    "note": "প্রথম দিন সকালে চা খেতে খেতে"
-  },
-  {
-    "id": "s11",
-    "start": 28.37,
-    "end": 30.61,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": false,
-    "chars": [
-      { "key": "mizan", "x": 450, "bottom": 765, "expr": "warm", "pose": "hold_tea", "facing": "right", "lookX": 3.5 },
-      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[29.25, 30.61]] }
-    ],
-    "bubbles": [{ "text": "আর কয়দিন আছিস রে?", "y": 155, "speakerX": 635, "start": 29.15, "end": 30.6 }],
-    "fromZoom": 1.12, "zoom": 1.22, "fromFocusX": 555, "focusX": 605, "fromFocusY": 500, "focusY": 525,
-    "note": "প্রথম দিন আব্বার প্রশ্ন"
-  },
-  {
-    "id": "s12",
-    "start": 30.61,
-    "end": 34.37,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": false,
-    "chars": [
-      { "key": "mizan", "x": 450, "bottom": 765, "expr": "happy", "pose": "hold_tea", "facing": "right", "lookX": 3.5, "talkRanges": [[31.95, 33.09]] },
-      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
-    ],
-    "bubbles": [{ "text": "ষাট দিন, আব্বা।", "y": 155, "speakerX": 450, "start": 31.85, "end": 33.25 }],
-    "popups": [{ "kind": "year", "text": "৬০ দিন", "start": 31.95, "end": 34.3 }],
-    "fromZoom": 1.22, "zoom": 1.2, "fromFocusX": 605, "focusX": 475, "fromFocusY": 525, "focusY": 520,
-    "note": "মিজানের উত্তর: ষাট দিন আব্বা"
-  },
-  {
-    "id": "s13",
-    "start": 34.37,
-    "end": 36.85,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": false,
-    "timeJump": true,
-    "chars": [
-      { "key": "mizan", "x": 450, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[35.85, 36.75]] }
-    ],
-    "bubbles": [{ "text": "আর কয়দিন?", "y": 155, "speakerX": 635, "start": 35.8, "end": 36.85 }],
-    "fromZoom": 1.16, "zoom": 1.22, "fromFocusX": 545, "focusX": 605, "fromFocusY": 510, "focusY": 525,
-    "note": "পরদিন আবার একই প্রশ্ন"
-  },
-  {
-    "id": "s14",
-    "start": 36.85,
-    "end": 39.5,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": false,
-    "chars": [
-      { "key": "mizan", "x": 450, "bottom": 765, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[38.05, 38.95]] },
-      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
-    ],
-    "popups": [{ "kind": "year", "text": "৫৯ দিন", "start": 38.0, "end": 39.45 }],
-    "fromZoom": 1.22, "zoom": 1.18, "fromFocusX": 605, "focusX": 475, "fromFocusY": 525, "focusY": 520,
-    "note": "মিজানের উত্তর: উনষাট"
-  },
-  {
-    "id": "s15",
-    "start": 39.5,
-    "end": 42.46,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": true,
-    "chars": [
-      { "key": "mizan", "x": 450, "bottom": 765, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 }
-    ],
-    "popups": [{ "kind": "clock", "text": "প্রতিদিন একই প্রশ্ন...", "start": 40.2, "end": 42.4 }],
-    "fromZoom": 1.18, "zoom": 1.04, "fromFocusX": 475, "focusX": 545, "fromFocusY": 520, "focusY": 485,
-    "note": "প্রতিদিন একই প্রশ্ন"
-  },
-  {
-    "id": "s16",
-    "start": 42.46,
-    "end": 46.78,
-    "bg": "firti_gamcha_knot_closeup",
-    "darkVignette": true,
-    "chars": [],
-    "popups": [{ "kind": "items", "text": "গামছার খুঁটে বাঁধা কী যেন...", "start": 44.1, "end": 46.72 }],
-    "fromZoom": 1.0, "zoom": 1.12, "fromFocusX": 360, "focusX": 365, "fromFocusY": 460, "focusY": 495,
-    "note": "ক্লোজ-আপ ইনসার্ট: আব্বার গামছার খুঁটে বাঁধা গিঁট"
-  },
-  {
-    "id": "s17",
-    "start": 46.78,
-    "end": 49.66,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": false,
-    "sfx": [{ "file": "footsteps.wav", "at": 47.0, "volume": 0.13 }],
-    "chars": [
-      { "key": "mizan", "x": 420, "bottom": 765, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "abba", "x": 635, "bottom": 765, "expr": "normal", "pose": "walk", "walkFromX": 635, "walkToX": 980, "facing": "right" }
-    ],
-    "fromZoom": 1.0, "zoom": 1.08, "fromFocusX": 540, "focusX": 580, "fromFocusY": 475, "focusY": 485,
-    "note": "আব্বা পুরোপুরি ফ্রেমের বাইরে বের হয়ে যেতেন"
-  },
-  {
-    "id": "s18",
-    "start": 49.66,
-    "end": 52.75,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": true,
-    "timeJump": true,
-    "sfx": [{ "file": "footsteps.wav", "at": 49.85, "volume": 0.11 }],
-    "chars": [
-      { "key": "mizan", "x": 420, "bottom": 765, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "abba", "x": 605, "bottom": 765, "expr": "upset", "pose": "walk", "walkFromX": 960, "walkToX": 605, "facing": "left" }
-    ],
-    "popups": [{ "kind": "items", "text": "গায়ে ধুলা • হাতে সিমেন্টের দাগ", "start": 50.0, "end": 52.7 }],
-    "fromZoom": 1.08, "zoom": 1.18, "fromFocusX": 580, "focusX": 540, "fromFocusY": 485, "focusY": 510,
-    "note": "দুপুরে ফ্রেমের বাইরে থেকে ক্লান্ত, ধুলা ও সিমেন্ট মাখা হাতে ফেরা"
-  },
-  {
-    "id": "s19",
-    "start": 52.75,
-    "end": 55.0,
-    "bg": "firti_courtyard_panoramic",
-    "darkVignette": true,
-    "chars": [
-      { "key": "mizan", "x": 420, "bottom": 765, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "abba", "x": 605, "bottom": 765, "expr": "sad", "pose": "head_down", "facing": "left" }
-    ],
-    "fromZoom": 1.18, "zoom": 1.06, "fromFocusX": 540, "focusX": 510, "fromFocusY": 510, "focusY": 490,
-    "note": "মিজান কখনো জিজ্ঞেস করেনি"
-  },
-  {
-    "id": "s20",
-    "start": 55.0,
-    "end": 59.41,
-    "bg": "firti_bedroom_interior",
-    "darkVignette": false,
-    "chars": [
-      { "key": "mizan", "x": 270, "bottom": 768, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[56.65, 59.35]] },
-      { "key": "shiuli", "x": 465, "bottom": 768, "expr": "sad", "pose": "stand", "facing": "left", "lookX": -3.5 }
-    ],
-    "bubbles": [{ "text": "আব্বা আমারে ভারী ভাবে।\nরোজ দিন গোনে।", "y": 248, "speakerX": 270, "start": 56.65, "end": 59.35 }],
-    "fromZoom": 1.0, "zoom": 1.14, "fromFocusX": 360, "focusX": 350, "fromFocusY": 475, "focusY": 500,
-    "note": "ঘরের ভেতর শিউলির কাছে মিজানের ক্ষোভ"
-  },
-  {
-    "id": "s21",
-    "start": 59.41,
-    "end": 62.21,
-    "bg": "firti_bedroom_interior",
-    "darkVignette": true,
-    "chars": [
-      { "key": "mizan", "x": 270, "bottom": 768, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "shiuli", "x": 465, "bottom": 768, "expr": "sad", "pose": "head_down", "facing": "right" }
-    ],
-    "fromZoom": 1.14, "zoom": 1.22, "fromFocusX": 350, "focusX": 410, "fromFocusY": 500, "focusY": 515,
-    "note": "শিউলি চুপচাপ মুখ ঘুরিয়ে নিল"
-  },
-  {
-    "id": "s22",
-    "start": 62.21,
-    "end": 65.41,
-    "bg": "firti_courtyard_panoramic",
-    "afternoonTint": true,
-    "darkVignette": false,
-    "sfx": [{ "file": "crowd_murmur.wav", "at": 62.4, "volume": 0.08 }],
-    "chars": [
-      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "mizan", "x": 445, "bottom": 768, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 }
-    ],
-    "popups": [{ "kind": "year", "text": "৪৫ দিনের মাথায় • বিকাল", "start": 62.4, "end": 65.35 }],
-    "fromZoom": 1.0, "zoom": 1.08, "fromFocusX": 450, "focusX": 450, "fromFocusY": 475, "focusY": 485,
-    "note": "৪৫ দিনের মাথায় বিকেলে উঠানে ৫-৬ জন মানুষের আড্ডা"
-  },
-  {
-    "id": "s23",
-    "start": 65.41,
-    "end": 68.74,
-    "bg": "firti_courtyard_panoramic",
-    "afternoonTint": true,
-    "darkVignette": false,
-    "chars": [
-      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "warm", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "mizan", "x": 445, "bottom": 768, "expr": "warm", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 }
-    ],
-    "fromZoom": 1.08, "zoom": 1.12, "fromFocusX": 450, "focusX": 455, "fromFocusY": 485, "focusY": 500,
-    "note": "নুরুল চাচাসহ প্রতিবেশীদের সাথে মিজানের কথা"
-  },
-  {
-    "id": "s24",
-    "start": 68.74,
-    "end": 71.22,
-    "bg": "firti_courtyard_panoramic",
-    "afternoonTint": true,
-    "darkVignette": false,
-    "sfx": [{ "file": "footsteps.wav", "at": 68.9, "volume": 0.12 }],
-    "chars": [
-      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "mizan", "x": 445, "bottom": 768, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "abba", "x": 715, "bottom": 765, "expr": "normal", "pose": "walk", "facing": "left", "lookX": -3.5, "walkFromX": 860, "walkToX": 715 }
-    ],
-    "fromZoom": 1.12, "zoom": 1.1, "fromFocusX": 455, "focusX": 490, "fromFocusY": 500, "focusY": 505,
-    "note": "আব্বা সবার সামনে এসে দাঁড়ালেন"
-  },
-  {
-    "id": "s25",
-    "start": 71.22,
-    "end": 73.55,
-    "bg": "firti_courtyard_panoramic",
-    "afternoonTint": true,
-    "darkVignette": false,
-    "chars": [
-      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "mizan", "x": 445, "bottom": 768, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "abba", "x": 715, "bottom": 765, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[72.1, 73.5]] }
-    ],
-    "bubbles": [{ "text": "আর কয়দিন আছিস রে?", "y": 152, "speakerX": 715, "start": 72.05, "end": 73.52 }],
-    "fromZoom": 1.1, "zoom": 1.1, "fromFocusX": 490, "focusX": 500, "fromFocusY": 505, "focusY": 510,
-    "note": "সবার সামনে আব্বার প্রশ্ন"
-  },
-  {
-    "id": "s26",
-    "start": 73.55,
-    "end": 76.9,
-    "bg": "firti_courtyard_panoramic",
-    "afternoonTint": true,
-    "darkVignette": true,
-    "chars": [
-      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "mizan", "x": 445, "bottom": 768, "expr": "angry", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "abba", "x": 715, "bottom": 765, "expr": "worried", "pose": "stand", "facing": "left", "lookX": -3.5 }
-    ],
-    "fromZoom": 1.1, "zoom": 1.12, "fromFocusX": 500, "focusX": 480, "fromFocusY": 510, "focusY": 510,
-    "note": "মিজানের মাথায় রক্ত উঠে গেল"
-  },
-  {
-    "id": "s27",
-    "start": 76.9,
-    "end": 79.3,
-    "bg": "firti_courtyard_panoramic",
-    "afternoonTint": true,
-    "darkVignette": true,
-    "chars": [
-      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "mizan", "x": 445, "bottom": 768, "expr": "angry", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[77.1, 79.3]] },
-      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "stand", "facing": "left", "lookX": -3.5 }
-    ],
-    "bubbles": [{ "text": "আব্বা, রোজ রোজ একই কথা!", "y": 148, "speakerX": 445, "start": 77.15, "end": 79.28 }],
-    "fromZoom": 1.12, "zoom": 1.12, "fromFocusX": 480, "focusX": 485, "fromFocusY": 510, "focusY": 510,
-    "note": "মিজানের চিৎকার ১"
-  },
-  {
-    "id": "s28",
-    "start": 79.3,
-    "end": 82.65,
-    "bg": "firti_courtyard_panoramic",
-    "afternoonTint": true,
-    "darkVignette": true,
-    "chars": [
-      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "mizan", "x": 445, "bottom": 768, "expr": "angry", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[79.3, 82.6]] },
-      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "stand", "facing": "left", "lookX": -3.5 }
-    ],
-    "popups": [{ "kind": "items", "text": "ফিরতি টিকিট তো কাটাই আছে!", "start": 79.65, "end": 82.6 }],
-    "fromZoom": 1.12, "zoom": 1.1, "fromFocusX": 485, "focusX": 490, "fromFocusY": 510, "focusY": 508,
-    "note": "মিজানের চিৎকার ২: ফিরতি টিকিট তো কাটাই আছে!"
-  },
-  {
-    "id": "s29",
-    "start": 82.65,
-    "end": 85.45,
-    "bg": "firti_courtyard_panoramic",
-    "afternoonTint": true,
-    "darkVignette": true,
-    "chars": [
-      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "mizan", "x": 445, "bottom": 768, "expr": "angry", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[82.65, 85.45]] },
-      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "head_down", "facing": "left", "lookX": -3.5 }
-    ],
-    "bubbles": [{ "text": "আইজই চইলা যাই!\nমানুষ কী কইব?", "y": 145, "speakerX": 445, "start": 82.7, "end": 85.4 }],
-    "fromZoom": 1.1, "zoom": 1.12, "fromFocusX": 490, "focusX": 485, "fromFocusY": 508, "focusY": 510,
-    "note": "মিজানের চিৎকার ৩"
-  },
-  {
-    "id": "s30",
-    "start": 85.45,
-    "end": 87.93,
-    "bg": "firti_courtyard_panoramic",
-    "afternoonTint": true,
-    "darkVignette": true,
-    "chars": [
-      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "mizan", "x": 445, "bottom": 768, "expr": "angry", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[85.45, 87.9]] },
-      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "head_down", "facing": "left", "lookX": -3.5 }
-    ],
-    "fromZoom": 1.12, "zoom": 1.12, "fromFocusX": 485, "focusX": 500, "fromFocusY": 510, "focusY": 510,
-    "note": "আব্বা মাথা নিচু করে নীরবে শুনছেন"
-  },
-  {
-    "id": "s31",
-    "start": 87.93,
-    "end": 92.25,
-    "bg": "firti_courtyard_panoramic",
-    "afternoonTint": true,
-    "darkVignette": true,
-    "chars": [
-      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "worried", "pose": "stand", "facing": "right", "lookX": 3.5, "talkRanges": [[89.25, 92.2]] },
-      { "key": "mizan", "x": 445, "bottom": 768, "expr": "upset", "pose": "stand", "facing": "right", "lookX": -3.5 },
-      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "head_down", "facing": "left", "lookX": -3.5 }
-    ],
-    "bubbles": [{ "text": "মিজান, বাপরে এইভাবে কইতে নাই।", "y": 152, "speakerX": 335, "start": 89.25, "end": 92.2 }],
-    "fromZoom": 1.12, "zoom": 1.1, "fromFocusX": 500, "focusX": 465, "fromFocusY": 510, "focusY": 508,
-    "note": "নুরুল চাচার শাসন"
-  },
-  {
-    "id": "s32",
-    "start": 92.25,
-    "end": 94.25,
-    "bg": "firti_courtyard_panoramic",
-    "afternoonTint": true,
-    "darkVignette": true,
-    "chars": [
-      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "mizan", "x": 445, "bottom": 768, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "head_down", "facing": "left", "lookX": -3.5 }
-    ],
-    "fromZoom": 1.1, "zoom": 1.12, "fromFocusX": 465, "focusX": 505, "fromFocusY": 508, "focusY": 512,
-    "note": "আব্বা একটা কথাও বললেন না"
-  },
-  {
-    "id": "s33",
-    "start": 94.25,
-    "end": 96.6,
-    "bg": "firti_gamcha_knot_closeup",
-    "darkVignette": true,
-    "chars": [],
-    "popups": [{ "kind": "items", "text": "গামছার খুঁটটা মুঠায় চাইপা ধরলেন", "start": 94.45, "end": 96.55 }],
-    "fromZoom": 1.04, "zoom": 1.18, "fromFocusX": 360, "focusX": 365, "fromFocusY": 480, "focusY": 515,
-    "note": "গামছার খুঁট মুঠায় চেপে ধরার ক্লোজ-আপ"
-  },
-  {
-    "id": "s34",
-    "start": 96.6,
-    "end": 99.34,
-    "bg": "firti_courtyard_panoramic",
-    "afternoonTint": true,
-    "darkVignette": true,
-    "sfx": [{ "file": "footsteps.wav", "at": 96.8, "volume": 0.11 }],
-    "chars": [
-      { "key": "guest1", "x": 235, "bottom": 754, "scale": 0.93, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.0 },
-      { "key": "nurul_chacha", "x": 335, "bottom": 762, "expr": "normal", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "mizan", "x": 445, "bottom": 768, "expr": "upset", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "guest2", "x": 555, "bottom": 756, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "guest3", "x": 625, "bottom": 752, "scale": 0.92, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.0 },
-      { "key": "abba", "x": 715, "bottom": 765, "expr": "sad", "pose": "walk", "facing": "right", "walkFromX": 715, "walkToX": 940 }
-    ],
-    "fromZoom": 1.12, "zoom": 1.04, "fromFocusX": 505, "focusX": 490, "fromFocusY": 512, "focusY": 485,
-    "note": "আব্বা নীরবে ঘুরে পুরোপুরি ফ্রেমের বাইরে চলে গেলেন"
-  },
-  {
-    "id": "s35",
-    "start": 99.34,
-    "end": 102.15,
-    "bg": "firti_bedroom_interior",
-    "darkVignette": true,
-    "sfx": [{ "file": "clock_tick.wav", "at": 99.45, "volume": 0.1 }],
-    "chars": [
-      { "key": "mizan", "x": 455, "bottom": 768, "expr": "worried", "pose": "stand", "facing": "left" }
-    ],
-    "popups": [{ "kind": "clock", "text": "পরদিন ভোর ৫:০০টা", "start": 99.8, "end": 102.1 }],
-    "fromZoom": 1.0, "zoom": 1.08, "fromFocusX": 360, "focusX": 360, "fromFocusY": 445, "focusY": 430,
-    "note": "ভোর ৫টায় মিজানের ঘুম ভাঙল"
-  },
-  {
-    "id": "s36",
-    "start": 102.15,
-    "end": 104.78,
-    "bg": "firti_bedroom_interior",
-    "darkVignette": true,
-    "chars": [
-      { "key": "mizan", "x": 455, "bottom": 768, "expr": "worried", "pose": "stand", "facing": "left", "lookX": -3.5 }
-    ],
-    "popups": [{ "kind": "items", "text": "আব্বার বিছানা খালি", "start": 102.3, "end": 104.7 }],
-    "fromZoom": 1.08, "zoom": 1.18, "fromFocusX": 360, "focusX": 290, "fromFocusY": 430, "focusY": 520,
-    "note": "আব্বার খালি বিছানা"
-  },
-  {
-    "id": "s37",
-    "start": 104.78,
-    "end": 107.1,
-    "bg": "firti_bedroom_interior",
-    "darkVignette": true,
-    "sfx": [{ "file": "whoosh.wav", "at": 105.4, "volume": 0.11 }],
-    "chars": [
-      { "key": "mizan", "x": 475, "bottom": 768, "expr": "surprised", "pose": "walk", "walkFromX": 455, "walkToX": 525, "facing": "right" }
-    ],
-    "popups": [{ "kind": "badge", "text": "বালতি আর বেলচার শব্দ...", "start": 105.2, "end": 107.05 }],
-    "fromZoom": 1.18, "zoom": 1.08, "fromFocusX": 290, "focusX": 420, "fromFocusY": 520, "focusY": 495,
-    "note": "বালতি আর বেলচার শব্দ শুনে দরজার দিকে এগোনো"
-  },
-  {
-    "id": "s38",
-    "start": 107.1,
-    "end": 110.22,
-    "bg": "firti_shop_construction_dawn",
-    "darkVignette": false,
+    "popup": {
+      "kind": "year",
+      "title": "১৪ বছর",
+      "subtitle": "বিদেশে রক্ত পানি করা শ্রম",
+      "x": 360,
+      "y": 135,
+      "startOffsetFrames": 6
+    },
     "sfx": [
-      { "file": "morning_birds.wav", "at": 107.2, "volume": 0.08 },
-      { "file": "footsteps.wav", "at": 107.6, "volume": 0.12 }
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.19,
+        "delayFrames": 6
+      },
+      {
+        "file": "sfx/morning_birds.wav",
+        "volume": 0.08,
+        "delayFrames": 0
+      }
     ],
-    "chars": [
-      { "key": "mizan", "x": 165, "bottom": 775, "expr": "worried", "pose": "walk", "walkFromX": 95, "walkToX": 165, "facing": "right", "lookX": 3.5 },
-      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "upset", "pose": "carry_bucket", "facing": "right" },
-      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
-    ],
-    "fromZoom": 1.0, "zoom": 1.05, "fromFocusX": 360, "focusX": 360, "fromFocusY": 475, "focusY": 475,
-    "note": "ভোরের আলোয় রাস্তার ধারে অর্ধেক গাঁথা ইটের ঘর ও বাঁশের ভারা"
+    "startFrame": 0,
+    "durationFrames": 84,
+    "endFrame": 84
   },
   {
-    "id": "s39",
-    "start": 110.22,
-    "end": 113.93,
-    "bg": "firti_shop_construction_dawn",
-    "darkVignette": false,
+    "id": "S02",
+    "start": 2.8,
+    "end": 5.3,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": false,
+    "fromZoom": 1.12,
+    "toZoom": 1.22,
+    "fromFocusX": 360,
+    "toFocusX": 340,
+    "fromFocusY": 470,
+    "toFocusY": 455,
     "chars": [
-      { "key": "mizan", "x": 165, "bottom": 775, "expr": "surprised", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "upset", "pose": "carry_bucket", "facing": "right" },
-      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
+      {
+        "id": "shihab22",
+        "x": 340,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "surprised",
+        "pose": "stand",
+        "look": "center",
+        "objectProp": "bag"
+      },
+      {
+        "id": "sakib",
+        "x": 545,
+        "bottom": 620,
+        "scale": 0.62,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      },
+      {
+        "id": "tuni",
+        "x": 615,
+        "bottom": 625,
+        "scale": 0.6,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      }
     ],
-    "popups": [{ "kind": "items", "text": "অর্ধেক গাঁথা ইটের ঘর • বাঁশের ভারা", "start": 111.9, "end": 113.88 }],
-    "fromZoom": 1.05, "zoom": 1.1, "fromFocusX": 360, "focusX": 375, "fromFocusY": 475, "focusY": 485,
-    "note": "অর্ধেক গাঁথা ইটের ঘর দেখে স্তব্ধ মিজান"
+    "sfx": [],
+    "startFrame": 84,
+    "durationFrames": 75,
+    "endFrame": 159
   },
   {
-    "id": "s40",
-    "start": 113.93,
-    "end": 116.89,
-    "bg": "firti_shop_construction_dawn",
-    "darkVignette": false,
+    "id": "S03",
+    "start": 5.3,
+    "end": 7.92,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": false,
+    "fromZoom": 1.22,
+    "toZoom": 1.16,
+    "fromFocusX": 340,
+    "toFocusX": 350,
+    "fromFocusY": 455,
+    "toFocusY": 465,
     "chars": [
-      { "key": "mizan", "x": 165, "bottom": 775, "expr": "surprised", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "upset", "pose": "carry_bucket", "facing": "right" },
-      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
+      {
+        "id": "shihab22",
+        "x": 340,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "center",
+        "objectProp": "bag"
+      },
+      {
+        "id": "sakib",
+        "x": 545,
+        "bottom": 620,
+        "scale": 0.62,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      },
+      {
+        "id": "tuni",
+        "x": 615,
+        "bottom": 625,
+        "scale": 0.6,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      }
     ],
-    "fromZoom": 1.1, "zoom": 1.12, "fromFocusX": 375, "focusX": 370, "fromFocusY": 485, "focusY": 495,
-    "note": "বাঁশের ভারার ভেতরে আব্বা!"
+    "sfx": [],
+    "startFrame": 159,
+    "durationFrames": 79,
+    "endFrame": 238
   },
   {
-    "id": "s41",
-    "start": 116.89,
-    "end": 120.01,
-    "bg": "firti_shop_construction_dawn",
-    "darkVignette": true,
+    "id": "S04",
+    "start": 7.92,
+    "end": 10.6,
+    "bg": "bg_saudi_construction",
+    "timeJump": true,
+    "fromZoom": 1.0,
+    "toZoom": 1.12,
+    "fromFocusX": 360,
+    "toFocusX": 330,
+    "fromFocusY": 480,
+    "toFocusY": 470,
     "chars": [
-      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "upset", "pose": "carry_bucket", "facing": "right" },
-      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "worried", "pose": "stand", "facing": "left", "lookX": -3.5 }
+      {
+        "id": "shihab22",
+        "x": 310,
+        "bottom": 800,
+        "scale": 1.05,
+        "expr": "normal",
+        "pose": "stand",
+        "look": "center"
+      }
     ],
-    "popups": [{ "kind": "year", "text": "৭১ বছর বয়সে মাথায় বালুর বালতি!", "start": 117.1, "end": 119.95 }],
-    "fromZoom": 1.12, "zoom": 1.12, "fromFocusX": 370, "focusX": 365, "fromFocusY": 495, "focusY": 495,
-    "note": "৭১ বছর বয়সে আব্বার মাথায় বালুর বালতি!"
+    "popup": {
+      "kind": "location",
+      "title": "সৌদি আরব",
+      "subtitle": "নির্মাণ কোম্পানিতে কাজ",
+      "x": 360,
+      "y": 130,
+      "startOffsetFrames": 12
+    },
+    "sfx": [
+      {
+        "file": "sfx/whoosh.wav",
+        "volume": 0.11,
+        "delayFrames": 0
+      },
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 12
+      }
+    ],
+    "startFrame": 238,
+    "durationFrames": 80,
+    "endFrame": 318
   },
   {
-    "id": "s42",
-    "start": 120.01,
-    "end": 123.29,
-    "bg": "firti_shop_construction_dawn",
-    "darkVignette": false,
+    "id": "S05",
+    "start": 10.6,
+    "end": 13.28,
+    "bg": "bg_saudi_construction",
+    "timeJump": false,
+    "fromZoom": 1.12,
+    "toZoom": 1.22,
+    "fromFocusX": 330,
+    "toFocusX": 315,
+    "fromFocusY": 470,
+    "toFocusY": 450,
     "chars": [
-      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "normal", "pose": "carry_bucket", "facing": "right", "lookX": 3.5 },
-      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "worried", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[121.5, 123.29]] }
+      {
+        "id": "shihab22",
+        "x": 310,
+        "bottom": 800,
+        "scale": 1.05,
+        "expr": "upset",
+        "pose": "walk",
+        "walkFromX": 265,
+        "walkToX": 335,
+        "look": "right"
+      }
     ],
-    "bubbles": [{ "text": "চাচা, চৌদ্দ দিনে...", "y": 148, "speakerX": 515, "start": 121.5, "end": 123.28 }],
-    "fromZoom": 1.12, "zoom": 1.1, "fromFocusX": 365, "focusX": 390, "fromFocusY": 495, "focusY": 500,
-    "note": "রাজমিস্ত্রি হাসানের কথা ১"
+    "sfx": [
+      {
+        "file": "sfx/footsteps.wav",
+        "volume": 0.11,
+        "delayFrames": 4
+      }
+    ],
+    "startFrame": 318,
+    "durationFrames": 80,
+    "endFrame": 398
   },
   {
-    "id": "s43",
-    "start": 123.29,
-    "end": 125.61,
-    "bg": "firti_shop_construction_dawn",
-    "darkVignette": false,
+    "id": "S06",
+    "start": 13.28,
+    "end": 14.98,
+    "bg": "bg_saudi_construction",
+    "timeJump": false,
+    "fromZoom": 1.22,
+    "toZoom": 1.25,
+    "fromFocusX": 315,
+    "toFocusX": 335,
+    "fromFocusY": 450,
+    "toFocusY": 440,
     "chars": [
-      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "normal", "pose": "carry_bucket", "facing": "right", "lookX": 3.5 },
-      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "worried", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[123.29, 125.55]] }
+      {
+        "id": "shihab22",
+        "x": 335,
+        "bottom": 800,
+        "scale": 1.05,
+        "expr": "upset",
+        "pose": "stand",
+        "look": "center"
+      }
     ],
-    "bubbles": [{ "text": "ছাদ, দরজা—সব হইব না।", "y": 148, "speakerX": 515, "start": 123.3, "end": 125.55 }],
-    "popups": [{ "kind": "clock", "text": "হাতে মাত্র ১৪ দিন", "start": 123.35, "end": 125.55 }],
-    "fromZoom": 1.1, "zoom": 1.1, "fromFocusX": 390, "focusX": 395, "fromFocusY": 500, "focusY": 500,
-    "note": "রাজমিস্ত্রি হাসানের কথা ২"
+    "sfx": [],
+    "startFrame": 398,
+    "durationFrames": 51,
+    "endFrame": 449
   },
   {
-    "id": "s44",
-    "start": 125.61,
-    "end": 129.05,
-    "bg": "firti_shop_construction_dawn",
-    "darkVignette": false,
+    "id": "S07",
+    "start": 14.98,
+    "end": 17.78,
+    "bg": "bg_saudi_mess_night",
+    "timeJump": true,
+    "fromZoom": 1.0,
+    "toZoom": 1.14,
+    "fromFocusX": 360,
+    "toFocusX": 340,
+    "fromFocusY": 500,
+    "toFocusY": 490,
     "chars": [
-      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "lookX": 3.5 },
-      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "worried", "pose": "wipe_eyes", "bucketAtFeet": true, "facing": "right", "lookX": 3.5, "talkRanges": [[127.5, 129.05]] },
-      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
+      {
+        "id": "shihab22",
+        "x": 325,
+        "bottom": 765,
+        "scale": 1.02,
+        "expr": "sad",
+        "pose": "sit_floor",
+        "look": "right"
+      }
     ],
-    "bubbles": [{ "text": "হইতেই হইব রে।", "y": 152, "speakerX": 375, "start": 127.5, "end": 129.05 }],
-    "fromZoom": 1.1, "zoom": 1.12, "fromFocusX": 395, "focusX": 375, "fromFocusY": 500, "focusY": 505,
-    "note": "আব্বা বালতি নামিয়ে ঘাম মুছে বললেন: হইতেই হইব রে"
+    "sfx": [
+      {
+        "file": "sfx/night_crickets.wav",
+        "volume": 0.08,
+        "delayFrames": 0
+      }
+    ],
+    "startFrame": 449,
+    "durationFrames": 84,
+    "endFrame": 533
   },
   {
-    "id": "s45",
-    "start": 129.05,
-    "end": 131.25,
-    "bg": "firti_shop_construction_dawn",
-    "darkVignette": true,
+    "id": "S08",
+    "start": 17.78,
+    "end": 20.98,
+    "bg": "bg_saudi_mess_night",
+    "timeJump": false,
+    "fromZoom": 1.14,
+    "toZoom": 1.22,
+    "fromFocusX": 340,
+    "toFocusX": 330,
+    "fromFocusY": 490,
+    "toFocusY": 475,
     "chars": [
-      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "tears": true, "lookX": 3.5 },
-      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "sad", "pose": "stand", "bucketAtFeet": true, "facing": "right", "lookX": 3.5, "talkRanges": [[129.05, 131.2]] },
-      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "sad", "pose": "stand", "facing": "left", "lookX": -3.5 }
+      {
+        "id": "shihab22",
+        "x": 325,
+        "bottom": 765,
+        "scale": 1.02,
+        "expr": "normal",
+        "pose": "sit_floor",
+        "look": "center"
+      }
     ],
-    "bubbles": [{ "text": "ও তো চৌদ্দ দিন পরে চইলা যাইব।", "y": 152, "speakerX": 375, "start": 129.1, "end": 131.2 }],
-    "fromZoom": 1.12, "zoom": 1.12, "fromFocusX": 375, "focusX": 365, "fromFocusY": 505, "focusY": 505,
-    "note": "ও তো চৌদ্দ দিন পরে চইলা যাইব!"
+    "popup": {
+      "kind": "money",
+      "title": "৳ ২৫,০০০ / মাস",
+      "subtitle": "প্রতি মাসে দেশে পাঠানো টাকা",
+      "x": 360,
+      "y": 140,
+      "startOffsetFrames": 12
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.2,
+        "delayFrames": 12
+      }
+    ],
+    "startFrame": 533,
+    "durationFrames": 96,
+    "endFrame": 629
   },
   {
-    "id": "s46",
-    "start": 131.25,
-    "end": 133.9,
-    "bg": "firti_shop_construction_dawn",
-    "darkVignette": true,
+    "id": "S09",
+    "start": 20.98,
+    "end": 24.18,
+    "bg": "bg_village_house_jabbar",
+    "timeJump": true,
+    "fromZoom": 1.0,
+    "toZoom": 1.12,
+    "fromFocusX": 360,
+    "toFocusX": 430,
+    "fromFocusY": 480,
+    "toFocusY": 470,
     "chars": [
-      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "tears": true, "shadowFace": true, "lookX": 3.5 },
-      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "sad", "pose": "stand", "bucketAtFeet": true, "facing": "right", "lookX": 3.5 },
-      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
+      {
+        "id": "dadi",
+        "x": 235,
+        "bottom": 790,
+        "scale": 0.96,
+        "expr": "normal",
+        "pose": "stand",
+        "look": "right"
+      },
+      {
+        "id": "johirul",
+        "x": 465,
+        "bottom": 795,
+        "scale": 1.02,
+        "expr": "happy",
+        "pose": "receive_object",
+        "look": "left",
+        "objectProp": "money"
+      }
     ],
-    "fromZoom": 1.12, "zoom": 1.12, "fromFocusX": 365, "focusX": 345, "fromFocusY": 505, "focusY": 510,
-    "note": "গেটের পাশে পাথর হয়ে দাঁড়িয়ে কাঁদছে মিজান"
+    "sfx": [
+      {
+        "file": "sfx/morning_birds.wav",
+        "volume": 0.08,
+        "delayFrames": 0
+      }
+    ],
+    "startFrame": 629,
+    "durationFrames": 96,
+    "endFrame": 725
   },
   {
-    "id": "s47",
-    "start": 133.9,
-    "end": 137.6,
-    "bg": "firti_shop_construction_dawn",
-    "darkVignette": false,
+    "id": "S10",
+    "start": 24.18,
+    "end": 27.3,
+    "bg": "bg_village_house_jabbar",
+    "timeJump": false,
+    "fromZoom": 1.12,
+    "toZoom": 1.2,
+    "fromFocusX": 430,
+    "toFocusX": 270,
+    "fromFocusY": 470,
+    "toFocusY": 460,
     "chars": [
-      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "tears": true, "lookX": 3.5 },
-      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "normal", "pose": "stand", "bucketAtFeet": true, "facing": "right", "lookX": 3.5 },
-      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[135.25, 137.6]] }
+      {
+        "id": "dadi",
+        "x": 235,
+        "bottom": 790,
+        "scale": 0.96,
+        "expr": "normal",
+        "pose": "stand",
+        "look": "right"
+      },
+      {
+        "id": "johirul",
+        "x": 465,
+        "bottom": 795,
+        "scale": 1.02,
+        "expr": "normal",
+        "pose": "stand",
+        "look": "left",
+        "objectProp": "money"
+      }
     ],
-    "bubbles": [{ "text": "চাচা, সাইনবোর্ডওয়ালা কাল আসব।", "y": 152, "speakerX": 515, "start": 135.25, "end": 137.55 }],
-    "fromZoom": 1.12, "zoom": 1.1, "fromFocusX": 345, "focusX": 390, "fromFocusY": 510, "focusY": 505,
-    "note": "হাসানের প্রশ্ন: সাইনবোর্ডওয়ালা কাল আসবে"
+    "sfx": [],
+    "startFrame": 725,
+    "durationFrames": 94,
+    "endFrame": 819
   },
   {
-    "id": "s48",
-    "start": 137.6,
-    "end": 139.55,
-    "bg": "firti_shop_construction_dawn",
-    "darkVignette": false,
+    "id": "S11",
+    "start": 27.3,
+    "end": 30.54,
+    "bg": "bg_village_house_jabbar",
+    "timeJump": false,
+    "fromZoom": 1.2,
+    "toZoom": 1.06,
+    "fromFocusX": 270,
+    "toFocusX": 360,
+    "fromFocusY": 460,
+    "toFocusY": 475,
     "chars": [
-      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "tears": true, "lookX": 3.5 },
-      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "normal", "pose": "stand", "bucketAtFeet": true, "facing": "right", "lookX": 3.5 },
-      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5, "talkRanges": [[137.6, 139.15]] }
+      {
+        "id": "dadi",
+        "x": 235,
+        "bottom": 790,
+        "scale": 0.96,
+        "expr": "normal",
+        "pose": "stand",
+        "look": "right"
+      },
+      {
+        "id": "johirul",
+        "x": 465,
+        "bottom": 795,
+        "scale": 1.02,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "center",
+        "objectProp": "money"
+      }
     ],
-    "bubbles": [{ "text": "দোকানের নাম কী লিখব?", "y": 152, "speakerX": 515, "start": 137.62, "end": 139.35 }],
-    "fromZoom": 1.1, "zoom": 1.1, "fromFocusX": 390, "focusX": 385, "fromFocusY": 505, "focusY": 505,
-    "note": "দোকানের নাম কী লিখব?"
+    "sfx": [],
+    "startFrame": 819,
+    "durationFrames": 97,
+    "endFrame": 916
   },
   {
-    "id": "s49",
-    "start": 139.55,
-    "end": 142.45,
-    "bg": "firti_shop_construction_dawn",
-    "darkVignette": true,
+    "id": "S12",
+    "start": 30.54,
+    "end": 33.98,
+    "bg": "bg_voice_call_split",
+    "timeJump": true,
+    "activeSpeakerSide": "right",
+    "fromZoom": 1.0,
+    "toZoom": 1.0,
+    "fromFocusX": 360,
+    "toFocusX": 360,
+    "fromFocusY": 450,
+    "toFocusY": 450,
     "chars": [
-      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "stand", "facing": "right", "tears": true, "lookX": 3.5 },
-      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "warm", "pose": "stand", "bucketAtFeet": true, "facing": "right", "lookX": 3.5 },
-      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "normal", "pose": "stand", "facing": "left", "lookX": -3.5 }
+      {
+        "id": "shihab22",
+        "x": 184,
+        "bottom": 735,
+        "scale": 1.12,
+        "expr": "normal",
+        "pose": "phone_ear",
+        "look": "right",
+        "clipRect": {
+          "x": 16,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      },
+      {
+        "id": "dadi",
+        "x": 536,
+        "bottom": 735,
+        "scale": 1.1,
+        "expr": "normal",
+        "pose": "phone_ear",
+        "look": "left",
+        "talking": true,
+        "clipRect": {
+          "x": 369,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      }
     ],
-    "fromZoom": 1.1, "zoom": 1.12, "fromFocusX": 385, "focusX": 375, "fromFocusY": 505, "focusY": 510,
-    "note": "আব্বা এক মুহূর্ত চুপ থাকলেন"
+    "sfx": [
+      {
+        "file": "sfx/phone_ring.wav",
+        "volume": 0.12,
+        "delayFrames": 0
+      }
+    ],
+    "startFrame": 916,
+    "durationFrames": 103,
+    "endFrame": 1019
   },
   {
-    "id": "s50",
-    "start": 142.45,
-    "end": 144.85,
-    "bg": "firti_signboard_closeup",
-    "darkVignette": false,
-    "sfx": [{ "file": "whoosh.wav", "at": 142.5, "volume": 0.12 }],
+    "id": "S13",
+    "start": 33.98,
+    "end": 36.22,
+    "bg": "bg_voice_call_split",
+    "timeJump": false,
+    "activeSpeakerSide": "right",
+    "fromZoom": 1.0,
+    "toZoom": 1.0,
+    "fromFocusX": 360,
+    "toFocusX": 360,
+    "fromFocusY": 450,
+    "toFocusY": 450,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 184,
+        "bottom": 735,
+        "scale": 1.12,
+        "expr": "happy",
+        "pose": "phone_ear",
+        "look": "right",
+        "clipRect": {
+          "x": 16,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      },
+      {
+        "id": "dadi",
+        "x": 536,
+        "bottom": 735,
+        "scale": 1.1,
+        "expr": "normal",
+        "pose": "phone_ear",
+        "look": "left",
+        "talking": true,
+        "clipRect": {
+          "x": 369,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      }
+    ],
+    "bubble": {
+      "text": "বাবা, ঠিকমতো খাইছিস?",
+      "speakerX": 536,
+      "speakerHeadTopY": 210,
+      "yOverride": 84,
+      "startOffsetFrames": 4
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 4
+      }
+    ],
+    "startFrame": 1019,
+    "durationFrames": 68,
+    "endFrame": 1087
+  },
+  {
+    "id": "S14",
+    "start": 36.22,
+    "end": 39.82,
+    "bg": "bg_voice_call_split",
+    "timeJump": false,
+    "activeSpeakerSide": "left",
+    "fromZoom": 1.0,
+    "toZoom": 1.0,
+    "fromFocusX": 360,
+    "toFocusX": 360,
+    "fromFocusY": 450,
+    "toFocusY": 450,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 184,
+        "bottom": 735,
+        "scale": 1.12,
+        "expr": "happy",
+        "pose": "phone_ear",
+        "look": "right",
+        "talking": true,
+        "clipRect": {
+          "x": 16,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      },
+      {
+        "id": "dadi",
+        "x": 536,
+        "bottom": 735,
+        "scale": 1.1,
+        "expr": "upset",
+        "pose": "phone_ear",
+        "look": "left",
+        "clipRect": {
+          "x": 369,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      }
+    ],
+    "bubble": {
+      "text": "মা, বাড়ির কাজ কতদূর?",
+      "speakerX": 184,
+      "speakerHeadTopY": 210,
+      "yOverride": 84,
+      "startOffsetFrames": 18
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 18
+      }
+    ],
+    "startFrame": 1087,
+    "durationFrames": 108,
+    "endFrame": 1195
+  },
+  {
+    "id": "S15",
+    "start": 39.82,
+    "end": 42.83,
+    "bg": "bg_voice_call_split",
+    "timeJump": false,
+    "activeSpeakerSide": "right",
+    "fromZoom": 1.0,
+    "toZoom": 1.0,
+    "fromFocusX": 360,
+    "toFocusX": 360,
+    "fromFocusY": 450,
+    "toFocusY": 450,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 184,
+        "bottom": 735,
+        "scale": 1.12,
+        "expr": "normal",
+        "pose": "phone_ear",
+        "look": "right",
+        "clipRect": {
+          "x": 16,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      },
+      {
+        "id": "dadi",
+        "x": 536,
+        "bottom": 735,
+        "scale": 1.1,
+        "expr": "upset",
+        "pose": "phone_ear",
+        "look": "left",
+        "clipRect": {
+          "x": 369,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      }
+    ],
+    "sfx": [],
+    "startFrame": 1195,
+    "durationFrames": 90,
+    "endFrame": 1285
+  },
+  {
+    "id": "S16",
+    "start": 42.83,
+    "end": 45.32,
+    "bg": "bg_voice_call_split",
+    "timeJump": false,
+    "activeSpeakerSide": "right",
+    "fromZoom": 1.0,
+    "toZoom": 1.0,
+    "fromFocusX": 360,
+    "toFocusX": 360,
+    "fromFocusY": 450,
+    "toFocusY": 450,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 184,
+        "bottom": 735,
+        "scale": 1.12,
+        "expr": "normal",
+        "pose": "phone_ear",
+        "look": "right",
+        "clipRect": {
+          "x": 16,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      },
+      {
+        "id": "dadi",
+        "x": 536,
+        "bottom": 735,
+        "scale": 1.1,
+        "expr": "upset",
+        "pose": "phone_ear",
+        "look": "left",
+        "talking": true,
+        "clipRect": {
+          "x": 369,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      }
+    ],
+    "bubble": {
+      "text": "ভাই দেখতেছে, তুই চিন্তা করিস না।",
+      "speakerX": 536,
+      "speakerHeadTopY": 210,
+      "yOverride": 84,
+      "startOffsetFrames": 2
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 2
+      }
+    ],
+    "startFrame": 1285,
+    "durationFrames": 75,
+    "endFrame": 1360
+  },
+  {
+    "id": "S17",
+    "start": 45.32,
+    "end": 48.27,
+    "bg": "bg_saudi_mess_night",
+    "timeJump": true,
+    "fromZoom": 1.05,
+    "toZoom": 1.16,
+    "fromFocusX": 360,
+    "toFocusX": 345,
+    "fromFocusY": 485,
+    "toFocusY": 470,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 345,
+        "bottom": 765,
+        "scale": 1.04,
+        "expr": "sad",
+        "pose": "sit_floor",
+        "look": "center"
+      }
+    ],
+    "sfx": [
+      {
+        "file": "sfx/night_crickets.wav",
+        "volume": 0.07,
+        "delayFrames": 0
+      }
+    ],
+    "startFrame": 1360,
+    "durationFrames": 88,
+    "endFrame": 1448
+  },
+  {
+    "id": "S18",
+    "start": 48.27,
+    "end": 50.83,
+    "bg": "bg_saudi_mess_night",
+    "timeJump": false,
+    "fromZoom": 1.16,
+    "toZoom": 1.24,
+    "fromFocusX": 345,
+    "toFocusX": 345,
+    "fromFocusY": 470,
+    "toFocusY": 455,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 345,
+        "bottom": 765,
+        "scale": 1.04,
+        "expr": "sad",
+        "pose": "head_down",
+        "look": "center"
+      }
+    ],
+    "sfx": [],
+    "startFrame": 1448,
+    "durationFrames": 77,
+    "endFrame": 1525
+  },
+  {
+    "id": "S19",
+    "start": 50.83,
+    "end": 53.55,
+    "bg": "bg_saudi_construction",
+    "timeJump": true,
+    "fromZoom": 1.0,
+    "toZoom": 1.14,
+    "fromFocusX": 360,
+    "toFocusX": 340,
+    "fromFocusY": 480,
+    "toFocusY": 465,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 340,
+        "bottom": 800,
+        "scale": 1.04,
+        "expr": "upset",
+        "pose": "stand",
+        "look": "center"
+      }
+    ],
+    "popup": {
+      "kind": "year",
+      "title": "১৪ বছরে একবারও না",
+      "subtitle": "ছুটির টিকিটের টাকাও জমাতাম",
+      "x": 360,
+      "y": 135,
+      "startOffsetFrames": 6
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.19,
+        "delayFrames": 6
+      }
+    ],
+    "startFrame": 1525,
+    "durationFrames": 81,
+    "endFrame": 1606
+  },
+  {
+    "id": "S20",
+    "start": 53.55,
+    "end": 56.65,
+    "bg": "bg_saudi_construction",
+    "timeJump": false,
+    "fromZoom": 1.14,
+    "toZoom": 1.22,
+    "fromFocusX": 340,
+    "toFocusX": 340,
+    "fromFocusY": 465,
+    "toFocusY": 455,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 340,
+        "bottom": 800,
+        "scale": 1.04,
+        "expr": "normal",
+        "pose": "stand",
+        "look": "center"
+      }
+    ],
+    "sfx": [],
+    "startFrame": 1606,
+    "durationFrames": 94,
+    "endFrame": 1700
+  },
+  {
+    "id": "S21",
+    "start": 56.65,
+    "end": 59.29,
+    "bg": "bg_voice_call_split",
+    "timeJump": true,
+    "activeSpeakerSide": "right",
+    "fromZoom": 1.0,
+    "toZoom": 1.0,
+    "fromFocusX": 360,
+    "toFocusX": 360,
+    "fromFocusY": 450,
+    "toFocusY": 450,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 184,
+        "bottom": 735,
+        "scale": 1.12,
+        "expr": "happy",
+        "pose": "phone_ear",
+        "look": "right",
+        "clipRect": {
+          "x": 16,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      },
+      {
+        "id": "dadi",
+        "x": 536,
+        "bottom": 735,
+        "scale": 1.1,
+        "expr": "happy",
+        "pose": "phone_ear",
+        "look": "left",
+        "talking": true,
+        "clipRect": {
+          "x": 369,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      }
+    ],
+    "bubble": {
+      "text": "বিয়ে কর বাবা।",
+      "speakerX": 536,
+      "speakerHeadTopY": 210,
+      "yOverride": 84,
+      "startOffsetFrames": 14
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 14
+      }
+    ],
+    "startFrame": 1700,
+    "durationFrames": 79,
+    "endFrame": 1779
+  },
+  {
+    "id": "S22",
+    "start": 59.29,
+    "end": 62.17,
+    "bg": "bg_voice_call_split",
+    "timeJump": false,
+    "activeSpeakerSide": "left",
+    "fromZoom": 1.0,
+    "toZoom": 1.0,
+    "fromFocusX": 360,
+    "toFocusX": 360,
+    "fromFocusY": 450,
+    "toFocusY": 450,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 184,
+        "bottom": 735,
+        "scale": 1.12,
+        "expr": "happy",
+        "pose": "phone_ear",
+        "look": "right",
+        "talking": true,
+        "clipRect": {
+          "x": 16,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      },
+      {
+        "id": "dadi",
+        "x": 536,
+        "bottom": 735,
+        "scale": 1.1,
+        "expr": "normal",
+        "pose": "phone_ear",
+        "look": "left",
+        "clipRect": {
+          "x": 369,
+          "y": 165,
+          "w": 335,
+          "h": 574
+        }
+      }
+    ],
+    "bubble": {
+      "text": "আগে বাড়ি, তারপর বিয়ে।",
+      "speakerX": 184,
+      "speakerHeadTopY": 210,
+      "yOverride": 84,
+      "startOffsetFrames": 14
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 14
+      }
+    ],
+    "startFrame": 1779,
+    "durationFrames": 86,
+    "endFrame": 1865
+  },
+  {
+    "id": "S23",
+    "start": 62.17,
+    "end": 66.57,
+    "bg": "bg_saudi_mess_night",
+    "timeJump": true,
+    "fromZoom": 1.0,
+    "toZoom": 1.14,
+    "fromFocusX": 360,
+    "toFocusX": 355,
+    "fromFocusY": 480,
+    "toFocusY": 465,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 355,
+        "bottom": 790,
+        "scale": 1.05,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "center",
+        "objectProp": "bag"
+      }
+    ],
+    "sfx": [
+      {
+        "file": "sfx/whoosh.wav",
+        "volume": 0.1,
+        "delayFrames": 0
+      }
+    ],
+    "startFrame": 1865,
+    "durationFrames": 132,
+    "endFrame": 1997
+  },
+  {
+    "id": "S24",
+    "start": 66.57,
+    "end": 69.45,
+    "bg": "bg_gifts_closeup",
+    "timeJump": true,
+    "fromZoom": 1.0,
+    "toZoom": 1.18,
+    "fromFocusX": 360,
+    "toFocusX": 265,
+    "fromFocusY": 450,
+    "toFocusY": 445,
     "chars": [],
-    "popups": [{ "kind": "year", "text": "“মিজান স্টোর”", "start": 142.9, "end": 144.8, "y": 785 }],
-    "fromZoom": 1.0, "zoom": 1.12, "fromFocusX": 360, "focusX": 360, "fromFocusY": 445, "focusY": 430,
-    "note": "ক্লোজ-আপ: “মিজান স্টোর” সাইনবোর্ড!"
+    "popup": {
+      "kind": "item",
+      "title": "চিকন পাড়ের সাদা শাড়ি",
+      "subtitle": "মায়ের পছন্দের শাড়ি",
+      "x": 360,
+      "y": 135,
+      "startOffsetFrames": 10
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.19,
+        "delayFrames": 10
+      }
+    ],
+    "startFrame": 1997,
+    "durationFrames": 87,
+    "endFrame": 2084
   },
   {
-    "id": "s51",
-    "start": 144.85,
-    "end": 148.08,
-    "bg": "firti_shop_construction_dawn",
-    "darkVignette": true,
-    "chars": [
-      { "key": "mizan", "x": 165, "bottom": 775, "expr": "sad", "pose": "wipe_eyes", "facing": "right", "tears": true, "shadowFace": true, "lookX": 3.5 },
-      { "key": "abba", "x": 375, "bottom": 745, "scale": 0.94, "expr": "warm", "pose": "stand", "bucketAtFeet": true, "facing": "right", "lookX": 3.5 },
-      { "key": "hasan", "x": 515, "bottom": 750, "scale": 0.94, "expr": "warm", "pose": "stand", "facing": "left", "lookX": -3.5 }
+    "id": "S25",
+    "start": 69.45,
+    "end": 72.2,
+    "bg": "bg_gifts_closeup",
+    "timeJump": false,
+    "fromZoom": 1.18,
+    "toZoom": 1.15,
+    "fromFocusX": 265,
+    "toFocusX": 380,
+    "fromFocusY": 445,
+    "toFocusY": 455,
+    "chars": [],
+    "sfx": [],
+    "startFrame": 2084,
+    "durationFrames": 82,
+    "endFrame": 2166
+  },
+  {
+    "id": "S26",
+    "start": 72.2,
+    "end": 75.0,
+    "bg": "bg_gifts_closeup",
+    "timeJump": false,
+    "fromZoom": 1.15,
+    "toZoom": 1.24,
+    "fromFocusX": 380,
+    "toFocusX": 510,
+    "fromFocusY": 455,
+    "toFocusY": 465,
+    "chars": [],
+    "popup": {
+      "kind": "item",
+      "title": "নতুন তালা",
+      "subtitle": "নিজের বাড়ির দরজার জন্য",
+      "x": 360,
+      "y": 135,
+      "startOffsetFrames": 12
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.19,
+        "delayFrames": 12
+      }
     ],
-    "popups": [{ "kind": "items", "text": "আমার নামে কেন?", "start": 146.4, "end": 148.05, "y": 785 }],
-    "fromZoom": 1.04, "zoom": 1.12, "fromFocusX": 350, "focusX": 335, "fromFocusY": 495, "focusY": 510,
-    "note": "ক্লাইম্যাক্স সমাপ্তি: আমি জীবনে কোনোদিন দোকান চাই নাই, আমার নামে কেন?"
+    "startFrame": 2166,
+    "durationFrames": 84,
+    "endFrame": 2250
+  },
+  {
+    "id": "S27",
+    "start": 75.0,
+    "end": 79.08,
+    "bg": "bg_gifts_closeup",
+    "timeJump": false,
+    "fromZoom": 1.24,
+    "toZoom": 1.04,
+    "fromFocusX": 510,
+    "toFocusX": 360,
+    "fromFocusY": 465,
+    "toFocusY": 450,
+    "chars": [],
+    "sfx": [],
+    "startFrame": 2250,
+    "durationFrames": 122,
+    "endFrame": 2372
+  },
+  {
+    "id": "S28",
+    "start": 79.08,
+    "end": 80.84,
+    "bg": "bg_journey_bus_boat",
+    "timeJump": true,
+    "journeyMode": "bus",
+    "fromZoom": 1.0,
+    "toZoom": 1.1,
+    "fromFocusX": 360,
+    "toFocusX": 320,
+    "fromFocusY": 460,
+    "toFocusY": 455,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 260,
+        "bottom": 765,
+        "scale": 1.05,
+        "expr": "happy",
+        "pose": "sit_bus",
+        "look": "left"
+      }
+    ],
+    "sfx": [
+      {
+        "file": "sfx/bus_hum.wav",
+        "volume": 0.1,
+        "delayFrames": 0
+      }
+    ],
+    "startFrame": 2372,
+    "durationFrames": 53,
+    "endFrame": 2425
+  },
+  {
+    "id": "S29",
+    "start": 80.84,
+    "end": 82.8,
+    "bg": "bg_journey_bus_boat",
+    "timeJump": true,
+    "journeyMode": "boat",
+    "fromZoom": 1.0,
+    "toZoom": 1.12,
+    "fromFocusX": 360,
+    "toFocusX": 360,
+    "fromFocusY": 480,
+    "toFocusY": 470,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 360,
+        "bottom": 665,
+        "scale": 0.85,
+        "expr": "happy",
+        "pose": "sit",
+        "look": "right"
+      }
+    ],
+    "sfx": [
+      {
+        "file": "sfx/morning_birds.wav",
+        "volume": 0.08,
+        "delayFrames": 0
+      }
+    ],
+    "startFrame": 2425,
+    "durationFrames": 59,
+    "endFrame": 2484
+  },
+  {
+    "id": "S30",
+    "start": 82.8,
+    "end": 86.87,
+    "bg": "bg_village_path_return",
+    "timeJump": true,
+    "fromZoom": 1.0,
+    "toZoom": 1.16,
+    "fromFocusX": 360,
+    "toFocusX": 370,
+    "fromFocusY": 480,
+    "toFocusY": 465,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 360,
+        "bottom": 810,
+        "scale": 1.05,
+        "expr": "happy",
+        "pose": "walk",
+        "walkFromX": 230,
+        "walkToX": 440,
+        "look": "right",
+        "objectProp": "bag"
+      }
+    ],
+    "sfx": [
+      {
+        "file": "sfx/footsteps.wav",
+        "volume": 0.12,
+        "delayFrames": 2
+      },
+      {
+        "file": "sfx/morning_birds.wav",
+        "volume": 0.08,
+        "delayFrames": 0
+      }
+    ],
+    "startFrame": 2484,
+    "durationFrames": 122,
+    "endFrame": 2606
+  },
+  {
+    "id": "S31",
+    "start": 86.87,
+    "end": 90.07,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": true,
+    "fromZoom": 1.0,
+    "toZoom": 1.12,
+    "fromFocusX": 360,
+    "toFocusX": 380,
+    "fromFocusY": 480,
+    "toFocusY": 470,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 280,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "surprised",
+        "pose": "stand",
+        "look": "right",
+        "objectProp": "lock"
+      },
+      {
+        "id": "sakib",
+        "x": 545,
+        "bottom": 620,
+        "scale": 0.62,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      },
+      {
+        "id": "tuni",
+        "x": 615,
+        "bottom": 625,
+        "scale": 0.6,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      }
+    ],
+    "sfx": [
+      {
+        "file": "sfx/whoosh.wav",
+        "volume": 0.11,
+        "delayFrames": 0
+      }
+    ],
+    "startFrame": 2606,
+    "durationFrames": 96,
+    "endFrame": 2702
+  },
+  {
+    "id": "S32",
+    "start": 90.07,
+    "end": 92.79,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": false,
+    "fromZoom": 1.12,
+    "toZoom": 1.22,
+    "fromFocusX": 380,
+    "toFocusX": 295,
+    "fromFocusY": 470,
+    "toFocusY": 455,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 280,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "surprised",
+        "pose": "stand",
+        "look": "right",
+        "objectProp": "lock"
+      },
+      {
+        "id": "sakib",
+        "x": 545,
+        "bottom": 620,
+        "scale": 0.62,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      },
+      {
+        "id": "tuni",
+        "x": 615,
+        "bottom": 625,
+        "scale": 0.6,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      }
+    ],
+    "sfx": [],
+    "startFrame": 2702,
+    "durationFrames": 82,
+    "endFrame": 2784
+  },
+  {
+    "id": "S33",
+    "start": 92.79,
+    "end": 96.95,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": false,
+    "fromZoom": 1.22,
+    "toZoom": 1.2,
+    "fromFocusX": 295,
+    "toFocusX": 400,
+    "fromFocusY": 455,
+    "toFocusY": 430,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 280,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "upset",
+        "pose": "stand",
+        "look": "right",
+        "objectProp": "lock"
+      },
+      {
+        "id": "sakib",
+        "x": 545,
+        "bottom": 620,
+        "scale": 0.62,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      },
+      {
+        "id": "tuni",
+        "x": 615,
+        "bottom": 625,
+        "scale": 0.6,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      }
+    ],
+    "sfx": [],
+    "startFrame": 2784,
+    "durationFrames": 124,
+    "endFrame": 2908
+  },
+  {
+    "id": "S34",
+    "start": 96.95,
+    "end": 99.49,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": false,
+    "fromZoom": 1.2,
+    "toZoom": 1.24,
+    "fromFocusX": 400,
+    "toFocusX": 530,
+    "fromFocusY": 430,
+    "toFocusY": 470,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 280,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "upset",
+        "pose": "stand",
+        "look": "right",
+        "objectProp": "lock"
+      },
+      {
+        "id": "sakib",
+        "x": 545,
+        "bottom": 620,
+        "scale": 0.62,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "right"
+      },
+      {
+        "id": "tuni",
+        "x": 615,
+        "bottom": 625,
+        "scale": 0.6,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      }
+    ],
+    "sfx": [],
+    "startFrame": 2908,
+    "durationFrames": 77,
+    "endFrame": 2985
+  },
+  {
+    "id": "S35",
+    "start": 99.49,
+    "end": 102.29,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": false,
+    "fromZoom": 1.24,
+    "toZoom": 1.1,
+    "fromFocusX": 530,
+    "toFocusX": 250,
+    "fromFocusY": 470,
+    "toFocusY": 450,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 280,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "upset",
+        "pose": "stand",
+        "look": "left",
+        "objectProp": "lock"
+      },
+      {
+        "id": "sakib",
+        "x": 545,
+        "bottom": 620,
+        "scale": 0.62,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      },
+      {
+        "id": "tuni",
+        "x": 615,
+        "bottom": 625,
+        "scale": 0.6,
+        "expr": "happy",
+        "pose": "stand",
+        "look": "left"
+      }
+    ],
+    "sfx": [],
+    "startFrame": 2985,
+    "durationFrames": 84,
+    "endFrame": 3069
+  },
+  {
+    "id": "S36",
+    "start": 102.29,
+    "end": 107.49,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": true,
+    "fromZoom": 1.06,
+    "toZoom": 1.2,
+    "fromFocusX": 240,
+    "toFocusX": 230,
+    "fromFocusY": 480,
+    "toFocusY": 460,
+    "chars": [
+      {
+        "id": "dadi",
+        "x": 185,
+        "bottom": 760,
+        "scale": 0.96,
+        "expr": "happy",
+        "pose": "sit_floor",
+        "look": "right"
+      },
+      {
+        "id": "shihab9",
+        "x": 280,
+        "bottom": 765,
+        "scale": 0.95,
+        "expr": "happy",
+        "pose": "sit_floor",
+        "look": "left"
+      }
+    ],
+    "sfx": [
+      {
+        "file": "sfx/morning_birds.wav",
+        "volume": 0.08,
+        "delayFrames": 0
+      }
+    ],
+    "startFrame": 3069,
+    "durationFrames": 156,
+    "endFrame": 3225
+  },
+  {
+    "id": "S37",
+    "start": 107.49,
+    "end": 111.57,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": true,
+    "fromZoom": 1.05,
+    "toZoom": 1.18,
+    "fromFocusX": 360,
+    "toFocusX": 310,
+    "fromFocusY": 480,
+    "toFocusY": 470,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 310,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "center",
+        "objectProp": "lock"
+      }
+    ],
+    "sfx": [],
+    "startFrame": 3225,
+    "durationFrames": 122,
+    "endFrame": 3347
+  },
+  {
+    "id": "S38",
+    "start": 111.57,
+    "end": 115.33,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": false,
+    "droppedLock": true,
+    "fromZoom": 1.18,
+    "toZoom": 1.24,
+    "fromFocusX": 310,
+    "toFocusX": 310,
+    "fromFocusY": 470,
+    "toFocusY": 520,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 310,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "sad",
+        "pose": "head_down",
+        "look": "center"
+      }
+    ],
+    "sfx": [
+      {
+        "file": "sfx/lock_drop.wav",
+        "volume": 0.15,
+        "delayFrames": 18
+      }
+    ],
+    "startFrame": 3347,
+    "durationFrames": 113,
+    "endFrame": 3460
+  },
+  {
+    "id": "S39",
+    "start": 115.33,
+    "end": 118.61,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": false,
+    "droppedLock": true,
+    "fromZoom": 1.24,
+    "toZoom": 1.04,
+    "fromFocusX": 310,
+    "toFocusX": 380,
+    "fromFocusY": 520,
+    "toFocusY": 480,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 260,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "right"
+      },
+      {
+        "id": "jalal",
+        "x": 500,
+        "bottom": 805,
+        "scale": 1.02,
+        "expr": "upset",
+        "pose": "walk",
+        "walkFromX": 620,
+        "walkToX": 495,
+        "look": "left"
+      }
+    ],
+    "sfx": [
+      {
+        "file": "sfx/footsteps.wav",
+        "volume": 0.11,
+        "delayFrames": 0
+      }
+    ],
+    "startFrame": 3460,
+    "durationFrames": 98,
+    "endFrame": 3558
+  },
+  {
+    "id": "S40",
+    "start": 118.61,
+    "end": 122.13,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": false,
+    "droppedLock": true,
+    "fromZoom": 1.04,
+    "toZoom": 1.18,
+    "fromFocusX": 380,
+    "toFocusX": 480,
+    "fromFocusY": 480,
+    "toFocusY": 465,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 260,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "right"
+      },
+      {
+        "id": "jalal",
+        "x": 495,
+        "bottom": 805,
+        "scale": 1.02,
+        "expr": "sad",
+        "pose": "head_down",
+        "look": "left"
+      }
+    ],
+    "sfx": [],
+    "startFrame": 3558,
+    "durationFrames": 106,
+    "endFrame": 3664
+  },
+  {
+    "id": "S41",
+    "start": 122.13,
+    "end": 126.83,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": false,
+    "droppedLock": true,
+    "fromZoom": 1.18,
+    "toZoom": 1.2,
+    "fromFocusX": 480,
+    "toFocusX": 275,
+    "fromFocusY": 465,
+    "toFocusY": 465,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 260,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "right",
+        "talking": true
+      },
+      {
+        "id": "jalal",
+        "x": 495,
+        "bottom": 805,
+        "scale": 1.02,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "left"
+      }
+    ],
+    "bubble": {
+      "text": "চাচা, আমার মা কই?",
+      "speakerX": 260,
+      "speakerHeadTopY": 518,
+      "startOffsetFrames": 36
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 36
+      }
+    ],
+    "startFrame": 3664,
+    "durationFrames": 141,
+    "endFrame": 3805
+  },
+  {
+    "id": "S42",
+    "start": 126.83,
+    "end": 129.8,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": false,
+    "droppedLock": true,
+    "fromZoom": 1.2,
+    "toZoom": 1.18,
+    "fromFocusX": 275,
+    "toFocusX": 475,
+    "fromFocusY": 465,
+    "toFocusY": 465,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 260,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "right"
+      },
+      {
+        "id": "jalal",
+        "x": 495,
+        "bottom": 805,
+        "scale": 1.02,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "left",
+        "talking": true
+      }
+    ],
+    "bubble": {
+      "text": "চল বাবা।",
+      "speakerX": 495,
+      "speakerHeadTopY": 529,
+      "startOffsetFrames": 48
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 48
+      }
+    ],
+    "startFrame": 3805,
+    "durationFrames": 89,
+    "endFrame": 3894
+  },
+  {
+    "id": "S43",
+    "start": 129.8,
+    "end": 132.59,
+    "bg": "bg_stranger_house_banyan",
+    "timeJump": false,
+    "droppedLock": true,
+    "fromZoom": 1.18,
+    "toZoom": 1.08,
+    "fromFocusX": 475,
+    "toFocusX": 420,
+    "fromFocusY": 465,
+    "toFocusY": 475,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 260,
+        "bottom": 805,
+        "scale": 1.05,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "right"
+      },
+      {
+        "id": "jalal",
+        "x": 495,
+        "bottom": 805,
+        "scale": 1.02,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "left",
+        "talking": true
+      }
+    ],
+    "bubble": {
+      "text": "নিজেকে একটু শক্ত করে নিস।",
+      "speakerX": 495,
+      "speakerHeadTopY": 529,
+      "startOffsetFrames": 6
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 6
+      }
+    ],
+    "startFrame": 3894,
+    "durationFrames": 84,
+    "endFrame": 3978
+  },
+  {
+    "id": "S44",
+    "start": 132.59,
+    "end": 135.47,
+    "bg": "bg_market_doba_shed",
+    "timeJump": true,
+    "fromZoom": 1.0,
+    "toZoom": 1.1,
+    "fromFocusX": 360,
+    "toFocusX": 380,
+    "fromFocusY": 480,
+    "toFocusY": 475,
+    "chars": [
+      {
+        "id": "jalal",
+        "x": 465,
+        "bottom": 805,
+        "scale": 1.0,
+        "expr": "upset",
+        "pose": "walk",
+        "walkFromX": 320,
+        "walkToX": 480,
+        "look": "right"
+      },
+      {
+        "id": "shihab22",
+        "x": 285,
+        "bottom": 805,
+        "scale": 1.02,
+        "expr": "sad",
+        "pose": "walk",
+        "walkFromX": 140,
+        "walkToX": 300,
+        "look": "right"
+      }
+    ],
+    "sfx": [
+      {
+        "file": "sfx/footsteps.wav",
+        "volume": 0.12,
+        "delayFrames": 0
+      }
+    ],
+    "startFrame": 3978,
+    "durationFrames": 86,
+    "endFrame": 4064
+  },
+  {
+    "id": "S45",
+    "start": 135.47,
+    "end": 138.51,
+    "bg": "bg_market_doba_shed",
+    "timeJump": false,
+    "fromZoom": 1.1,
+    "toZoom": 1.18,
+    "fromFocusX": 380,
+    "toFocusX": 410,
+    "fromFocusY": 475,
+    "toFocusY": 455,
+    "chars": [
+      {
+        "id": "jalal",
+        "x": 480,
+        "bottom": 805,
+        "scale": 1.0,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "left"
+      },
+      {
+        "id": "shihab22",
+        "x": 300,
+        "bottom": 805,
+        "scale": 1.02,
+        "expr": "surprised",
+        "pose": "stand",
+        "look": "right"
+      }
+    ],
+    "sfx": [],
+    "startFrame": 4064,
+    "durationFrames": 91,
+    "endFrame": 4155
+  },
+  {
+    "id": "S46",
+    "start": 138.51,
+    "end": 142.11,
+    "bg": "bg_market_doba_shed",
+    "timeJump": false,
+    "fromZoom": 1.18,
+    "toZoom": 1.14,
+    "fromFocusX": 410,
+    "toFocusX": 430,
+    "fromFocusY": 455,
+    "toFocusY": 465,
+    "chars": [
+      {
+        "id": "jalal",
+        "x": 480,
+        "bottom": 805,
+        "scale": 1.0,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "left",
+        "talking": true
+      },
+      {
+        "id": "shihab22",
+        "x": 300,
+        "bottom": 805,
+        "scale": 1.02,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "right"
+      }
+    ],
+    "bubble": {
+      "text": "তোর মা এখানেই থাকে।",
+      "speakerX": 480,
+      "speakerHeadTopY": 534,
+      "startOffsetFrames": 36
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 36
+      }
+    ],
+    "startFrame": 4155,
+    "durationFrames": 108,
+    "endFrame": 4263
+  },
+  {
+    "id": "S47",
+    "start": 142.11,
+    "end": 145.71,
+    "bg": "bg_broken_shed_interior",
+    "timeJump": true,
+    "fromZoom": 1.0,
+    "toZoom": 1.1,
+    "fromFocusX": 360,
+    "toFocusX": 380,
+    "fromFocusY": 480,
+    "toFocusY": 480,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 205,
+        "bottom": 785,
+        "scale": 1.02,
+        "expr": "surprised",
+        "pose": "walk",
+        "walkFromX": 120,
+        "walkToX": 225,
+        "look": "right"
+      },
+      {
+        "id": "dadi",
+        "x": 475,
+        "bottom": 775,
+        "scale": 0.98,
+        "expr": "sad",
+        "pose": "sit_floor",
+        "look": "left"
+      }
+    ],
+    "sfx": [
+      {
+        "file": "sfx/door_creak.wav",
+        "volume": 0.13,
+        "delayFrames": 24
+      }
+    ],
+    "startFrame": 4263,
+    "durationFrames": 108,
+    "endFrame": 4371
+  },
+  {
+    "id": "S48",
+    "start": 145.71,
+    "end": 149.87,
+    "bg": "bg_broken_shed_interior",
+    "timeJump": false,
+    "fromZoom": 1.1,
+    "toZoom": 1.2,
+    "fromFocusX": 380,
+    "toFocusX": 455,
+    "fromFocusY": 480,
+    "toFocusY": 495,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 225,
+        "bottom": 785,
+        "scale": 1.02,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "right",
+        "tears": true
+      },
+      {
+        "id": "dadi",
+        "x": 475,
+        "bottom": 775,
+        "scale": 0.98,
+        "expr": "surprised",
+        "pose": "sit_floor",
+        "look": "left"
+      }
+    ],
+    "sfx": [],
+    "startFrame": 4371,
+    "durationFrames": 125,
+    "endFrame": 4496
+  },
+  {
+    "id": "S49",
+    "start": 149.87,
+    "end": 153.47,
+    "bg": "bg_broken_shed_interior",
+    "timeJump": false,
+    "fromZoom": 1.2,
+    "toZoom": 1.24,
+    "fromFocusX": 455,
+    "toFocusX": 470,
+    "fromFocusY": 495,
+    "toFocusY": 490,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 225,
+        "bottom": 785,
+        "scale": 1.02,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "right",
+        "tears": true
+      },
+      {
+        "id": "dadi",
+        "x": 475,
+        "bottom": 775,
+        "scale": 0.98,
+        "expr": "sad",
+        "pose": "sit_floor",
+        "look": "left",
+        "tears": true
+      }
+    ],
+    "sfx": [],
+    "startFrame": 4496,
+    "durationFrames": 108,
+    "endFrame": 4604
+  },
+  {
+    "id": "S50",
+    "start": 153.47,
+    "end": 156.9,
+    "bg": "bg_broken_shed_interior",
+    "timeJump": false,
+    "fromZoom": 1.24,
+    "toZoom": 1.22,
+    "fromFocusX": 470,
+    "toFocusX": 460,
+    "fromFocusY": 490,
+    "toFocusY": 490,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 225,
+        "bottom": 785,
+        "scale": 1.02,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "right",
+        "tears": true
+      },
+      {
+        "id": "dadi",
+        "x": 475,
+        "bottom": 775,
+        "scale": 0.98,
+        "expr": "sad",
+        "pose": "wipe_eyes",
+        "look": "left",
+        "tears": true
+      }
+    ],
+    "sfx": [],
+    "startFrame": 4604,
+    "durationFrames": 103,
+    "endFrame": 4707
+  },
+  {
+    "id": "S51",
+    "start": 156.9,
+    "end": 159.94,
+    "bg": "bg_broken_shed_interior",
+    "timeJump": false,
+    "fromZoom": 1.22,
+    "toZoom": 1.2,
+    "fromFocusX": 460,
+    "toFocusX": 450,
+    "fromFocusY": 490,
+    "toFocusY": 485,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 225,
+        "bottom": 785,
+        "scale": 1.02,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "right",
+        "tears": true
+      },
+      {
+        "id": "dadi",
+        "x": 475,
+        "bottom": 775,
+        "scale": 0.98,
+        "expr": "sad",
+        "pose": "sit_floor",
+        "look": "left",
+        "talking": true,
+        "tears": true
+      }
+    ],
+    "bubble": {
+      "text": "তুই কেন এলি বাবা?",
+      "speakerX": 475,
+      "speakerHeadTopY": 538,
+      "startOffsetFrames": 2
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 2
+      }
+    ],
+    "startFrame": 4707,
+    "durationFrames": 91,
+    "endFrame": 4798
+  },
+  {
+    "id": "S52",
+    "start": 159.94,
+    "end": 163.0,
+    "bg": "bg_broken_shed_interior",
+    "timeJump": false,
+    "fromZoom": 1.2,
+    "toZoom": 1.15,
+    "fromFocusX": 450,
+    "toFocusX": 385,
+    "fromFocusY": 485,
+    "toFocusY": 480,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 225,
+        "bottom": 785,
+        "scale": 1.02,
+        "expr": "sad",
+        "pose": "stand",
+        "look": "right",
+        "tears": true
+      },
+      {
+        "id": "dadi",
+        "x": 475,
+        "bottom": 775,
+        "scale": 0.98,
+        "expr": "sad",
+        "pose": "sit_floor",
+        "look": "left",
+        "talking": true,
+        "tears": true
+      }
+    ],
+    "bubble": {
+      "text": "আমি তো চেয়েছিলাম,\nতুই কোনোদিন জানতেই না পারিস...",
+      "speakerX": 475,
+      "speakerHeadTopY": 538,
+      "startOffsetFrames": 2
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 2
+      }
+    ],
+    "startFrame": 4798,
+    "durationFrames": 92,
+    "endFrame": 4890
+  },
+  {
+    "id": "S53",
+    "start": 163.0,
+    "end": 166.02,
+    "bg": "bg_broken_shed_interior",
+    "timeJump": false,
+    "fromZoom": 1.15,
+    "toZoom": 1.04,
+    "fromFocusX": 385,
+    "toFocusX": 360,
+    "fromFocusY": 480,
+    "toFocusY": 480,
+    "chars": [
+      {
+        "id": "shihab22",
+        "x": 225,
+        "bottom": 785,
+        "scale": 1.02,
+        "expr": "sad",
+        "pose": "head_down",
+        "look": "right",
+        "tears": true
+      },
+      {
+        "id": "dadi",
+        "x": 475,
+        "bottom": 775,
+        "scale": 0.98,
+        "expr": "sad",
+        "pose": "sit_floor",
+        "look": "left",
+        "talking": true,
+        "tears": true
+      }
+    ],
+    "bubble": {
+      "text": "তোর ভাই আমাদের সাথে\nকী করেছে।",
+      "speakerX": 475,
+      "speakerHeadTopY": 538,
+      "startOffsetFrames": 2
+    },
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 2
+      }
+    ],
+    "startFrame": 4890,
+    "durationFrames": 91,
+    "endFrame": 4981
+  },
+  {
+    "id": "CTA",
+    "start": 166.02,
+    "end": 170.5,
+    "bg": "bg_broken_shed_interior",
+    "timeJump": true,
+    "isCta": true,
+    "fromZoom": 1.0,
+    "toZoom": 1.0,
+    "fromFocusX": 360,
+    "toFocusX": 360,
+    "fromFocusY": 450,
+    "toFocusY": 450,
+    "chars": [],
+    "sfx": [
+      {
+        "file": "sfx/pop.wav",
+        "volume": 0.18,
+        "delayFrames": 6
+      }
+    ],
+    "startFrame": 4981,
+    "durationFrames": 134,
+    "endFrame": 5115
   }
 ];

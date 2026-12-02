@@ -1,50 +1,126 @@
 import React from 'react';
-import { interpolate, spring } from 'remotion';
+import { staticFile, interpolate } from 'remotion';
 
-const getBengaliFont = (text: string): string =>
-  /স্ট/.test(text)
-    ? "'Noto Sans Bengali', 'Hind Siliguri', 'Nirmala UI', 'SolaimanLipi', sans-serif"
-    : "'Li Kaium Simanto Unicode', 'Noto Sans Bengali', sans-serif";
-
-export const SpeechBubble: React.FC<{
+export interface BubbleConfig {
   text: string;
-  y: number;
   speakerX: number;
-  localFrame: number;
-}> = ({ text, y, speakerX, localFrame }) => {
-  const lines = text.split('\n');
-  const maxLen = Math.max(...lines.map((l) => l.length));
-  const w = Math.min(610, Math.max(230, maxLen * 16.5 + 72));
-  const h = lines.length * 42 + 38;
-  const cx = Math.max(w / 2 + 24, Math.min(720 - w / 2 - 24, speakerX));
-  const tailX = Math.max(cx - w / 2 + 36, Math.min(cx + w / 2 - 36, speakerX));
+  speakerHeadTopY: number;
+  startOffsetFrames?: number;
+  yOverride?: number;
+}
 
-  const rawSp = spring({ frame: localFrame, fps: 30, config: { damping: 15, stiffness: 230 } });
-  const sc = 0.76 + 0.24 * rawSp;
-  const fontFamily = getBengaliFont(text);
+export interface PopupConfig {
+  kind: 'year' | 'money' | 'item' | 'location';
+  title: string;
+  subtitle?: string;
+  x?: number;
+  y?: number;
+  startOffsetFrames?: number;
+}
+
+/**
+ * Mandatory Dual PNG Image Watermark Standard (v6.59+ / references/watermark_rules.md)
+ * - Static bottom-right: public/watermark-sfa.png (x=562, y=834, 140x52, opacity=0.6)
+ * - Floating diagonal: public/watermark-sfa-only.png (x=40+p*522, y=40+p*794, 140x52, opacity=0.25)
+ */
+export const Watermark: React.FC<{ frame: number; totalFrames: number }> = ({ frame, totalFrames }) => {
+  const p = frame / Math.max(1, totalFrames - 1);
+  const floatX = 40 + p * 522;
+  const floatY = 40 + p * 794;
 
   return (
-    <g transform={`translate(${cx}, ${y + h / 2}) scale(${sc}) translate(${-cx}, ${-(y + h / 2)})`}>
-      <rect x={cx - w / 2 + 3} y={y + 4} width={w} height={h} rx={22} fill="#26180f" opacity="0.24" />
-      <rect x={cx - w / 2} y={y} width={w} height={h} rx={22} fill="#fffaf0" stroke="#4a3120" strokeWidth="3.2" />
+    <g id="global-dual-png-watermarks" pointerEvents="none">
+      {/* Floating diagonal SFA-only PNG watermark (NO Facebook icon) */}
+      <image
+        href={staticFile('watermark-sfa-only.png')}
+        x={floatX}
+        y={floatY}
+        width={140}
+        height={52}
+        opacity={0.25}
+      />
+      {/* Static bottom-right Facebook-f + SFA PNG watermark */}
+      <image
+        href={staticFile('watermark-sfa.png')}
+        x={562}
+        y={834}
+        width={140}
+        height={52}
+        opacity={0.6}
+      />
+    </g>
+  );
+};
+
+/**
+ * Speaker-Anchored Solid Speech Bubble (v6.63)
+ * Anchored directly above speakerHeadTopY (tail ~14px above hair, never floating way up near y=140!)
+ */
+export const SpeechBubble: React.FC<{
+  bubble: BubbleConfig;
+  localFrame: number;
+}> = ({ bubble, localFrame }) => {
+  const f = localFrame - (bubble.startOffsetFrames ?? 0);
+  if (f < 0) return null;
+
+  const scale = interpolate(f, [0, 7], [0.72, 1.0], { extrapolateRight: 'clamp' });
+  const lines = bubble.text.split('\n');
+  const maxChars = Math.max(...lines.map((l) => l.length));
+  const w = Math.min(540, Math.max(210, maxChars * 14 + 48));
+  const h = lines.length > 1 ? 104 : 68;
+
+  // Head-proximity anchoring formula with safety clamp
+  let y = bubble.yOverride ?? Math.round(bubble.speakerHeadTopY - h - 36);
+  const minAllowedY = Math.max(24, Math.round(bubble.speakerHeadTopY - h - 42));
+  if (bubble.yOverride === undefined) {
+    y = Math.max(24, Math.min(y, Math.round(bubble.speakerHeadTopY - h - 28)));
+    if (y < minAllowedY) y = minAllowedY;
+  }
+
+  const cx = Math.min(720 - w / 2 - 18, Math.max(w / 2 + 18, bubble.speakerX));
+  const x = cx - w / 2;
+  const tailX = Math.min(x + w - 28, Math.max(x + 28, bubble.speakerX));
+
+  return (
+    <g transform={`translate(${tailX}, ${y + h + 18}) scale(${scale.toFixed(3)}) translate(${-tailX}, ${-(y + h + 18)})`}>
+      <rect
+        x={x + 4}
+        y={y + 5}
+        width={w}
+        height={h}
+        rx={20}
+        fill="#2b1d14"
+        opacity={0.28}
+      />
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx={20}
+        fill="#fdf7ea"
+        stroke="#3a261b"
+        strokeWidth={3.2}
+      />
       <polygon
-        points={`${tailX - 13},${y + h - 2} ${tailX + 13},${y + h - 2} ${tailX},${y + h + 22}`}
-        fill="#fffaf0"
-        stroke="#4a3120"
-        strokeWidth="3.2"
+        points={`${tailX - 11},${y + h - 2} ${tailX + 11},${y + h - 2} ${tailX},${y + h + 20}`}
+        fill="#fdf7ea"
+        stroke="#3a261b"
+        strokeWidth={3.2}
         strokeLinejoin="round"
       />
-      <line x1={tailX - 11} y1={y + h - 1} x2={tailX + 11} y2={y + h - 1} stroke="#fffaf0" strokeWidth="4.2" />
+      {/* Mask inner seam */}
+      <line x1={tailX - 9} y1={y + h - 2} x2={tailX + 9} y2={y + h - 2} stroke="#fdf7ea" strokeWidth={4.5} />
       {lines.map((line, i) => (
         <text
           key={i}
           x={cx}
-          y={y + 40 + i * 42}
+          y={lines.length === 1 ? y + 43 : y + 39 + i * 36}
           textAnchor="middle"
           fill="#2b1b12"
-          fontSize="26"
-          fontWeight="700"
-          fontFamily={fontFamily}
+          fontSize={24}
+          fontFamily="'Li Kaium Simanto Unicode', sans-serif"
+          fontWeight={700}
         >
           {line}
         </text>
@@ -53,90 +129,99 @@ export const SpeechBubble: React.FC<{
   );
 };
 
-export const PopupCard: React.FC<{
-  kind: 'year' | 'money' | 'clock' | 'items' | 'badge';
-  text: string;
-  localFrame: number;
-  y?: number;
-}> = ({ kind, text, localFrame, y = 785 }) => {
-  const rawSp = spring({ frame: localFrame, fps: 30, config: { damping: 15, stiffness: 270 } });
-  const sc = 0.72 + 0.28 * rawSp;
-  const cx = 360;
-  const isAccent = kind === 'year' || kind === 'money';
-  const w = Math.min(640, Math.max(240, text.length * 17.5 + 76));
-  const h = isAccent ? 66 : 58;
+/**
+ * Word-Triggered 100% Solid Opaque Info Popups (YearChip / MoneyCard / ItemCard / LocationBadge)
+ */
+export const InfoPopup: React.FC<{ popup: PopupConfig; localFrame: number }> = ({ popup, localFrame }) => {
+  const f = localFrame - (popup.startOffsetFrames ?? 0);
+  if (f < 0) return null;
+  const scale = interpolate(f, [0, 8], [0.72, 1.0], { extrapolateRight: 'clamp' });
 
-  const bgFill = kind === 'money' ? '#7a2e22' : kind === 'clock' ? '#2c3d38' : kind === 'year' ? '#5e3c24' : '#fffaf0';
-  const strokeCol = isAccent || kind === 'clock' ? '#e8c47a' : '#5e3c24';
-  const textFill = isAccent || kind === 'clock' ? '#fffaf0' : '#2b1b12';
-  const fontFamily = getBengaliFont(text);
+  const cx = popup.x ?? 360;
+  const cy = popup.y ?? 120;
+  const w = popup.kind === 'year' ? 230 : 340;
+  const h = popup.subtitle ? 92 : 66;
+  const bgFill =
+    popup.kind === 'money'
+      ? '#2f5e41'
+      : popup.kind === 'year'
+      ? '#8c2d23'
+      : popup.kind === 'location'
+      ? '#4a3728'
+      : '#6e472b';
 
   return (
-    <g transform={`translate(${cx}, ${y}) scale(${sc}) translate(${-cx}, ${-y})`}>
-      <rect x={cx - w / 2 + 3} y={y - h / 2 + 5} width={w} height={h} rx={isAccent ? 33 : 18} fill="#1c120c" opacity="0.32" />
-      <rect x={cx - w / 2} y={y - h / 2} width={w} height={h} rx={isAccent ? 33 : 18} fill={bgFill} stroke={strokeCol} strokeWidth="3.4" />
+    <g transform={`translate(${cx}, ${cy}) scale(${scale.toFixed(3)}) translate(${-cx}, ${-cy})`}>
+      <rect x={cx - w / 2 + 4} y={cy - h / 2 + 5} width={w} height={h} rx={16} fill="#1f140d" opacity={0.35} />
+      <rect
+        x={cx - w / 2}
+        y={cy - h / 2}
+        width={w}
+        height={h}
+        rx={16}
+        fill={bgFill}
+        stroke="#f2cf78"
+        strokeWidth={3.2}
+      />
       <text
         x={cx}
-        y={y + 10}
+        y={popup.subtitle ? cy - 6 : cy + 9}
         textAnchor="middle"
-        fill={textFill}
-        fontSize={isAccent ? '30' : '26'}
-        fontWeight="800"
-        fontFamily={fontFamily}
+        fill="#fdf7ea"
+        fontSize={28}
+        fontFamily="'Li Kaium Simanto Unicode', sans-serif"
+        fontWeight={700}
       >
-        {text}
+        {popup.title}
       </text>
+      {popup.subtitle && (
+        <text
+          x={cx}
+          y={cy + 28}
+          textAnchor="middle"
+          fill="#f7e3b5"
+          fontSize={20}
+          fontFamily="'Li Kaium Simanto Unicode', sans-serif"
+          fontWeight={600}
+        >
+          {popup.subtitle}
+        </text>
+      )}
     </g>
   );
 };
 
-export const Watermark: React.FC<{ frame: number; totalFrames: number }> = ({ frame, totalFrames }) => {
-  const driftX = interpolate(frame, [0, totalFrames], [34, 495], { extrapolateRight: 'clamp' });
-  const driftY = 870;
+/**
+ * End CTA Card with exact user CTA text
+ */
+export const EndCtaCard: React.FC<{ localFrame: number }> = ({ localFrame }) => {
+  const op = interpolate(localFrame, [0, 14], [0, 1], { extrapolateRight: 'clamp' });
+  const scale = interpolate(localFrame, [0, 14], [0.92, 1.0], { extrapolateRight: 'clamp' });
 
   return (
-    <g pointerEvents="none">
-      {/* Bottom Floating "SFA" Watermark — stays strictly at bottom and clears the bottom-right badge */}
-      <text
-        x={driftX}
-        y={driftY}
-        fill="#ffffff"
-        opacity="0.28"
-        fontSize="24"
-        fontWeight="800"
-        fontFamily="Arial, Helvetica, sans-serif"
-        letterSpacing="1.5"
-      >
-        SFA
-      </text>
-
-      {/* Permanent Bottom-Right Blue Facebook Badge: [f] SFA */}
-      <g transform="translate(580, 842)">
-        <rect x="2" y="3" width="122" height="40" rx="20" fill="#0d1b2a" opacity="0.35" />
-        <rect x="0" y="0" width="122" height="40" rx="20" fill="#1877F2" stroke="#ffffff" strokeWidth="2.2" />
-        <circle cx="22" cy="20" r="13" fill="#ffffff" />
-        <text
-          x="22.5"
-          y="27"
-          textAnchor="middle"
-          fill="#1877F2"
-          fontSize="23"
-          fontWeight="900"
-          fontFamily="Arial, Helvetica, sans-serif"
-        >
-          f
+    <g opacity={op}>
+      <rect width={720} height={900} fill="#241911" />
+      <g transform={`translate(360, 440) scale(${scale.toFixed(3)}) translate(-360, -440)`}>
+        <rect x={54} y={240} width={612} height={385} rx={26} fill="#38271b" stroke="#ebb84c" strokeWidth={4} />
+        <rect x={235} y={214} width={250} height={48} rx={24} fill="#8c2d23" stroke="#ebb84c" strokeWidth={3} />
+        <text x={360} y={247} textAnchor="middle" fill="#fdf7ea" fontSize={24} fontFamily="'Li Kaium Simanto Unicode', sans-serif" fontWeight={700}>
+          চলবে... (পর্ব ২ আসছে)
         </text>
-        <text
-          x="74"
-          y="27"
-          textAnchor="middle"
-          fill="#ffffff"
-          fontSize="21"
-          fontWeight="800"
-          fontFamily="Arial, Helvetica, sans-serif"
-          letterSpacing="1"
-        >
-          SFA
+        <text x={360} y={338} textAnchor="middle" fill="#fdf5e6" fontSize={28} fontFamily="'Li Kaium Simanto Unicode', sans-serif" fontWeight={700}>
+          পরের পর্বটা না দেখলে এই গল্প
+        </text>
+        <text x={360} y={382} textAnchor="middle" fill="#f7d588" fontSize={28} fontFamily="'Li Kaium Simanto Unicode', sans-serif" fontWeight={700}>
+          অসম্পূর্ণ থেকে যাবে।
+        </text>
+        <line x1={140} y1={422} x2={580} y2={422} stroke="#8a6c4c" strokeWidth={2} />
+        <text x={360} y={474} textAnchor="middle" fill="#fdf5e6" fontSize={26} fontFamily="'Li Kaium Simanto Unicode', sans-serif" fontWeight={700}>
+          পেজটা ফলো করে রাখুন,
+        </text>
+        <text x={360} y={518} textAnchor="middle" fill="#fdf5e6" fontSize={26} fontFamily="'Li Kaium Simanto Unicode', sans-serif" fontWeight={700}>
+          আর কমেন্টে লিখুন,
+        </text>
+        <text x={360} y={566} textAnchor="middle" fill="#ebb84c" fontSize={30} fontFamily="'Li Kaium Simanto Unicode', sans-serif" fontWeight={700}>
+          আপনি হলে কী করতেন?
         </text>
       </g>
     </g>

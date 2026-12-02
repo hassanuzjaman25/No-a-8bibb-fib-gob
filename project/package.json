@@ -1,21 +1,21 @@
 {
-  "name": "firti-ticket-part1",
+  "name": "jomano_takar_bari_part1",
   "version": "1.0.0",
-  "description": "Firti Ticket Part 1 — 2D Sepia Bangla Story Video (v6.57: Architectural Houses, 3-Tone Scalloped Trees, Panoramic 1120x900 Courtyard Glides, Upright Heads, Speaker Eye-Gaze, Dripping Tears, Living Birds/Poultry, Balanced Soft SFX, Voice 150% + BGM 5%)",
   "private": true,
   "scripts": {
     "start": "remotion studio",
-    "render": "npx remotion render src/index.ts Main out/firti_ticket_part1.mp4 --codec=h264 --crf=18",
-    "render-draft": "npx remotion render src/index.ts Main out/firti_ticket_part1_draft.mp4 --scale=0.5 --codec=h264 --crf=26"
+    "build": "remotion bundle",
+    "render": "npx remotion render src/index.ts Main out/jomano_takar_bari_part1.mp4 --codec=h264 --crf=18",
+    "render-draft": "npx remotion render src/index.ts Main out/jomano_takar_bari_part1_draft.mp4 --scale=0.5 --codec=h264 --crf=26"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.220",
-    "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "remotion": "4.0.220"
+    "@remotion/cli": "^4.0.230",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.230"
   },
   "devDependencies": {
-    "@types/react": "18.3.12",
-    "typescript": "5.6.3"
+    "@types/react": "^18.3.1",
+    "typescript": "^5.6.3"
   }
 }

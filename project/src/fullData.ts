@@ -59,25 +59,7 @@ export const SHOTS_FULL: FullShot[] = [
         "expr": "upset",
         "pose": "stand",
         "look": "right",
-        "objectProp": "bag"
-      },
-      {
-        "id": "sakib",
-        "x": 545,
-        "bottom": 620,
-        "scale": 0.62,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
-      },
-      {
-        "id": "tuni",
-        "x": 615,
-        "bottom": 625,
-        "scale": 0.6,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
+        "objectProp": "lock"
       }
     ],
     "popup": {
@@ -125,25 +107,7 @@ export const SHOTS_FULL: FullShot[] = [
         "expr": "surprised",
         "pose": "stand",
         "look": "center",
-        "objectProp": "bag"
-      },
-      {
-        "id": "sakib",
-        "x": 545,
-        "bottom": 620,
-        "scale": 0.62,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
-      },
-      {
-        "id": "tuni",
-        "x": 615,
-        "bottom": 625,
-        "scale": 0.6,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
+        "objectProp": "lock"
       }
     ],
     "sfx": [],
@@ -172,25 +136,7 @@ export const SHOTS_FULL: FullShot[] = [
         "expr": "sad",
         "pose": "stand",
         "look": "center",
-        "objectProp": "bag"
-      },
-      {
-        "id": "sakib",
-        "x": 545,
-        "bottom": 620,
-        "scale": 0.62,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
-      },
-      {
-        "id": "tuni",
-        "x": 615,
-        "bottom": 625,
-        "scale": 0.6,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
+        "objectProp": "lock"
       }
     ],
     "sfx": [],
@@ -213,7 +159,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "id": "shihab22",
-        "x": 310,
+        "x": 265,
         "bottom": 800,
         "scale": 1.05,
         "expr": "normal",
@@ -260,7 +206,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "id": "shihab22",
-        "x": 310,
+        "x": 335,
         "bottom": 800,
         "scale": 1.05,
         "expr": "upset",
@@ -400,22 +346,22 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "id": "dadi",
-        "x": 235,
+        "x": 340,
         "bottom": 790,
         "scale": 0.96,
         "expr": "normal",
-        "pose": "stand",
-        "look": "right"
+        "pose": "give_object",
+        "look": "right",
+        "objectProp": "money"
       },
       {
         "id": "johirul",
-        "x": 465,
+        "x": 420,
         "bottom": 795,
         "scale": 1.02,
         "expr": "happy",
         "pose": "receive_object",
-        "look": "left",
-        "objectProp": "money"
+        "look": "left"
       }
     ],
     "sfx": [
@@ -444,7 +390,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "id": "dadi",
-        "x": 235,
+        "x": 340,
         "bottom": 790,
         "scale": 0.96,
         "expr": "normal",
@@ -453,7 +399,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "id": "johirul",
-        "x": 465,
+        "x": 420,
         "bottom": 795,
         "scale": 1.02,
         "expr": "normal",
@@ -482,7 +428,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "id": "dadi",
-        "x": 235,
+        "x": 340,
         "bottom": 790,
         "scale": 0.96,
         "expr": "normal",
@@ -491,7 +437,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "id": "johirul",
-        "x": 465,
+        "x": 420,
         "bottom": 795,
         "scale": 1.02,
         "expr": "happy",
@@ -1284,7 +1230,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "id": "shihab22",
-        "x": 360,
+        "x": 440,
         "bottom": 810,
         "scale": 1.05,
         "expr": "happy",
@@ -1292,7 +1238,7 @@ export const SHOTS_FULL: FullShot[] = [
         "walkFromX": 230,
         "walkToX": 440,
         "look": "right",
-        "objectProp": "bag"
+        "objectProp": "lock"
       }
     ],
     "sfx": [
@@ -1333,24 +1279,6 @@ export const SHOTS_FULL: FullShot[] = [
         "pose": "stand",
         "look": "right",
         "objectProp": "lock"
-      },
-      {
-        "id": "sakib",
-        "x": 545,
-        "bottom": 620,
-        "scale": 0.62,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
-      },
-      {
-        "id": "tuni",
-        "x": 615,
-        "bottom": 625,
-        "scale": 0.6,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
       }
     ],
     "sfx": [
@@ -1386,24 +1314,6 @@ export const SHOTS_FULL: FullShot[] = [
         "pose": "stand",
         "look": "right",
         "objectProp": "lock"
-      },
-      {
-        "id": "sakib",
-        "x": 545,
-        "bottom": 620,
-        "scale": 0.62,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
-      },
-      {
-        "id": "tuni",
-        "x": 615,
-        "bottom": 625,
-        "scale": 0.6,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
       }
     ],
     "sfx": [],
@@ -1433,24 +1343,6 @@ export const SHOTS_FULL: FullShot[] = [
         "pose": "stand",
         "look": "right",
         "objectProp": "lock"
-      },
-      {
-        "id": "sakib",
-        "x": 545,
-        "bottom": 620,
-        "scale": 0.62,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
-      },
-      {
-        "id": "tuni",
-        "x": 615,
-        "bottom": 625,
-        "scale": 0.6,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
       }
     ],
     "sfx": [],
@@ -1480,24 +1372,6 @@ export const SHOTS_FULL: FullShot[] = [
         "pose": "stand",
         "look": "right",
         "objectProp": "lock"
-      },
-      {
-        "id": "sakib",
-        "x": 545,
-        "bottom": 620,
-        "scale": 0.62,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "right"
-      },
-      {
-        "id": "tuni",
-        "x": 615,
-        "bottom": 625,
-        "scale": 0.6,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
       }
     ],
     "sfx": [],
@@ -1527,24 +1401,6 @@ export const SHOTS_FULL: FullShot[] = [
         "pose": "stand",
         "look": "left",
         "objectProp": "lock"
-      },
-      {
-        "id": "sakib",
-        "x": 545,
-        "bottom": 620,
-        "scale": 0.62,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
-      },
-      {
-        "id": "tuni",
-        "x": 615,
-        "bottom": 625,
-        "scale": 0.6,
-        "expr": "happy",
-        "pose": "stand",
-        "look": "left"
       }
     ],
     "sfx": [],
@@ -1556,7 +1412,7 @@ export const SHOTS_FULL: FullShot[] = [
     "id": "S36",
     "start": 102.29,
     "end": 107.49,
-    "bg": "bg_stranger_house_banyan",
+    "bg": "bg_village_house_jabbar",
     "timeJump": true,
     "fromZoom": 1.06,
     "toZoom": 1.2,
@@ -1675,7 +1531,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "id": "shihab22",
-        "x": 260,
+        "x": 310,
         "bottom": 805,
         "scale": 1.05,
         "expr": "sad",
@@ -1721,7 +1577,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "id": "shihab22",
-        "x": 260,
+        "x": 310,
         "bottom": 805,
         "scale": 1.05,
         "expr": "sad",
@@ -1759,7 +1615,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "id": "shihab22",
-        "x": 260,
+        "x": 310,
         "bottom": 805,
         "scale": 1.05,
         "expr": "sad",
@@ -1779,7 +1635,7 @@ export const SHOTS_FULL: FullShot[] = [
     ],
     "bubble": {
       "text": "চাচা, আমার মা কই?",
-      "speakerX": 260,
+      "speakerX": 310,
       "speakerHeadTopY": 518,
       "startOffsetFrames": 36
     },
@@ -1810,7 +1666,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "id": "shihab22",
-        "x": 260,
+        "x": 310,
         "bottom": 805,
         "scale": 1.05,
         "expr": "sad",
@@ -1861,7 +1717,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "id": "shihab22",
-        "x": 260,
+        "x": 310,
         "bottom": 805,
         "scale": 1.05,
         "expr": "sad",
@@ -1911,7 +1767,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "id": "jalal",
-        "x": 465,
+        "x": 480,
         "bottom": 805,
         "scale": 1.0,
         "expr": "upset",
@@ -1922,7 +1778,7 @@ export const SHOTS_FULL: FullShot[] = [
       },
       {
         "id": "shihab22",
-        "x": 285,
+        "x": 300,
         "bottom": 805,
         "scale": 1.02,
         "expr": "sad",
@@ -2045,7 +1901,7 @@ export const SHOTS_FULL: FullShot[] = [
     "chars": [
       {
         "id": "shihab22",
-        "x": 205,
+        "x": 225,
         "bottom": 785,
         "scale": 1.02,
         "expr": "surprised",
@@ -2181,7 +2037,7 @@ export const SHOTS_FULL: FullShot[] = [
         "bottom": 775,
         "scale": 0.98,
         "expr": "sad",
-        "pose": "wipe_eyes",
+        "pose": "sit_floor",
         "look": "left",
         "tears": true
       }

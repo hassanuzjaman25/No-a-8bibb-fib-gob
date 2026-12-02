@@ -7,7 +7,7 @@ import {
   staticFile,
   useCurrentFrame,
 } from 'remotion';
-import { SceneBackground } from './Backgrounds';
+import { BoatHullForeground, SceneBackground } from './Backgrounds';
 import { LibraryCharacter } from './Characters';
 import { EndCtaCard, InfoPopup, SpeechBubble, Watermark } from './Overlays';
 import { SHOTS_FULL, TOTAL_FRAMES, type FullShot } from './fullData';
@@ -30,6 +30,13 @@ export const FullVideo: React.FC = () => {
     shotIndex = SHOTS_FULL.length - 1;
   }
   const shot: FullShot = SHOTS_FULL[shotIndex];
+  // Start frame of the current voice-call group (walk back over consecutive call shots) — the call timer counts from here
+  let callStartFrame = shot.startFrame;
+  if (shot.bg === 'bg_voice_call_split') {
+    let i = shotIndex;
+    while (i > 0 && SHOTS_FULL[i - 1].bg === 'bg_voice_call_split') i -= 1;
+    callStartFrame = SHOTS_FULL[i].startFrame;
+  }
   const prevShot: FullShot | null = shotIndex > 0 ? SHOTS_FULL[shotIndex - 1] : null;
   const localFrame = Math.max(0, frame - shot.startFrame);
   const progress = Math.min(1, localFrame / Math.max(1, shot.durationFrames));
@@ -106,6 +113,7 @@ export const FullVideo: React.FC = () => {
               activeSpeakerSide={shot.activeSpeakerSide}
               droppedLock={shot.droppedLock}
               journeyMode={shot.journeyMode}
+              callStartFrame={callStartFrame}
             />
             {shot.chars.map((c, idx) => (
               <LibraryCharacter
@@ -117,6 +125,21 @@ export const FullVideo: React.FC = () => {
                 globalFrame={frame}
               />
             ))}
+            {shot.bg === 'bg_voice_call_split' && (
+              <g>
+                <rect x={83} y={688} width={200} height={36} rx={10} fill={shot.activeSpeakerSide === 'left' ? '#8c2d23' : '#2e2219'} stroke="#ebb84c" strokeWidth={1.5} />
+                <text x={183} y={713} textAnchor="middle" fill="#fdf5e6" fontSize={17} fontFamily="'Li Kaium Simanto Unicode', sans-serif" fontWeight={700}>
+                  কামাল (সৌদি আরব)
+                </text>
+                <rect x={436} y={688} width={200} height={36} rx={10} fill={shot.activeSpeakerSide === 'right' ? '#8c2d23' : '#2e2219'} stroke="#ebb84c" strokeWidth={1.5} />
+                <text x={536} y={713} textAnchor="middle" fill="#fdf5e6" fontSize={17} fontFamily="'Li Kaium Simanto Unicode', sans-serif" fontWeight={700}>
+                  মা (গ্রামের বাড়ি)
+                </text>
+              </g>
+            )}
+            {shot.bg === 'bg_journey_bus_boat' && shot.journeyMode === 'boat' && (
+              <BoatHullForeground frame={frame} />
+            )}
           </g>
         )}
 

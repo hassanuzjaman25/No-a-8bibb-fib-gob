@@ -488,7 +488,7 @@ export const SHOTS_FULL: FullShot[] = [
         "expr": "normal",
         "pose": "phone_ear",
         "look": "left",
-        "talking": true,
+        "talking": false,
         "clipRect": {
           "x": 369,
           "y": 165,
@@ -789,7 +789,7 @@ export const SHOTS_FULL: FullShot[] = [
     "start": 48.27,
     "end": 50.83,
     "bg": "bg_saudi_mess_night",
-    "timeJump": false,
+    "timeJump": true,
     "fromZoom": 1.16,
     "toZoom": 1.24,
     "fromFocusX": 345,
@@ -1197,7 +1197,7 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "id": "shihab22",
         "x": 360,
-        "bottom": 665,
+        "bottom": 705,
         "scale": 0.85,
         "expr": "happy",
         "pose": "sit",

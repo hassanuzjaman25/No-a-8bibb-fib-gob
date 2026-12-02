@@ -18,6 +18,7 @@ interface BgProps {
   activeSpeakerSide?: 'left' | 'right';
   droppedLock?: boolean;
   journeyMode?: 'bus' | 'boat';
+  callStartFrame?: number;
 }
 
 const FlyingBirds: React.FC<{ frame: number; yBase?: number }> = ({ frame, yBase = 110 }) => {
@@ -103,7 +104,15 @@ export const SceneBackground: React.FC<BgProps> = ({
   activeSpeakerSide = 'left',
   droppedLock = false,
   journeyMode = 'bus',
+  callStartFrame = 0,
 }) => {
+  // Voice-call timer: starts at 02:14 when the current call group starts, then ticks with the frame
+  const toBnDigits = (n: number) =>
+    String(n)
+      .padStart(2, '0')
+      .replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+  const callSec = 134 + Math.max(0, Math.floor((frame - callStartFrame) / 30));
+  const callTimer = `${toBnDigits(Math.floor(callSec / 60))}:${toBnDigits(callSec % 60)}`;
   switch (bg) {
     case 'bg_saudi_construction':
       return (
@@ -266,7 +275,7 @@ export const SceneBackground: React.FC<BgProps> = ({
           </text>
           <rect x={582} y={19} width={114} height={34} rx={17} fill="#4a3728" stroke="#ebb84c" strokeWidth={1.6} />
           <text x={639} y={43} textAnchor="middle" fill="#f7e3b5" fontSize={19} fontFamily="'Li Kaium Simanto Unicode', sans-serif" fontWeight={700}>
-            ০২:১৪
+            {callTimer}
           </text>
 
           {/* Left Panel (Kamal in Saudi Room) */}
@@ -296,17 +305,6 @@ export const SceneBackground: React.FC<BgProps> = ({
           />
           {/* Mini village window inside right panel */}
           <rect x={576} y={200} width={96} height={115} fill="#c4b08d" stroke="#3a261b" strokeWidth={2.2} />
-
-          {/* Nameplate chips at bottom-left of each panel */}
-          <rect x={30} y={688} width={186} height={36} rx={10} fill={activeSpeakerSide === 'left' ? '#8c2d23' : '#2e2219'} stroke="#ebb84c" strokeWidth={1.5} />
-          <text x={123} y={713} textAnchor="middle" fill="#fdf5e6" fontSize={18} fontFamily="'Li Kaium Simanto Unicode', sans-serif" fontWeight={700}>
-            কামাল (সৌদি আরব)
-          </text>
-
-          <rect x={383} y={688} width={174} height={36} rx={10} fill={activeSpeakerSide === 'right' ? '#8c2d23' : '#2e2219'} stroke="#ebb84c" strokeWidth={1.5} />
-          <text x={470} y={713} textAnchor="middle" fill="#fdf5e6" fontSize={18} fontFamily="'Li Kaium Simanto Unicode', sans-serif" fontWeight={700}>
-            মা (গ্রামের বাড়ি)
-          </text>
 
           {/* Animated equalizer bars on active speaker */}
           <g transform={`translate(${activeSpeakerSide === 'left' ? 305 : 658}, 192)`}>
@@ -387,9 +385,8 @@ export const SceneBackground: React.FC<BgProps> = ({
                 opacity={0.55}
               />
             ))}
-            {/* Traditional Wooden Boat */}
+            {/* Traditional Wooden Boat — canopy stays in the background; the hull is BoatHullForeground (drawn in front of the passenger) */}
             <g transform={`translate(360, ${(655 + Math.sin(frame * 0.14) * 5).toFixed(1)})`} stroke="#3a261b" strokeWidth={3.2}>
-              <path d="M -255 -20 Q 0 80 255 -20 L 210 42 Q 0 92 -210 42 Z" fill="#6b4528" />
               <path d="M -115 -18 Q 0 -108 115 -18 Z" fill="#9c7a4c" />
             </g>
           </g>
@@ -428,6 +425,10 @@ export const SceneBackground: React.FC<BgProps> = ({
           {/* Cushioned Crimson-Brown Bus Seat Backrest */}
           <rect x={145} y={480} width={225} height={265} rx={22} fill="#7a4030" stroke="#3a261b" strokeWidth={3.5} />
           <rect x={165} y={495} width={185} height={46} rx={10} fill="#efe5d1" stroke="#3a261b" strokeWidth={2} />
+          {/* Seat cushion + floor shadow so the seated passenger reads as sitting, not standing in front of a panel */}
+          <ellipse cx={257} cy={812} rx={150} ry={14} fill="#3a261b" opacity="0.2" stroke="none" />
+          <rect x={145} y={745} width={225} height={58} rx={14} fill="#6b3a2c" stroke="#3a261b" strokeWidth={3.5} />
+          <rect x={145} y={745} width={225} height={16} rx={8} fill="#efe5d1" stroke="#3a261b" strokeWidth={2} opacity="0.85" />
         </g>
       );
 
@@ -488,8 +489,8 @@ export const SceneBackground: React.FC<BgProps> = ({
               <line key={i} x1={385 + i * 28} y1={365} x2={385 + i * 28} y2={565} stroke="#2a2e33" strokeWidth={3.5} />
             ))}
             {/* Stranger's Nameplate Plaque on Gate Pillar */}
-            <rect x={242} y={388} width={104} height={44} rx={5} fill="#2e241c" stroke="#d9b25f" strokeWidth={2} />
-            <text x={294} y={416} textAnchor="middle" fill="#f5e7c8" fontSize={16} fontFamily="'Li Kaium Simanto Unicode', sans-serif" fontWeight={700}>
+            <rect x={230} y={388} width={128} height={44} rx={5} fill="#2e241c" stroke="#d9b25f" strokeWidth={2} />
+            <text x={294} y={415} textAnchor="middle" fill="#f5e7c8" fontSize={15} stroke="none" fontFamily="'Li Kaium Simanto Unicode', sans-serif" fontWeight={700}>
               চৌধুরী ভিলা
             </text>
           </g>
@@ -566,3 +567,9 @@ export const SceneBackground: React.FC<BgProps> = ({
       );
   }
 };
+
+export const BoatHullForeground: React.FC<{ frame: number }> = ({ frame }) => (
+  <g transform={`translate(360, ${(655 + Math.sin(frame * 0.14) * 5).toFixed(1)})`} stroke="#3a261b" strokeWidth={3.2}>
+    <path d="M -255 -20 Q 0 80 255 -20 L 210 42 Q 0 92 -210 42 Z" fill="#6b4528" />
+  </g>
+);

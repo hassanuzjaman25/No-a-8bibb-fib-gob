@@ -139,7 +139,12 @@ export const InfoPopup: React.FC<{ popup: PopupConfig; localFrame: number }> = (
 
   const cx = popup.x ?? 360;
   const cy = popup.y ?? 120;
-  const w = popup.kind === 'year' ? 230 : 340;
+  const titleLen = popup.title.length;
+  const subLen = (popup.subtitle ?? '').length;
+  const w = Math.max(
+    popup.kind === 'year' ? 230 : 340,
+    Math.min(560, Math.max(titleLen * 17 + 48, subLen * 12 + 48))
+  );
   const h = popup.subtitle ? 92 : 66;
   const bgFill =
     popup.kind === 'money'

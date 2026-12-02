@@ -254,8 +254,12 @@ export const LibraryCharacter: React.FC<Props> = ({
       </g>
     `;
   } else if (char.objectProp === 'money') {
+    // Money sits IN the holder's hand: giver's extended left hand (give_object, S09)
+    // vs receiver's hanging left hand (stand, S10/S11) — never floating mid-air
+    const moneyPos =
+      char.pose === 'give_object' ? { x: 306, y: 298 } : { x: 248, y: 342 };
     extraFgSvg += `
-      <g transform="translate(278, 260) rotate(-12)">
+      <g transform="translate(${moneyPos.x}, ${moneyPos.y}) rotate(-12)">
         <rect x="-16" y="-9" width="32" height="18" rx="2.5" fill="#7da36b" stroke="#3a261b" stroke-width="2.4" />
         <rect x="-5" y="-9" width="10" height="18" fill="#d9a13b" stroke="#3a261b" stroke-width="1.6" />
       </g>

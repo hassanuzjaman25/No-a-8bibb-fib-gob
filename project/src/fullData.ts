@@ -1424,19 +1424,19 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "id": "dadi",
         "x": 185,
-        "bottom": 760,
+        "bottom": 790,
         "scale": 0.96,
         "expr": "happy",
-        "pose": "sit_floor",
+        "pose": "stand",
         "look": "right"
       },
       {
         "id": "shihab9",
         "x": 280,
-        "bottom": 765,
+        "bottom": 790,
         "scale": 0.95,
         "expr": "happy",
-        "pose": "sit_floor",
+        "pose": "stand",
         "look": "left"
       }
     ],
@@ -1636,7 +1636,7 @@ export const SHOTS_FULL: FullShot[] = [
     "bubble": {
       "text": "চাচা, আমার মা কই?",
       "speakerX": 310,
-      "speakerHeadTopY": 458,
+      "speakerHeadTopY": 444,
       "startOffsetFrames": 36
     },
     "sfx": [
@@ -1687,7 +1687,7 @@ export const SHOTS_FULL: FullShot[] = [
     "bubble": {
       "text": "চল বাবা।",
       "speakerX": 495,
-      "speakerHeadTopY": 468,
+      "speakerHeadTopY": 438,
       "startOffsetFrames": 48
     },
     "sfx": [
@@ -1738,7 +1738,7 @@ export const SHOTS_FULL: FullShot[] = [
     "bubble": {
       "text": "নিজেকে একটু শক্ত করে নিস।",
       "speakerX": 495,
-      "speakerHeadTopY": 468,
+      "speakerHeadTopY": 438,
       "startOffsetFrames": 6
     },
     "sfx": [
@@ -1872,7 +1872,7 @@ export const SHOTS_FULL: FullShot[] = [
     "bubble": {
       "text": "তোর মা এখানেই থাকে।",
       "speakerX": 480,
-      "speakerHeadTopY": 468,
+      "speakerHeadTopY": 450,
       "startOffsetFrames": 36
     },
     "sfx": [
@@ -1916,7 +1916,7 @@ export const SHOTS_FULL: FullShot[] = [
         "bottom": 775,
         "scale": 0.98,
         "expr": "sad",
-        "pose": "sit_floor",
+        "pose": "stand",
         "look": "left"
       }
     ],
@@ -1960,7 +1960,7 @@ export const SHOTS_FULL: FullShot[] = [
         "bottom": 775,
         "scale": 0.98,
         "expr": "surprised",
-        "pose": "sit_floor",
+        "pose": "stand",
         "look": "left"
       }
     ],
@@ -1998,7 +1998,7 @@ export const SHOTS_FULL: FullShot[] = [
         "bottom": 775,
         "scale": 0.98,
         "expr": "sad",
-        "pose": "sit_floor",
+        "pose": "stand",
         "look": "left",
         "tears": true
       }
@@ -2037,7 +2037,7 @@ export const SHOTS_FULL: FullShot[] = [
         "bottom": 775,
         "scale": 0.98,
         "expr": "sad",
-        "pose": "sit_floor",
+        "pose": "stand",
         "look": "left",
         "tears": true
       }
@@ -2076,7 +2076,7 @@ export const SHOTS_FULL: FullShot[] = [
         "bottom": 775,
         "scale": 0.98,
         "expr": "sad",
-        "pose": "sit_floor",
+        "pose": "stand",
         "look": "left",
         "talking": true,
         "tears": true
@@ -2085,7 +2085,7 @@ export const SHOTS_FULL: FullShot[] = [
     "bubble": {
       "text": "তুই কেন এলি বাবা?",
       "speakerX": 475,
-      "speakerHeadTopY": 538,
+      "speakerHeadTopY": 418,
       "startOffsetFrames": 2
     },
     "sfx": [
@@ -2128,7 +2128,7 @@ export const SHOTS_FULL: FullShot[] = [
         "bottom": 775,
         "scale": 0.98,
         "expr": "sad",
-        "pose": "sit_floor",
+        "pose": "stand",
         "look": "left",
         "talking": true,
         "tears": true
@@ -2137,7 +2137,7 @@ export const SHOTS_FULL: FullShot[] = [
     "bubble": {
       "text": "আমি তো চেয়েছিলাম,\nতুই কোনোদিন জানতেই না পারিস...",
       "speakerX": 475,
-      "speakerHeadTopY": 538,
+      "speakerHeadTopY": 424,
       "startOffsetFrames": 2
     },
     "sfx": [
@@ -2180,7 +2180,7 @@ export const SHOTS_FULL: FullShot[] = [
         "bottom": 775,
         "scale": 0.98,
         "expr": "sad",
-        "pose": "sit_floor",
+        "pose": "stand",
         "look": "left",
         "talking": true,
         "tears": true
@@ -2189,7 +2189,7 @@ export const SHOTS_FULL: FullShot[] = [
     "bubble": {
       "text": "তোর ভাই আমাদের সাথে\nকী করেছে।",
       "speakerX": 475,
-      "speakerHeadTopY": 538,
+      "speakerHeadTopY": 428,
       "startOffsetFrames": 2
     },
     "sfx": [

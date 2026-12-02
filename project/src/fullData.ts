@@ -488,7 +488,7 @@ export const SHOTS_FULL: FullShot[] = [
         "expr": "normal",
         "pose": "phone_ear",
         "look": "left",
-        "talking": false,
+        "talking": true,
         "clipRect": {
           "x": 369,
           "y": 165,
@@ -789,7 +789,7 @@ export const SHOTS_FULL: FullShot[] = [
     "start": 48.27,
     "end": 50.83,
     "bg": "bg_saudi_mess_night",
-    "timeJump": true,
+    "timeJump": false,
     "fromZoom": 1.16,
     "toZoom": 1.24,
     "fromFocusX": 345,
@@ -1197,10 +1197,10 @@ export const SHOTS_FULL: FullShot[] = [
       {
         "id": "shihab22",
         "x": 360,
-        "bottom": 705,
+        "bottom": 740,
         "scale": 0.85,
         "expr": "happy",
-        "pose": "sit",
+        "pose": "stand",
         "look": "right"
       }
     ],
@@ -1545,7 +1545,7 @@ export const SHOTS_FULL: FullShot[] = [
         "scale": 1.02,
         "expr": "upset",
         "pose": "walk",
-        "walkFromX": 620,
+        "walkFromX": 760,
         "walkToX": 495,
         "look": "left"
       }
@@ -1636,7 +1636,7 @@ export const SHOTS_FULL: FullShot[] = [
     "bubble": {
       "text": "চাচা, আমার মা কই?",
       "speakerX": 310,
-      "speakerHeadTopY": 518,
+      "speakerHeadTopY": 458,
       "startOffsetFrames": 36
     },
     "sfx": [
@@ -1687,7 +1687,7 @@ export const SHOTS_FULL: FullShot[] = [
     "bubble": {
       "text": "চল বাবা।",
       "speakerX": 495,
-      "speakerHeadTopY": 529,
+      "speakerHeadTopY": 468,
       "startOffsetFrames": 48
     },
     "sfx": [
@@ -1738,7 +1738,7 @@ export const SHOTS_FULL: FullShot[] = [
     "bubble": {
       "text": "নিজেকে একটু শক্ত করে নিস।",
       "speakerX": 495,
-      "speakerHeadTopY": 529,
+      "speakerHeadTopY": 468,
       "startOffsetFrames": 6
     },
     "sfx": [
@@ -1872,7 +1872,7 @@ export const SHOTS_FULL: FullShot[] = [
     "bubble": {
       "text": "তোর মা এখানেই থাকে।",
       "speakerX": 480,
-      "speakerHeadTopY": 534,
+      "speakerHeadTopY": 468,
       "startOffsetFrames": 36
     },
     "sfx": [
@@ -1906,7 +1906,7 @@ export const SHOTS_FULL: FullShot[] = [
         "scale": 1.02,
         "expr": "surprised",
         "pose": "walk",
-        "walkFromX": 120,
+        "walkFromX": -40,
         "walkToX": 225,
         "look": "right"
       },
